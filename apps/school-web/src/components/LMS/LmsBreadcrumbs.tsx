@@ -40,6 +40,15 @@ export function lmsTopicCrumb(
   };
 }
 
+/** Library a lesson / ebook / assessment / DIY was opened from (`?from=`). */
+export type LmsOrigin = 'videos' | 'ebooks' | 'assessments' | 'projects';
+
+/** Append `from=<library>` so the next screen's breadcrumb starts at that library. */
+export function withLmsOrigin(href: string, from?: LmsOrigin | null): string {
+  if (!from) return href;
+  return `${href}${href.includes('?') ? '&' : '?'}from=${from}`;
+}
+
 /** Build a trail — every crumb must include href (all clickable). */
 export function buildLmsCrumbs(...items: LmsCrumb[]): LmsCrumb[] {
   return items.filter((item) => Boolean(item.label && item.href));
