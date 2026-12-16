@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Environment files — NEVER commit real env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+docker-compose.override.yml
+
+# Prisma
+prisma/migrations/.migration_lock.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Playwright
+test-results/
+playwright-report/
+
+# AWS CDK
+infra/cdk.out/
+
+# Storybook
+storybook-static/
+
+# Security reports — commit only if intentional
+docs/security/*.html
+
+# Large asset archives (GitHub 100MB limit) — commit extracted folders only
+public/assets/*.zip
+
+# Local Blender binary used by assets:optimize-fbx (do not commit)
+.tools/
+
+# Working copy pulled from the models S3 bucket by scripts/fetch-cdn-models.mjs.
+# Input to scripts/optimize-glb-v2.mjs only — never served, never shipped.
+public/glb-model/models-cdn/
+
+# Temporary asset QA harness (three.js copies + comparison pages).
+public/__assetcheck/
+
+# Local Unity Web exports (public/unity-builds/<gameId>/). Hosted builds use each sim's NEXT_PUBLIC_*_UNITY_URL.
+public/unity-builds/

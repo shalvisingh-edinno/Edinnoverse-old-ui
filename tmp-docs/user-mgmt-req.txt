@@ -1,0 +1,26 @@
+User Management — Requirement Document
+1. Objective
+Allow the Principal (School Admin) to create custom operational roles — e.g., IT Admin, Coordinator — and delegate specific, action-level access to the existing School Admin modules, without granting full Principal access.
+2. Access Control
+User Management module is visible only to Principal. No custom role, regardless of permissions granted, can see or access this module.
+Principal cannot grant User Management access to any role — this is not a configurable permission; it is hard-restricted in code, not just hidden by default.
+Custom-role users see only the modules/actions explicitly permitted to their role.
+3. Module Structure
+User Management contains two sections, both Principal-only:
+Roles & Permissions — create/edit/deactivate custom roles
+Users — create/edit/deactivate users and assign them a role
+4. Roles & Permissions
+Role fields: Name (mandatory, unique within school), Description (optional), Status (Active/Inactive)
+Permissions configured per action, per module, across the 6 existing modules (Dashboard, Grade Management, Student Management, Teacher Management, Courses, Reports & Exports)
+Dependency rule: an action requiring "view" (e.g. Edit) cannot be enabled without View also enabled
+If a role has zero permissions in a module, that module does not appear in that user's navigation
+Deactivating a role blocks it from being assigned to new users; existing users on that role must be reassigned or deactivated by Principal (no auto-behavior — Principal action required)
+5. Users
+Fields: Name, Email, Mobile (optional), Assigned Role, Status
+Creation flow: Add User → Enter Details → Select Role → Send Invitation → 72-hour activation link (same flow as existing Student/Teacher onboarding, resendable if expired)
+Principal can edit details, change assigned role, deactivate/reactivate
+Deactivated users cannot log in; their historical actions/data remain intact
+Each user holds exactly one custom role at a time
+6. Login & Runtime Behavior
+At platform login, the user first selects their user type — School, Teacher, or Student — same as the existing selection flow
+Users created through User Management log in with their own credentials by selecting "School" as user type, alongside Student and Teacher — unrelated to Teacher/Student login, which remain separate predefined roles untouched by this module

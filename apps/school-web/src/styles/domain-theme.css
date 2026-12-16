@@ -1,0 +1,2501 @@
+/* Domain universal theme — consumes CSS variables from [data-domain] root */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;1,9..40,400&family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+/* ─── Typography utilities ─── */
+[data-domain] .domain-heading {
+  font-family: var(--font-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+[data-domain] .domain-hero-greeting {
+  color: var(--color-text-primary);
+}
+
+[data-domain] .domain-hero-name-accent {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-secondary) 0%,
+    var(--color-primary) 50%,
+    var(--color-accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Dark app theme — keep hero welcome readable on dark domain scenes */
+.dark [data-domain] .domain-hero-greeting {
+  color: #f8fafc;
+}
+
+.dark [data-domain='agritech'] .domain-hero-greeting,
+.dark [data-domain='health'] .domain-hero-greeting {
+  color: var(--color-text-primary);
+}
+
+.dark [data-domain] .domain-hero-name-accent {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-secondary) 92%, white) 0%,
+    color-mix(in srgb, var(--color-primary) 92%, white) 50%,
+    color-mix(in srgb, var(--color-accent) 92%, white) 100%
+  );
+}
+
+.dark [data-domain='agritech'] .domain-hero-name-accent,
+.dark [data-domain='health'] .domain-hero-name-accent {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-secondary) 0%,
+    var(--color-primary) 50%,
+    var(--color-accent) 100%
+  );
+}
+
+[data-domain] .domain-text-muted {
+  color: var(--color-text-secondary);
+}
+
+[data-domain] .domain-panel-fg {
+  color: var(--color-text-primary);
+}
+
+[data-domain] .domain-panel-fg-muted {
+  color: var(--color-text-secondary);
+}
+
+/* ─── Navbar / header ─── */
+[data-domain] .domain-navbar {
+  background: var(--navbar-bg);
+  border-bottom: 1px solid var(--navbar-border-bottom);
+}
+
+[data-domain] .domain-badge {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--color-border);
+}
+
+/* ─── Cards ─── */
+[data-domain] .domain-card {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: var(--card-border-radius);
+  border: var(--card-border-width) solid var(--card-border-color);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+[data-domain] .domain-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent-bar);
+  background-size: 200% 100%;
+  animation: domain-border-flow 6s linear infinite;
+}
+
+[data-domain] .domain-panel-tokens {
+  background: var(--card-bg);
+  border-radius: var(--card-border-radius);
+  border: var(--card-border-width) solid var(--card-border-color);
+  box-shadow: var(--card-shadow);
+}
+
+[data-domain] .domain-panel-balanced {
+  padding: 0.875rem 1rem;
+}
+
+@media (min-width: 640px) {
+  [data-domain] .domain-panel-balanced {
+    padding: 1rem 1.25rem;
+  }
+}
+
+[data-domain] .domain-card-body-balanced {
+  padding: 0.875rem 1rem;
+}
+
+@media (min-width: 640px) {
+  [data-domain] .domain-card-body-balanced {
+    padding: 1rem 1.25rem;
+  }
+}
+
+[data-domain] .domain-hero-panel {
+  background: var(--hero-bg);
+  border: var(--card-border-width) solid var(--card-border-color);
+  border-radius: calc(var(--card-border-radius) + 0.5rem);
+  box-shadow: var(--card-shadow);
+}
+
+[data-domain] .domain-border-animated {
+  background: var(--border-gradient);
+  background-size: 200% 100%;
+  animation: domain-border-flow 5s linear infinite;
+}
+
+/* ─── Icon wrappers ─── */
+[data-domain] .domain-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--icon-bg);
+  border-radius: var(--icon-bg-radius);
+  color: var(--icon-color);
+  border: 1px solid var(--color-border);
+}
+
+[data-domain][data-icon-style='hex'] .domain-icon-wrap {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border-radius: 0;
+}
+
+[data-domain][data-icon-style='shield'] .domain-icon-wrap {
+  border-radius: 0.25rem 0.25rem 50% 50%;
+}
+
+[data-domain][data-icon-style='cross'] .domain-icon-wrap {
+  border-radius: 0.5rem;
+  position: relative;
+}
+
+[data-domain][data-icon-style='cross'] .domain-icon-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(#fb7185, #fb7185) center/2px 100% no-repeat,
+    linear-gradient(#fb7185, #fb7185) center/100% 2px no-repeat;
+  border-radius: 1px;
+  opacity: 0.85;
+}
+
+/* ─── Progress ─── */
+[data-domain] .domain-progress-track {
+  background: var(--progress-bg);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+[data-domain] .domain-progress-fill {
+  background: var(--progress-fill);
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+/* ─── Inputs ─── */
+[data-domain] .domain-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--input-border-radius);
+  color: var(--input-text-color);
+}
+
+[data-domain] .domain-input:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: var(--input-focus-glow);
+}
+
+/* ─── Page shell ─── */
+[data-domain].domain-token-root {
+  background: var(--page-bg-gradient);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+[data-domain].domain-token-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--page-bg-pattern);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+/* ─── Scrollbar (scoped to domain root) ─── */
+[data-domain].domain-token-root,
+[data-domain].domain-token-root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+[data-domain].domain-token-root *::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+[data-domain].domain-token-root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-domain].domain-token-root *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   DOMAIN BUTTON CHROME — each domain unique
+   ═══════════════════════════════════════════ */
+
+[data-domain] .domain-themed-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--btn-text-color);
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  border-radius: var(--btn-border-radius);
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  overflow: visible;
+}
+
+[data-domain] .domain-themed-btn:hover:not(:disabled) {
+  background: var(--btn-hover-bg);
+  transform: translateY(-2px) scale(1.02);
+}
+
+[data-domain] .domain-themed-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+[data-domain] .domain-themed-btn--light {
+  background: #ffffff;
+  color: var(--color-primary);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+[data-domain] .domain-themed-btn--light:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+[data-domain] .domain-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--icon-bg);
+  border-radius: var(--icon-bg-radius);
+  border: 1px solid var(--color-border);
+  color: var(--icon-active-color);
+  transition: transform 0.2s ease;
+}
+
+[data-domain] .domain-themed-btn--sm { padding: 0.5rem 1rem; font-size: 0.6875rem; gap: 0.5rem; }
+[data-domain] .domain-themed-btn--sm .domain-btn-icon { width: 1.75rem; height: 1.75rem; font-size: 0.875rem; }
+[data-domain] .domain-themed-btn--md .domain-btn-icon { width: 2rem; height: 2rem; font-size: 1rem; }
+[data-domain] .domain-themed-btn--lg { padding: 1rem 2rem; font-size: 0.875rem; gap: 0.75rem; }
+[data-domain] .domain-themed-btn--lg .domain-btn-icon { width: 2.5rem; height: 2.5rem; font-size: 1.25rem; }
+
+[data-domain] .domain-themed-btn:hover .domain-btn-icon {
+  transform: scale(1.1);
+}
+
+/* ── AgriTech: leaf & flower shaped buttons ── */
+@keyframes domain-agri-leaf-sway {
+  0%, 100% { transform: translateY(-2px) scale(1.02) rotate(-0.5deg); }
+  50% { transform: translateY(-3px) scale(1.03) rotate(0.8deg); }
+}
+
+@keyframes domain-agri-flower-bloom {
+  0%, 100% { transform: translateY(-2px) scale(1.02); }
+  50% { transform: translateY(-4px) scale(1.04); }
+}
+
+/* Leaf-shaped primary buttons */
+[data-domain='agritech'] .domain-agri-btn-leaf.domain-themed-btn {
+  border-radius: 0;
+  padding: 0.85rem 1.85rem 1rem;
+  clip-path: polygon(
+    50% 0%,
+    76% 10%,
+    94% 32%,
+    90% 58%,
+    74% 82%,
+    56% 94%,
+    52% 106%,
+    48% 106%,
+    44% 94%,
+    26% 82%,
+    10% 58%,
+    6% 32%,
+    24% 10%
+  );
+  background: linear-gradient(160deg, #22c55e 0%, #16a34a 40%, #65a30d 75%, #84cc16 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    0 8px 22px rgba(22, 163, 74, 0.38),
+    inset 0 2px 8px rgba(255, 255, 255, 0.25),
+    inset 0 -4px 8px rgba(21, 128, 61, 0.2) !important;
+}
+
+[data-domain='agritech'] .domain-agri-btn-leaf.domain-themed-btn::before {
+  content: '';
+  position: absolute;
+  top: 14%;
+  left: 10%;
+  width: 30%;
+  height: 48%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent 65%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+[data-domain='agritech'] .domain-agri-btn-leaf.domain-themed-btn::after {
+  content: '🌿';
+  position: absolute;
+  top: -4px;
+  right: 8%;
+  font-size: 0.7rem;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+[data-domain='agritech'] .domain-agri-btn-leaf.domain-themed-btn:hover:not(:disabled) {
+  animation: domain-agri-leaf-sway 2.5s ease-in-out infinite;
+  background: linear-gradient(160deg, #4ade80 0%, #22c55e 40%, #84cc16 75%, #a3e635 100%) !important;
+}
+
+/* Flower-shaped light / secondary buttons */
+[data-domain='agritech'] .domain-agri-btn-flower.domain-themed-btn {
+  border-radius: 0;
+  padding: 1rem 1.9rem;
+  clip-path: polygon(
+    50% 0%,
+    61% 28%,
+    95% 28%,
+    68% 46%,
+    79% 78%,
+    50% 60%,
+    21% 78%,
+    32% 46%,
+    5% 28%,
+    39% 28%
+  );
+  background: linear-gradient(145deg, #fef9c3 0%, #fde68a 35%, #fbcfe8 70%, #f9a8d4 100%) !important;
+  color: #14532d !important;
+  border: 2px solid rgba(244, 114, 182, 0.45) !important;
+  box-shadow:
+    0 6px 20px rgba(236, 72, 153, 0.2),
+    0 0 0 4px rgba(187, 247, 208, 0.5),
+    inset 0 1px 6px rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-domain='agritech'] .domain-agri-btn-flower.domain-themed-btn::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  background: radial-gradient(circle, #fef08a 0%, #facc15 55%, #eab308 100%);
+  border-radius: 50%;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+[data-domain='agritech'] .domain-agri-btn-flower.domain-themed-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-domain='agritech'] .domain-agri-btn-flower.domain-themed-btn:hover:not(:disabled) {
+  animation: domain-agri-flower-bloom 2s ease-in-out infinite;
+}
+
+/* Icon: mini leaf (primary) or mini flower (light) */
+[data-domain='agritech'] .domain-agri-btn-leaf .domain-btn-icon {
+  clip-path: polygon(50% 0%, 85% 35%, 70% 100%, 30% 100%, 15% 35%);
+  border-radius: 0;
+  background: linear-gradient(145deg, #bbf7d0, #4ade80) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  color: #14532d !important;
+}
+
+[data-domain='agritech'] .domain-agri-btn-flower .domain-btn-icon {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  border-radius: 0;
+  background: linear-gradient(145deg, #fce7f3, #f9a8d4) !important;
+  border: 1.5px solid rgba(236, 72, 153, 0.35) !important;
+  color: #9d174d !important;
+}
+
+/* ── Smart Infra: industrial automation tool buttons ── */
+@keyframes domain-si-led-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #4ade80; }
+  50% { opacity: 0.65; box-shadow: 0 0 4px #4ade80; }
+}
+
+@keyframes domain-si-gear-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes domain-si-breaker-flip {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Control panel push-button (primary) */
+[data-domain='smart-infra'] .domain-si-btn-control.domain-themed-btn {
+  border-radius: 6px !important;
+  clip-path: none;
+  padding: 0.8rem 1.75rem 0.95rem !important;
+  background: linear-gradient(
+    180deg,
+    #94a3b8 0%,
+    #64748b 6%,
+    #475569 14%,
+    #334155 50%,
+    #475569 86%,
+    #64748b 100%
+  ) !important;
+  border: 3px solid #cbd5e1 !important;
+  box-shadow:
+    0 5px 0 #1e293b,
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35) !important;
+  color: #fffbeb !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+[data-domain='smart-infra'] .domain-si-btn-control.domain-themed-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #1e293b,
+    #1e293b 6px,
+    #facc15 6px,
+    #facc15 12px
+  );
+  border-radius: 4px 4px 0 0;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-control.domain-themed-btn::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid #166534;
+  animation: domain-si-led-blink 2s ease-in-out infinite;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-control.domain-themed-btn:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    #cbd5e1 0%,
+    #94a3b8 8%,
+    #64748b 18%,
+    #475569 50%,
+    #64748b 100%
+  ) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 #1e293b,
+    0 14px 28px rgba(249, 115, 22, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Corner screw heads */
+[data-domain='smart-infra'] .domain-si-btn-control .domain-btn-icon {
+  position: relative;
+  clip-path: polygon(
+    50% 0%, 62% 8%, 75% 0%, 88% 12%, 100% 25%, 92% 38%,
+    100% 50%, 92% 62%, 100% 75%, 88% 88%, 75% 100%, 62% 92%,
+    50% 100%, 38% 92%, 25% 100%, 12% 88%, 0% 75%, 8% 62%,
+    0% 50%, 8% 38%, 0% 25%, 12% 12%, 25% 0%, 38% 8%
+  );
+  border-radius: 0 !important;
+  background: linear-gradient(145deg, #64748b, #334155) !important;
+  border: 2px solid #f97316 !important;
+  color: #facc15 !important;
+  animation: domain-si-gear-spin 8s linear infinite;
+}
+
+/* Circuit breaker toggle (light / secondary) */
+[data-domain='smart-infra'] .domain-si-btn-breaker.domain-themed-btn {
+  border-radius: 4px !important;
+  padding: 1rem 1.6rem 1.1rem !important;
+  clip-path: polygon(
+    4% 0%, 96% 0%, 100% 8%, 100% 72%,
+    50% 100%, 0% 72%, 0% 8%
+  );
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 40%, #1e293b 100%) !important;
+  border: 3px solid #f97316 !important;
+  box-shadow:
+    0 4px 0 #7c2d12,
+    0 8px 20px rgba(249, 115, 22, 0.3),
+    inset 0 0 0 2px #334155 !important;
+  color: #ffedd5 !important;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-breaker.domain-themed-btn::after {
+  content: '⚡';
+  position: absolute;
+  top: 6%;
+  right: 12%;
+  font-size: 0.65rem;
+  opacity: 0.9;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-breaker.domain-themed-btn:hover:not(:disabled) {
+  animation: domain-si-breaker-flip 1.5s ease-in-out infinite;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-breaker .domain-btn-icon {
+  position: relative;
+  z-index: 1;
+  border-radius: 2px !important;
+  background: #334155 !important;
+  border: 2px solid #facc15 !important;
+  color: #fbbf24 !important;
+  clip-path: none;
+  animation: none;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-breaker.domain-themed-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+[data-domain='smart-infra'] .domain-si-btn-control > span:not(.domain-btn-icon) {
+  padding-left: 0.35rem;
+}
+
+/* ── Mobility: racing dashboard strip ── */
+[data-domain='mobility'] .domain-themed-btn:not(.domain-themed-btn--light) {
+  border-radius: 0.375rem;
+  transform: skewX(-2deg);
+}
+
+[data-domain='mobility'] .domain-themed-btn:not(.domain-themed-btn--light) > * {
+  transform: skewX(2deg);
+}
+
+[data-domain='mobility'] .domain-themed-btn:not(.domain-themed-btn--light)::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #fbbf24, #ef4444, #fbbf24);
+}
+
+[data-domain='mobility'] .domain-btn-icon {
+  border-radius: 50%;
+  background: radial-gradient(circle, #444 30%, #111 100%);
+  border: 2px solid #fbbf24;
+}
+
+/* ── Defence: tactical armored plate with rivets ── */
+[data-domain='defence'] .domain-themed-btn:not(.domain-themed-btn--light) {
+  border-radius: 0.25rem;
+  font-family: 'Roboto Mono', monospace;
+}
+
+[data-domain='defence'] .domain-themed-btn:not(.domain-themed-btn--light)::before,
+[data-domain='defence'] .domain-themed-btn:not(.domain-themed-btn--light)::after {
+  content: '●';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.375rem;
+  color: rgba(163, 230, 53, 0.6);
+}
+
+[data-domain='defence'] .domain-themed-btn:not(.domain-themed-btn--light)::before { left: 6px; }
+[data-domain='defence'] .domain-themed-btn:not(.domain-themed-btn--light)::after { right: 6px; }
+
+[data-domain='defence'] .domain-btn-icon {
+  border-radius: 0.125rem;
+  background: #1a2e12;
+  border: 2px solid #65a30d;
+  clip-path: polygon(0 15%, 15% 0, 85% 0, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0 85%);
+}
+
+/* ── Aerospace: ROBOT command module ── */
+[data-domain='aerospace'] .domain-themed-btn:not(.domain-themed-btn--light) {
+  border-radius: 0.625rem;
+  background: linear-gradient(160deg, #94a3b8 0%, #475569 25%, #1e3a5f 60%, #0f172a 100%);
+  border: 2px solid rgba(56, 189, 248, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.4),
+    0 0 24px rgba(56, 189, 248, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4);
+  padding-top: 1.1rem;
+}
+
+[data-domain='aerospace'] .domain-themed-btn:not(.domain-themed-btn--light)::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 50%;
+  box-shadow: -14px 0 0 #38bdf8, 14px 0 0 #38bdf8;
+  animation: domain-robot-blink 3s ease-in-out infinite;
+}
+
+[data-domain='aerospace'] .domain-themed-btn:not(.domain-themed-btn--light)::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #64748b, #94a3b8, #64748b, transparent);
+  border-radius: 2px;
+}
+
+[data-domain='aerospace'] .domain-btn-icon {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border-radius: 0;
+  background: linear-gradient(145deg, #cbd5e1, #64748b);
+  border: 2px solid #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5), inset 0 0 8px rgba(56, 189, 248, 0.2);
+  font-size: 1.35rem !important;
+}
+
+[data-domain='aerospace'] .domain-themed-btn:not(.domain-themed-btn--light):hover {
+  background: linear-gradient(160deg, #cbd5e1 0%, #64748b 25%, #1d4ed8 60%, #1e3a8a 100%);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.6),
+    0 0 32px rgba(56, 189, 248, 0.55),
+    inset 0 0 16px rgba(56, 189, 248, 0.2);
+}
+
+@keyframes domain-robot-blink {
+  0%, 45%, 55%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── IT & AI: cyber chip module ── */
+[data-domain='it-ai'] .domain-themed-btn:not(.domain-themed-btn--light) {
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #0c0a1a 0%, #1e1035 50%, #0c0a1a 100%);
+  border: 1px solid #22d3ee;
+  box-shadow: 0 0 20px rgba(217, 70, 239, 0.35), inset 0 0 12px rgba(34, 211, 238, 0.1);
+}
+
+[data-domain='it-ai'] .domain-themed-btn:not(.domain-themed-btn--light)::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(217, 70, 239, 0.35);
+  border-radius: 0.375rem;
+  pointer-events: none;
+}
+
+[data-domain='it-ai'] .domain-btn-icon {
+  border-radius: 0.25rem;
+  background: #0f0820;
+  border: 1px solid #d946ef;
+  box-shadow: 0 0 8px rgba(217, 70, 239, 0.4);
+  animation: domain-cyber-pulse 2s ease-in-out infinite;
+}
+
+@keyframes domain-cyber-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(217, 70, 239, 0.4); }
+  50% { box-shadow: 0 0 16px rgba(34, 211, 238, 0.6); }
+}
+
+/* ── Health Tech: first-aid kit & bandage buttons ── */
+@keyframes domain-health-pulse {
+  0%, 100% { box-shadow: 0 4px 0 #0d9488, 0 8px 24px rgba(20, 184, 166, 0.28); }
+  50% { box-shadow: 0 4px 0 #0d9488, 0 8px 32px rgba(244, 63, 94, 0.22); }
+}
+
+@keyframes domain-health-bandage-tape {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* Primary — first aid kit box with handle */
+[data-domain='health'] .domain-health-btn-aidkit.domain-themed-btn {
+  border-radius: 10px 10px 14px 14px !important;
+  padding: 0.85rem 1.7rem 0.95rem !important;
+  clip-path: none;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 42%, #ccfbf1 100%) !important;
+  color: #0f766e !important;
+  border: 2px solid #14b8a6 !important;
+  box-shadow:
+    0 4px 0 #0d9488,
+    0 8px 24px rgba(20, 184, 166, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  text-shadow: none;
+}
+
+[data-domain='health'] .domain-health-btn-aidkit.domain-themed-btn::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38%;
+  height: 9px;
+  background: linear-gradient(180deg, #5eead4, #14b8a6);
+  border-radius: 5px 5px 2px 2px;
+  border: 1px solid #0d9488;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+[data-domain='health'] .domain-health-btn-aidkit.domain-themed-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-domain='health'] .domain-health-btn-aidkit.domain-themed-btn:hover:not(:disabled) {
+  animation: domain-health-pulse 2.5s ease-in-out infinite;
+  background: linear-gradient(180deg, #ffffff 0%, #ccfbf1 55%, #99f6e4 100%) !important;
+}
+
+/* Light / secondary — bandage strip */
+[data-domain='health'] .domain-health-btn-bandage.domain-themed-btn {
+  border-radius: 6px !important;
+  padding: 0.8rem 1.55rem !important;
+  clip-path: polygon(2% 18%, 8% 0%, 92% 0%, 98% 18%, 98% 82%, 92% 100%, 8% 100%, 2% 82%);
+  background: linear-gradient(
+    180deg,
+    #fff7ed 0%,
+    #ffedd5 12%,
+    #fef3c7 50%,
+    #ffedd5 88%,
+    #fed7aa 100%
+  ) !important;
+  color: #9f1239 !important;
+  border: 2px solid #fda4af !important;
+  box-shadow:
+    0 3px 0 #fb7185,
+    0 6px 18px rgba(251, 113, 133, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-domain='health'] .domain-health-btn-bandage.domain-themed-btn::before {
+  content: '';
+  position: absolute;
+  inset: 28% 8%;
+  background: repeating-linear-gradient(
+    -12deg,
+    transparent,
+    transparent 4px,
+    rgba(251, 113, 133, 0.12) 4px,
+    rgba(251, 113, 133, 0.12) 8px
+  );
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+[data-domain='health'] .domain-health-btn-bandage.domain-themed-btn::after {
+  content: '🩹';
+  position: absolute;
+  right: 10px;
+  top: -6px;
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+[data-domain='health'] .domain-health-btn-bandage.domain-themed-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-domain='health'] .domain-health-btn-bandage.domain-themed-btn:hover:not(:disabled) {
+  animation: domain-health-bandage-tape 2s ease-in-out infinite;
+}
+
+[data-domain='health'] .domain-health-btn-aidkit .domain-btn-icon {
+  border-radius: 6px !important;
+  background: linear-gradient(145deg, #ccfbf1, #99f6e4) !important;
+  border: 2px solid #14b8a6 !important;
+  color: #0f766e !important;
+  clip-path: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+[data-domain='health'] .domain-health-btn-bandage .domain-btn-icon {
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #ffe4e6, #fda4af) !important;
+  border: 2px solid #fb7185 !important;
+  color: #9f1239 !important;
+  clip-path: none;
+}
+
+/* Stat cards */
+[data-domain] .domain-stat-tokens {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-border-radius);
+}
+
+[data-domain] h1,
+[data-domain] h2,
+[data-domain] h3 {
+  font-family: var(--font-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-primary);
+}
+
+/* Mission / panel surfaces — dark default */
+[data-domain] .domain-panel-overlay {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-domain] .domain-mission-side {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-domain] .domain-mission-inset {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+[data-domain] .domain-mission-diagram {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+[data-domain] .domain-mission-index {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ═══════════════════════════════════════════
+   AgriTech — sunny farm day (light theme)
+   ═══════════════════════════════════════════ */
+
+[data-domain='agritech'].domain-token-root::before {
+  opacity: 0.4;
+}
+
+[data-domain='agritech'] .domain-agri-scene-full {
+  min-height: 100%;
+}
+
+[data-domain='agritech'] .domain-agri-scene-full svg {
+  min-height: 100%;
+  object-fit: cover;
+}
+
+[data-domain='agritech'] .domain-stat-tokens {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(34, 197, 94, 0.28);
+  box-shadow: 0 4px 16px rgba(22, 101, 52, 0.08);
+}
+
+[data-domain='agritech'] .domain-hero-panel {
+  border: 2px solid rgba(34, 197, 94, 0.22);
+  box-shadow: 0 8px 32px rgba(22, 101, 52, 0.1);
+}
+
+[data-domain='agritech'] .domain-panel-overlay {
+  background: rgba(255, 253, 245, 0.92);
+}
+
+[data-domain='agritech'] .domain-mission-side {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+[data-domain='agritech'] .domain-mission-inset {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+[data-domain='agritech'] .domain-mission-diagram {
+  background: rgba(240, 253, 244, 0.9);
+}
+
+[data-domain='agritech'] .domain-mission-index {
+  color: rgba(21, 128, 61, 0.2);
+}
+
+[data-domain='agritech'] .domain-card,
+[data-domain='agritech'] .domain-panel-tokens,
+[data-domain='agritech'] .domain-hero-panel {
+  color: var(--color-text-primary);
+}
+
+[data-domain='health'] .domain-card,
+[data-domain='health'] .domain-panel-tokens,
+[data-domain='health'] .domain-hero-panel {
+  color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════
+   Health Tech — clinical wellness campus (light)
+   ═══════════════════════════════════════════ */
+
+[data-domain='health'].domain-token-root::before {
+  opacity: 0.35;
+}
+
+[data-domain='health'] .domain-health-scene-full {
+  min-height: 100%;
+}
+
+[data-domain='health'] .domain-health-scene-full svg {
+  min-height: 100%;
+  object-fit: cover;
+}
+
+[data-domain='health'] .domain-stat-tokens {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(13, 148, 136, 0.28);
+  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.08);
+}
+
+[data-domain='health'] .domain-hero-panel {
+  border: 2px solid rgba(13, 148, 136, 0.22);
+  box-shadow: 0 8px 32px rgba(13, 148, 136, 0.1);
+}
+
+[data-domain='health'] .domain-panel-overlay {
+  background: rgba(240, 253, 250, 0.92);
+}
+
+[data-domain='health'] .domain-mission-side {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-domain='health'] .domain-mission-inset {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+[data-domain='health'] .domain-mission-diagram {
+  background: rgba(240, 253, 250, 0.92);
+}
+
+[data-domain='health'] .domain-mission-index {
+  color: rgba(13, 148, 136, 0.18);
+}
+
+[data-domain='health'] .domain-themed-btn--light {
+  background: transparent;
+  color: inherit;
+  border: none;
+  box-shadow: none;
+}
+
+[data-domain='health'] .domain-themed-btn--light:hover:not(:disabled) {
+  background: transparent;
+}
+
+[data-domain='health'] .domain-diy-tab--inactive {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--color-text-secondary);
+}
+
+[data-domain='health'] .domain-diy-project-card {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(13, 148, 136, 0.25);
+}
+
+[data-domain='health'] .domain-diy-project-card:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+[data-domain='health'] .domain-continue-card .domain-health-btn-bandage.domain-themed-btn {
+  clip-path: none !important;
+  border-radius: 9999px !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+[data-domain='health'] .domain-continue-card .domain-health-btn-bandage.domain-themed-btn::after {
+  display: none;
+}
+
+/* Leaf/flower shapes defined above in AgriTech button section */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-domain='agritech'] .domain-agri-btn-leaf.domain-themed-btn:hover:not(:disabled),
+  [data-domain='agritech'] .domain-agri-btn-flower.domain-themed-btn:hover:not(:disabled),
+  [data-domain='smart-infra'] .domain-si-btn-breaker.domain-themed-btn:hover:not(:disabled),
+  [data-domain='smart-infra'] .domain-si-btn-control .domain-btn-icon,
+  [data-domain='health'] .domain-health-btn-aidkit.domain-themed-btn:hover:not(:disabled),
+  [data-domain='health'] .domain-health-btn-bandage.domain-themed-btn:hover:not(:disabled) {
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Smart Infra — industrial automation plant
+   ═══════════════════════════════════════════ */
+
+[data-domain='smart-infra'] .domain-stat-tokens {
+  background: rgba(51, 65, 85, 0.75);
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.2);
+}
+
+[data-domain='smart-infra'] .domain-hero-panel {
+  border: 2px solid rgba(249, 115, 22, 0.35);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-domain='smart-infra'] .domain-card::before {
+  background: linear-gradient(90deg, #facc15, #f97316, #94a3b8, #facc15);
+}
+
+[data-domain='smart-infra'] .domain-badge {
+  border-color: rgba(249, 115, 22, 0.4);
+  font-family: 'IBM Plex Sans', monospace;
+  letter-spacing: 0.04em;
+}
+
+/* Continue Learning — compact strip, readable CTA, zero extra height */
+.domain-continue-card {
+  border: 1px solid var(--color-border) !important;
+  overflow: visible !important;
+  background: color-mix(in srgb, var(--hero-bg) 88%, transparent) !important;
+  backdrop-filter: blur(10px);
+}
+
+.domain-continue-card.domain-card::before {
+  opacity: 0.75;
+  height: 2px;
+}
+
+/* Progress as a 2px bottom edge — no layout height added */
+.domain-continue-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: var(--continue-progress, 0%);
+  background: var(--progress-fill);
+  border-radius: 0 2px 0 0;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  transition: width 0.6s ease;
+}
+
+/* Pill CTA — full label visible, same padding as default md button */
+.domain-continue-card .domain-continue-btn.domain-themed-btn,
+.domain-continue-card .domain-si-btn-breaker.domain-themed-btn,
+.domain-continue-card .domain-si-btn-control.domain-themed-btn,
+.domain-continue-card .domain-health-btn-bandage.domain-themed-btn,
+.domain-continue-card .domain-health-btn-aidkit.domain-themed-btn,
+.domain-continue-card .domain-agri-btn-flower.domain-themed-btn,
+.domain-continue-card .domain-agri-btn-leaf.domain-themed-btn {
+  clip-path: none !important;
+  border-radius: 9999px !important;
+  padding: 0.45rem 0.9rem !important;
+  font-size: 0.75rem !important;
+  min-width: max-content;
+  white-space: nowrap;
+  transform: none !important;
+}
+
+.domain-continue-card .domain-themed-btn > * {
+  transform: none !important;
+}
+
+.domain-continue-card .domain-agri-btn-flower.domain-themed-btn::before {
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    145deg,
+    rgba(254, 249, 195, 0.4) 0%,
+    rgba(253, 224, 71, 0.15) 50%,
+    rgba(249, 168, 212, 0.2) 100%
+  );
+  opacity: 1;
+}
+
+.domain-continue-card .domain-agri-btn-flower.domain-themed-btn {
+  background: linear-gradient(145deg, #fef9c3 0%, #fde68a 40%, #fbcfe8 100%) !important;
+  color: #14532d !important;
+  box-shadow: 0 2px 12px rgba(236, 72, 153, 0.18), 0 0 0 2px rgba(187, 247, 208, 0.45) !important;
+}
+
+.domain-continue-card .domain-agri-btn-leaf.domain-themed-btn::after {
+  display: none;
+}
+
+.domain-continue-card .domain-si-btn-breaker.domain-themed-btn::after {
+  top: 50%;
+  right: 10%;
+  transform: translateY(-50%);
+}
+
+/* DIY Projects — open layout; only individual cards use light glass */
+.domain-diy-tab--active {
+  background: var(--btn-bg);
+  color: var(--btn-text-color);
+  border: var(--btn-border);
+  box-shadow: var(--btn-shadow);
+  transform: scale(1.02);
+}
+
+.domain-diy-tab--inactive {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(6px);
+}
+
+.domain-diy-tab--inactive:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-text-primary);
+}
+
+[data-domain='agritech'] .domain-diy-tab--inactive {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.domain-diy-project-card {
+  position: relative;
+  padding: 1.25rem;
+  border-radius: var(--card-border-radius);
+  border: var(--card-border-width) solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.domain-diy-project-card:hover {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--card-shadow);
+}
+
+[data-domain='agritech'] .domain-diy-project-card {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+[data-domain='agritech'] .domain-diy-project-card:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+[data-domain='smart-infra'] .domain-diy-project-card,
+[data-domain='aerospace'] .domain-diy-project-card,
+[data-domain='it-ai'] .domain-diy-project-card,
+[data-domain='mobility'] .domain-diy-project-card,
+[data-domain='defence'] .domain-diy-project-card {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+[data-domain='smart-infra'] .domain-diy-project-card:hover,
+[data-domain='aerospace'] .domain-diy-project-card:hover,
+[data-domain='it-ai'] .domain-diy-project-card:hover,
+[data-domain='mobility'] .domain-diy-project-card:hover,
+[data-domain='defence'] .domain-diy-project-card:hover {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.domain-diy-start-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--color-border);
+}
+
+.domain-diy-project-card .domain-diy-start-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.domain-diy-domain-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--color-border);
+  white-space: normal;
+  text-align: left;
+}
+
+.domain-diy-lab-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ═══════════════════════════════════════════
+   DIY Circuit Lab — isolated project theme
+   (does not affect LMS dashboard)
+   ═══════════════════════════════════════════ */
+
+.diy-lab-root {
+  background: var(--page-bg-gradient);
+}
+
+.diy-lab-ambient {
+  background:
+    radial-gradient(ellipse 80% 50% at 100% 0%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 50%);
+  opacity: 0.9;
+}
+
+/* The lab fills the viewport. Keep the document from growing a page scrollbar. */
+html:has(.diy-lab-root),
+body:has(.diy-lab-root) {
+  overflow: hidden;
+}
+
+.diy-lab-screen {
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  min-height: 0;
+}
+
+/* Quiz intro + pre-assembly quiz inherit domain tokens from .diy-lab-root */
+.diy-quiz-surface {
+  color: var(--color-text-primary);
+}
+
+.diy-quiz-intro-footer {
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 92%, transparent);
+}
+
+.diy-quiz-intro-greeting {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.diy-quiz-intro-mission-badge {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+}
+
+.diy-quiz-option-key {
+  background: color-mix(in srgb, var(--color-text-secondary) 16%, var(--color-bg-card));
+  color: var(--color-text-primary);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-surface .text-slate-800,
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-surface h2 {
+  color: #1e293b;
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-surface .text-slate-500 {
+  color: #64748b;
+}
+
+.diy-lab-header {
+  position: relative;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.diy-lab-project-pill {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+  color: var(--color-primary);
+}
+
+.diy-lab-domain-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  background: var(--badge-bg);
+  border: 1px solid var(--color-border);
+  color: var(--badge-text);
+}
+
+.diy-lab-tabs {
+  backdrop-filter: blur(8px);
+}
+
+.diy-lab-tab {
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+}
+
+.diy-lab-tab:hover:not(.diy-lab-tab--disabled) {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  color: var(--color-text-primary);
+}
+
+.diy-lab-tab--active {
+  background: color-mix(in srgb, var(--color-primary) 16%, var(--color-bg-card));
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  color: var(--color-primary);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.diy-lab-tab--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.diy-lab-soon {
+  font-size: 0.625rem;
+  font-weight: 600;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--color-text-secondary) 12%, transparent);
+}
+
+.diy-lab-workspace {
+  background: color-mix(in srgb, var(--color-bg-page) 88%, #080c14);
+}
+
+[data-scene-tone='dark'] .diy-lab-workspace {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg-page) 70%, #000) 0%, #06080f 100%);
+}
+
+.diy-lab-circuit-frame {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-bg-card) 60%, #0a0e18);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-primary) 12%, transparent),
+    0 12px 40px color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+.diy-lab-circuit-toolbar {
+  border-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  background: color-mix(in srgb, var(--color-bg-card) 92%, transparent);
+}
+
+.diy-lab-success-banner {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg-card));
+}
+
+/* ═══════════════════════════════════════════
+   DIY Onboarding — problem story, quiz, simulation
+   (inherits domain tokens from .diy-lab-root)
+   ═══════════════════════════════════════════ */
+
+.diy-onboarding-shell {
+  background: var(--page-bg-gradient);
+  color: var(--color-text-primary);
+}
+
+/* Modern story scenes + problem statement — responsive shell (Class 6–8) */
+.diy-story-responsive-viewport {
+  padding: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-viewport {
+    padding: 1rem 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .diy-story-responsive-viewport {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .diy-story-responsive-viewport {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.diy-story-responsive-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-shell {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .diy-story-responsive-shell {
+    gap: 1.25rem;
+  }
+}
+
+.diy-story-responsive-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+@media (min-width: 900px) {
+  .diy-story-responsive-body {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .diy-story-responsive-body {
+    gap: 1.75rem;
+  }
+}
+
+.diy-story-responsive-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1.2 1 0;
+  min-height: clamp(10rem, 38vh, 20rem);
+  max-height: min(48vh, 28rem);
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-media {
+    min-height: clamp(14rem, 42vh, 26rem);
+    max-height: min(52vh, 34rem);
+  }
+}
+
+@media (min-width: 900px) {
+  .diy-story-responsive-media {
+    flex: 1.6 1 0;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .diy-story-responsive-media {
+    flex: 1.85 1 0;
+  }
+}
+
+@media (min-width: 1536px) {
+  .diy-story-responsive-media {
+    flex: 2 1 0;
+  }
+}
+
+.diy-story-responsive-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-frame {
+    border-radius: 1.5rem;
+  }
+}
+
+.diy-story-scene-image {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.diy-story-responsive-img,
+.diy-story-scene-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  border-radius: 1rem;
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-img,
+  .diy-story-scene-image img {
+    border-radius: 1.5rem;
+  }
+}
+
+.diy-story-responsive-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: min(34vh, 16rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-copy {
+    max-height: min(30vh, 18rem);
+    border-radius: 1.5rem;
+    padding: 1.125rem 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .diy-story-responsive-copy {
+    flex: 0 0 auto;
+    align-self: center;
+    width: min(100%, 26rem);
+    max-height: min(70vh, 34rem);
+  }
+
+  .diy-story-responsive-copy--problem {
+    width: min(100%, 28rem);
+    max-height: min(72vh, 38rem);
+  }
+}
+
+@media (min-width: 1280px) {
+  .diy-story-responsive-copy {
+    width: min(100%, 30rem);
+    max-height: min(74vh, 40rem);
+  }
+
+  .diy-story-responsive-copy--problem {
+    width: min(100%, 32rem);
+    max-height: min(76vh, 44rem);
+  }
+}
+
+@media (min-width: 1536px) {
+  .diy-story-responsive-copy {
+    width: min(100%, 34rem);
+  }
+
+  .diy-story-responsive-copy--problem {
+    width: min(100%, 36rem);
+  }
+}
+
+.diy-story-responsive-copy-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.diy-story-responsive-copy-text {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .diy-story-responsive-copy-text {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+}
+
+.diy-story-responsive-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.diy-story-modern-narration {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+  /* Always dark copy — card is white even on dark domains (e.g. smart-infra) */
+  color: #0f172a;
+}
+
+.diy-story-modern-narration .diy-story-responsive-copy-text {
+  color: #0f172a;
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-modern-narration {
+  background: white;
+}
+
+.diy-story-modern-mic {
+  background: var(--color-primary);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.diy-story-modern-label {
+  color: var(--color-primary);
+}
+
+.diy-story-modern-progress {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.diy-story-modern-dot--on {
+  background: var(--color-primary);
+}
+
+.diy-story-modern-dot--off {
+  background: color-mix(in srgb, var(--color-text-secondary) 35%, transparent);
+}
+
+.diy-story-modern-back {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.diy-story-modern-back:hover {
+  background: white;
+}
+
+.diy-story-modern-next {
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  box-shadow: var(--btn-shadow);
+  color: var(--btn-text-color);
+}
+
+.diy-story-modern-next:hover {
+  background: var(--btn-hover-bg);
+}
+
+/* Legacy cinematic classes (happy-ending / older finales) */
+.diy-story-cinematic {
+  background: #0a1628;
+}
+
+.diy-story-cinematic-stage {
+  background: color-mix(in srgb, #0a1628 88%, var(--color-primary));
+}
+
+.diy-story-cinematic-dock {
+  background: rgba(6, 12, 22, 0.96);
+}
+
+.diy-story-cinematic-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.08) 28%,
+    rgba(0, 0, 0, 0.12) 55%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+.diy-story-cinematic-topbar {
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.diy-story-cinematic-badge {
+  background: var(--color-primary);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.diy-story-cinematic-dots {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.diy-story-cinematic-dot--on {
+  background: var(--color-primary);
+}
+
+.diy-story-cinematic-dot--off {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.diy-story-cinematic-narration {
+  background: rgba(8, 14, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.diy-story-cinematic-label {
+  color: var(--color-primary);
+}
+
+.diy-story-cinematic-btn-back {
+  background: rgba(8, 14, 24, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.diy-story-cinematic-btn-back:hover {
+  background: rgba(8, 14, 24, 0.82);
+}
+
+.diy-story-cinematic-btn-next {
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  box-shadow: var(--btn-shadow);
+}
+
+.diy-story-cinematic-btn-next:hover {
+  background: var(--btn-hover-bg);
+}
+
+.diy-domain-btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text-color);
+  border: var(--btn-border);
+  border-radius: var(--btn-border-radius);
+  box-shadow: var(--btn-shadow);
+}
+
+.diy-domain-btn-primary:hover:not(:disabled) {
+  background: var(--btn-hover-bg);
+}
+
+.diy-domain-btn-secondary {
+  background: color-mix(in srgb, var(--color-bg-card) 85%, transparent);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--btn-border-radius);
+}
+
+.diy-domain-btn-secondary:hover {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg-card));
+}
+
+.diy-story-scene-card {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  box-shadow: var(--card-shadow);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-scene-card {
+  background: color-mix(in srgb, white 94%, var(--color-primary));
+  border-color: color-mix(in srgb, var(--color-primary) 22%, #e2e8f0);
+}
+
+.diy-story-scene-header {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 88%, #0f172a),
+    color-mix(in srgb, var(--color-accent) 72%, #0f172a)
+  );
+  color: #fff;
+}
+
+.diy-story-scene-stage {
+  background: color-mix(in srgb, var(--color-bg-page) 82%, #020617);
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diy-story-scene-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.diy-story-scene-copy {
+  border-top: none;
+  background: color-mix(in srgb, var(--color-bg-card) 96%, transparent);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-scene-copy {
+  background: linear-gradient(180deg, color-mix(in srgb, white 96%, var(--color-primary)), white);
+}
+
+.diy-story-scene-copy p {
+  color: var(--color-text-primary);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-scene-copy p {
+  color: #334155;
+}
+
+.diy-story-scene-nav {
+  background: color-mix(in srgb, var(--color-bg-card) 92%, transparent);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-scene-nav {
+  background: white;
+}
+
+/* Legacy footer class — kept for finales still using the old stack */
+.diy-story-scene-footer {
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 92%, transparent);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-scene-footer {
+  background: linear-gradient(180deg, color-mix(in srgb, white 96%, var(--color-primary)), white);
+}
+
+.diy-story-scene-footer p {
+  color: var(--color-text-primary);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-story-scene-footer p {
+  color: #334155;
+}
+
+/* Mission Complete / happy-ending dock — always readable on white footer */
+.diy-mission-complete-footer {
+  background: #ffffff !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.diy-mission-complete-title {
+  color: #0f172a !important;
+}
+
+.diy-mission-complete-body,
+.diy-mission-complete-footer p {
+  color: #1e293b !important;
+}
+
+.diy-mission-complete-panel {
+  background: color-mix(in srgb, white 96%, var(--color-primary));
+  border-color: color-mix(in srgb, var(--color-primary) 22%, #e2e8f0);
+}
+
+/* Centered Mission Complete celebration card */
+.diy-mission-complete-card {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, #e2e8f0);
+  box-shadow:
+    0 12px 40px rgba(15, 23, 42, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+.diy-mission-complete-card .diy-mission-complete-title {
+  color: #0f172a !important;
+}
+
+.diy-mission-complete-card .diy-mission-complete-body {
+  color: #334155 !important;
+}
+
+.diy-story-scene-visual {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-primary) 65%, #06030f) 0%,
+    color-mix(in srgb, var(--color-accent) 45%, #0a0618) 55%,
+    color-mix(in srgb, var(--color-secondary) 35%, #04020a) 100%
+  );
+}
+
+.diy-story-scene-visual--alt {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-secondary) 55%, #06030f) 0%,
+    color-mix(in srgb, var(--color-primary) 50%, #0a0618) 55%,
+    color-mix(in srgb, var(--color-accent) 30%, #04020a) 100%
+  );
+}
+
+.diy-story-scene-visual--warm {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent) 50%, #1a0f08) 0%,
+    color-mix(in srgb, var(--color-primary) 45%, #120a18) 55%,
+    color-mix(in srgb, var(--color-secondary) 35%, #08040c) 100%
+  );
+}
+
+.diy-problem-statement-card {
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 94%, #020617);
+  box-shadow: var(--card-shadow);
+}
+
+.diy-problem-statement-section {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 42%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-bg-card));
+}
+
+.diy-problem-statement-section--challenge {
+  border-color: color-mix(in srgb, var(--status-success) 42%, transparent);
+  background: color-mix(in srgb, var(--status-success) 8%, var(--color-bg-card));
+}
+
+.diy-problem-statement-badge {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  color: var(--color-text-primary);
+}
+
+.diy-problem-statement-badge--challenge {
+  border-color: color-mix(in srgb, var(--status-success) 40%, transparent);
+  background: color-mix(in srgb, var(--status-success) 14%, transparent);
+}
+
+.diy-quiz-shell {
+  background: var(--page-bg-gradient);
+  color: var(--color-text-primary);
+}
+
+.diy-quiz-header {
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.diy-quiz-progress-track {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.diy-quiz-progress-fill {
+  background: var(--progress-fill);
+}
+
+.diy-quiz-badge {
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.diy-quiz-question-card {
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 92%, transparent);
+  box-shadow: var(--card-shadow);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-question-card {
+  background: color-mix(in srgb, white 95%, var(--color-primary));
+}
+
+.diy-quiz-option {
+  border: 2px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  color: var(--color-text-primary);
+}
+
+.diy-quiz-option:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.diy-quiz-option--correct {
+  border-color: var(--status-success) !important;
+  background: color-mix(in srgb, var(--status-success) 12%, transparent) !important;
+}
+
+.diy-quiz-option--wrong {
+  border-color: var(--status-error) !important;
+  background: color-mix(in srgb, var(--status-error) 10%, transparent) !important;
+}
+
+.diy-quiz-intro-shell {
+  background: var(--page-bg-gradient);
+  color: var(--color-text-primary);
+}
+
+.diy-quiz-intro-card {
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 90%, transparent);
+  box-shadow: var(--card-shadow);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-intro-card {
+  background: color-mix(in srgb, white 94%, var(--color-primary));
+}
+
+.diy-quiz-intro-mission {
+  border: 2px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg-card));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.diy-quiz-intro-prompt {
+  border: 2px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg-card));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-intro-mission,
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-intro-prompt {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.diy-quiz-complete-card {
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 94%, transparent);
+  box-shadow: var(--card-shadow);
+}
+
+.diy-lab-root[data-scene-tone='light'] .diy-quiz-complete-card {
+  background: color-mix(in srgb, white 96%, var(--color-primary));
+}
+
+.diy-simulation-shell {
+  background: var(--page-bg-gradient);
+  color: var(--color-text-primary);
+}
+
+.diy-simulation-panel {
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
+}
+
+.diy-simulation-stage {
+  border: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-bg-card) 70%, #020617),
+    color-mix(in srgb, var(--color-bg-page) 90%, #010409)
+  );
+}
+
+.diy-simulation-device {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  background: color-mix(in srgb, var(--color-bg-card) 85%, #020617);
+}
+
+.diy-simulation-key--active {
+  border-color: var(--color-primary) !important;
+  background: color-mix(in srgb, var(--color-primary) 28%, transparent) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.diy-simulation-lcd {
+  border: 2px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  background: color-mix(in srgb, var(--color-bg-page) 92%, #000);
+}
+
+.diy-simulation-lcd--enter { color: var(--color-secondary); }
+.diy-simulation-lcd--granted { color: var(--status-success); }
+.diy-simulation-lcd--denied { color: var(--status-error); }
+
+/* ═══════════════════════════════════════════
+   DIY Immersive Lab — domain scenes
+   ═══════════════════════════════════════════ */
+
+.diy-immersive-lab {
+  background: #0a0f14;
+  min-height: 0;
+}
+
+.diy-immersive-body,
+.diy-immersive-workspace,
+.diy-immersive-canvas {
+  min-height: 0;
+}
+
+.diy-immersive-tray {
+  min-height: 0;
+}
+
+.diy-immersive-scene-bg {
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* Per-domain assembly backdrop (matches Class 6 project-domain feel) */
+.diy-scene-agritech .diy-immersive-scene-bg {
+  background:
+    linear-gradient(180deg, #87ceeb 0%, #b8e6b8 38%, #4ade80 62%, #166534 100%);
+}
+
+.diy-scene-smart-infra .diy-immersive-scene-bg {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(249, 115, 22, 0.2) 0%, transparent 55%),
+    linear-gradient(180deg, #0f172a 0%, #1e293b 45%, #0b1220 100%);
+}
+
+.diy-scene-mobility .diy-immersive-scene-bg {
+  background:
+    radial-gradient(ellipse 65% 40% at 70% 10%, rgba(251, 146, 60, 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, #1c0a04 0%, #2a1408 40%, #140a04 100%);
+}
+
+.diy-scene-defence .diy-immersive-scene-bg {
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 0%, rgba(34, 197, 94, 0.16) 0%, transparent 50%),
+    linear-gradient(180deg, #040806 0%, #0a140c 45%, #030504 100%);
+}
+
+.diy-scene-aerospace .diy-immersive-scene-bg {
+  background-color: #020617;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 28% 42%, rgba(186, 230, 253, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 48% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 72% 28%, rgba(165, 243, 252, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 88% 55%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 62% 72%, rgba(199, 210, 254, 0.8), transparent),
+    radial-gradient(1px 1px at 18% 78%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 40% 60%, rgba(125, 211, 252, 0.55), transparent),
+    radial-gradient(ellipse 80% 50% at 50% -5%, rgba(56, 189, 248, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 85% 15%, rgba(99, 102, 241, 0.32) 0%, transparent 50%),
+    linear-gradient(180deg, #020617 0%, #0b1b3d 42%, #071228 72%, #020617 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+.diy-scene-it-ai .diy-immersive-scene-bg {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(217, 70, 239, 0.22) 0%, transparent 55%),
+    linear-gradient(180deg, #0d0518 0%, #1a0a2e 45%, #06030f 100%);
+}
+
+.diy-scene-health .diy-immersive-scene-bg {
+  background:
+    linear-gradient(180deg, #e0f2fe 0%, #ccfbf1 40%, #99f6e4 70%, #0f766e 100%);
+}
+
+/* .diy-immersive-mascot removed — bottom-right mascot no longer rendered */
+
+/* Component tray — botanical panel */
+.diy-tray-scroll {
+  scrollbar-width: thin;
+}
+
+.diy-tray-card {
+  border-width: 1px;
+}
+
+.diy-tray-card--hover {
+  transform: translateY(-2px);
+}
+
+.diy-tray-card--placed {
+  opacity: 0.88;
+}
+
+.diy-tray-leaf-decor {
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--diy-tray-accent, #15803d) 8%, transparent) 100%);
+}
+
+.diy-tray-leaf-icon {
+  position: absolute;
+  bottom: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-12deg);
+  font-size: 3.5rem;
+  opacity: 0.18;
+  filter: blur(0.3px);
+}
+
+.diy-scene-agritech .diy-tray-leaf-icon {
+  font-size: 4rem;
+  opacity: 0.22;
+}
+
+.diy-immersive-nav-btn:hover:not(.diy-immersive-nav-btn--active) {
+  opacity: 0.85;
+}
+
+/* ═══════════════════════════════════════════
+   My Space — glass command deck
+   ═══════════════════════════════════════════ */
+
+.domain-myspace-glass {
+  position: relative;
+  background: rgba(15, 23, 42, 0.32);
+  border: var(--card-border-width) solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-radius: var(--card-border-radius);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.domain-myspace-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-accent-bar);
+  background-size: 200% 100%;
+  animation: domain-border-flow 6s linear infinite;
+}
+
+[data-domain='agritech'] .domain-myspace-glass,
+[data-domain='health'] .domain-myspace-glass {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* Edit profile modal — opaque panel so text stays readable over the overlay */
+.domain-edit-profile-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 36rem;
+  max-height: min(92vh, 44rem);
+  background: var(--sidebar-bg, #111827);
+  color: var(--color-text-primary, #f8fafc);
+  border: var(--card-border-width, 1px) solid var(--card-border-color, rgba(255, 255, 255, 0.12));
+  border-radius: 1.25rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.domain-edit-profile-modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2;
+  background: var(--card-accent-bar, linear-gradient(90deg, #22c55e, #14b8a6));
+  background-size: 200% 100%;
+  animation: domain-border-flow 6s linear infinite;
+}
+
+.domain-edit-profile-modal-header,
+.domain-edit-profile-modal-footer {
+  flex-shrink: 0;
+  background: inherit;
+}
+
+.domain-edit-profile-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-accent, #16a34a) 45%, transparent) transparent;
+}
+
+.domain-edit-profile-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.domain-edit-profile-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.domain-edit-profile-modal-body::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent, #16a34a) 45%, transparent);
+  border-radius: 9999px;
+}
+
+.domain-edit-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 8.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .domain-edit-profile-btn {
+    width: 100%;
+  }
+}
+
+.domain-edit-profile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.domain-edit-profile-btn--secondary {
+  background: transparent;
+  color: var(--color-text-primary, #14532d);
+  border: 1.5px solid color-mix(in srgb, var(--color-accent, #16a34a) 45%, transparent);
+}
+
+.domain-edit-profile-btn--secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent, #16a34a) 10%, transparent);
+}
+
+.domain-edit-profile-btn--primary {
+  background: var(--color-primary, #166534);
+  color: #fff;
+  border: 1.5px solid var(--color-primary, #166534);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-primary, #166534) 28%, transparent);
+}
+
+.domain-edit-profile-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.dark .domain-edit-profile-modal,
+[data-theme='dark'] .domain-edit-profile-modal {
+  background: color-mix(in srgb, var(--sidebar-bg, #0f172a) 96%, #000);
+}
+
+[data-domain='agritech'] .domain-edit-profile-modal,
+[data-domain='health'] .domain-edit-profile-modal {
+  background: #fffdf5;
+  color: var(--color-text-primary);
+}
+
+[data-domain='health'] .domain-edit-profile-modal {
+  background: #f0fdfa;
+}
+
+.domain-myspace-stat {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.domain-myspace-stat:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--card-shadow);
+}
+
+.domain-myspace-active-row {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  animation: domain-myspace-row-pulse 3s ease-in-out infinite;
+}
+
+@keyframes domain-myspace-row-pulse {
+  0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 12%, transparent); }
+  50% { box-shadow: 0 0 24px color-mix(in srgb, var(--color-accent) 28%, transparent); }
+}
+
+.domain-myspace-streak {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+  border: var(--card-border-width) solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.domain-myspace-streak-flame {
+  animation: domain-myspace-flame 2s ease-in-out infinite;
+}
+
+@keyframes domain-myspace-flame {
+  0%, 100% { transform: scale(1) rotate(-4deg); }
+  50% { transform: scale(1.08) rotate(4deg); }
+}
+
+.domain-myspace-explore-card {
+  position: relative;
+  overflow: hidden;
+  border: var(--card-border-width) solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: var(--card-border-radius);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent) 28%, transparent),
+    rgba(15, 23, 42, 0.45)
+  );
+  backdrop-filter: blur(8px);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-domain='agritech'] .domain-myspace-explore-card,
+[data-domain='health'] .domain-myspace-explore-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent) 22%, transparent),
+    rgba(255, 255, 255, 0.38)
+  );
+}
+
+.domain-myspace-explore-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.domain-myspace-achievement-unlocked {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.domain-myspace-achievement-locked {
+  opacity: 0.55;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+}
+
+.domain-myspace-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--card-border-radius) + 0.5rem);
+  background: var(--hero-bg);
+  border: var(--card-border-width) solid var(--card-border-color);
+  box-shadow: var(--card-shadow);
+}
+
+.domain-myspace-nav {
+  background: var(--navbar-bg);
+  border-top: 1px solid var(--navbar-border-bottom);
+  backdrop-filter: blur(14px);
+}
+
+.domain-myspace-scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.03) 3px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+  animation: domain-myspace-scan 8s linear infinite;
+}
+
+@keyframes domain-myspace-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.domain-myspace-activity-icon {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+}

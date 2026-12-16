@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-09-10T06:22:34.996Z",
+  "simplifyError": "0.01",
+  "textureSize": "1024",
+  "budgetBytes": 819200,
+  "totalBefore": 15074988,
+  "totalAfter": 13839988,
+  "overBudget": 1,
+  "failed": 0,
+  "skipped": 2,
+  "rows": [
+    {
+      "rel": "intrusion-alert-system/fnaf_sb_east_arcade_security_room.glb",
+      "before": 1998376,
+      "after": 1994208,
+      "ok": true
+    },
+    {
+      "rel": "obstacle-alert-system/animated_floating_astronaut_in_space_suit_loop.glb",
+      "before": 10115352,
+      "after": 10115352,
+      "ok": true,
+      "skipped": true,
+      "reason": "skinned/animated — skip aggressive simplify"
+    },
+    {
+      "rel": "smart-drainage-monitoring/plastic_bag_rigged.glb",
+      "before": 1706072,
+      "after": 1706072,
+      "ok": true,
+      "skipped": true,
+      "reason": "skinned/animated — skip aggressive simplify"
+    },
+    {
+      "rel": "smart-drainage-monitoring/water_wave_for_ar.glb",
+      "before": 1255188,
+      "after": 24356,
+      "ok": true
+    }
+  ]
+}

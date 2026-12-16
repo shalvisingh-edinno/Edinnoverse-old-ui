@@ -1,0 +1,14 @@
+BlockyCode named sounds (trimmed, mono, normalised from the originals below)
+
+meow.mp3  - "Meow of a Siamese cat" by freemaster2, CC0
+            https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav
+cheer.mp3 - "Hurray" by starlite (PDSounds), Public domain
+            https://commons.wikimedia.org/wiki/File:Hurray.ogg
+boing.mp3 - "Boing raw" by cfork, CC BY 4.0 (attribution required)
+            https://commons.wikimedia.org/wiki/File:Boing_raw.ogg
+            https://freesound.org/people/cfork/sounds/7967
+            https://creativecommons.org/licenses/by/4.0/
+beep.mp3  - "Beep example", Public domain
+            https://commons.wikimedia.org/wiki/File:Beep_example.ogg
+pop.mp3   - "Mouth pop" by cori (PDSounds), Public domain
+            https://commons.wikimedia.org/wiki/File:Mouth_pop.ogg

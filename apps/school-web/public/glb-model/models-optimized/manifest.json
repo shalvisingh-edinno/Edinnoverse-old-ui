@@ -1,0 +1,3122 @@
+{
+  "version": 2,
+  "generated": "2026-10-08T10:14:18.006Z",
+  "quality": 150,
+  "files": {
+    "temperature-monitor/dagashiya_shop.glb": {
+      "before": 6951056,
+      "after": 657316,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6150
+    },
+    "temperature-monitor/DHT  Sensor.glb": {
+      "before": 556064,
+      "after": 546024,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 49124
+    },
+    "temperature-monitor/ambulance.glb": {
+      "before": 2009216,
+      "after": 345108,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3705
+    },
+    "temperature-monitor/bed_curtain_vital_monitor.glb": {
+      "before": 1264676,
+      "after": 309032,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8404
+    },
+    "temperature-monitor/doctor_in_a_white_coat.glb": {
+      "before": 1911448,
+      "after": 877636,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 89937
+    },
+    "temperature-monitor/heart_rate_monitor.glb": {
+      "before": 1231084,
+      "after": 202184,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3553
+    },
+    "temperature-monitor/hoda_sleeping.glb": {
+      "before": 6825884,
+      "after": 2628160,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 41398
+    },
+    "temperature-monitor/hospital.glb": {
+      "before": 1267632,
+      "after": 119032,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1869
+    },
+    "temperature-monitor/hospital_bed.glb": {
+      "before": 1531392,
+      "after": 371996,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 35386
+    },
+    "temperature-monitor/hospital_bench.glb": {
+      "before": 40064,
+      "after": 39848,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5242
+    },
+    "temperature-monitor/hospital_curtain_hanging.glb": {
+      "before": 1624536,
+      "after": 349036,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3480
+    },
+    "temperature-monitor/hospital_reception.glb": {
+      "before": 7636192,
+      "after": 1556672,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 32597
+    },
+    "temperature-monitor/medical_professional_with_clipboard.glb": {
+      "before": 2064956,
+      "after": 631560,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 96395
+    },
+    "temperature-monitor/nurse.glb": {
+      "before": 2604360,
+      "after": 824552,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 28552
+    },
+    "temperature-monitor/nurse_in_light_blue_scrubs.glb": {
+      "before": 1736900,
+      "after": 719276,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 95824
+    },
+    "temperature-monitor/patient_hurt_holding_his_stomach.glb": {
+      "before": 999664,
+      "after": 291708,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 9984
+    },
+    "temperature-monitor/police_car.glb": {
+      "before": 1585644,
+      "after": 472960,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 68033
+    },
+    "temperature-monitor/rumah_sakit_uksw.glb": {
+      "before": 5095000,
+      "after": 2448852,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 67855
+    },
+    "temperature-monitor/sci_fi_lab_machine.glb": {
+      "before": 2419924,
+      "after": 524704,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 37111
+    },
+    "temperature-monitor/shopping_mall.glb": {
+      "before": 280180,
+      "after": 41260,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 352
+    },
+    "temperature-monitor/wheelchair.glb": {
+      "before": 1134200,
+      "after": 244284,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8928
+    },
+    "temperature-monitor/white_coat_physician_with_stethoscope.glb": {
+      "before": 2899880,
+      "after": 1051148,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 127766
+    },
+    "alcohol-detection-alert/MQ3 Sensor.glb": {
+      "before": 199324,
+      "after": 188328,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 30328
+    },
+    "auto-headlight-system/road.glb": {
+      "before": 778076,
+      "after": 745836,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 11725,
+      "vramBefore": 16757064,
+      "vramAfter": 2094633
+    },
+    "auto-headlight-system/street-road.glb": {
+      "before": 658332,
+      "after": 215828,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 156236
+    },
+    "common/color-sensor-tcs3200.glb": {
+      "before": 62792,
+      "after": 63292,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 7736,
+      "vramBefore": 681,
+      "vramAfter": 85
+    },
+    "common/led-green.glb": {
+      "before": 13532,
+      "after": 13496,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2088
+    },
+    "common/led-yellow.glb": {
+      "before": 13576,
+      "after": 13540,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2088
+    },
+    "obstacle-alert-system/animated_floating_astronaut_in_space_suit_loop.glb": {
+      "before": 10115352,
+      "after": 4046352,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 58312
+    },
+    "aircraft-b-scope-radar/aircraft-cessna.glb": {
+      "before": 247700,
+      "after": 322204,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 7516,
+      "vramBefore": 6627103,
+      "vramAfter": 828388
+    },
+    "aircraft-b-scope-radar/aircraft-crj900.glb": {
+      "before": 40056,
+      "after": 54788,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 979,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "aircraft-b-scope-radar/aircraft.glb": {
+      "before": 100460,
+      "after": 122400,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4305,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "aircraft-b-scope-radar/airfield.glb": {
+      "before": 378344,
+      "after": 425972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 16706,
+      "vramBefore": 3922330,
+      "vramAfter": 490291
+    },
+    "aircraft-b-scope-radar/cloud-test.glb": {
+      "before": 67472,
+      "after": 75468,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 800,
+      "vramBefore": 2789212,
+      "vramAfter": 348652
+    },
+    "aircraft-b-scope-radar/control-tower.glb": {
+      "before": 180360,
+      "after": 195404,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 788,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "aircraft-b-scope-radar/dubai-clouds.glb": {
+      "before": 61732,
+      "after": 53284,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 12
+    },
+    "aircraft-b-scope-radar/pilot.glb": {
+      "before": 89756,
+      "after": 70296,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": false,
+      "triangles": 532
+    },
+    "aircraft-b-scope-radar/road.glb": {
+      "before": 80388,
+      "after": 123556,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 27,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "aircraft-b-scope-radar/xwing-cockpit.glb": {
+      "before": 148564,
+      "after": 161696,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 14008,
+      "vramBefore": 1398692,
+      "vramAfter": 174836
+    },
+    "alcohol-detection-alert/ambulance_with_interior.glb": {
+      "before": 216636,
+      "after": 183136,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 9640
+    },
+    "alcohol-detection-alert/brandon_laying_down.glb": {
+      "before": 351692,
+      "after": 405824,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 18991,
+      "vramBefore": 2898166,
+      "vramAfter": 362271
+    },
+    "alcohol-detection-alert/gm_hospitals_stand_design.glb": {
+      "before": 649488,
+      "after": 541764,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 80781
+    },
+    "alcohol-detection-alert/laying_vomiting.glb": {
+      "before": 264784,
+      "after": 289204,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 14500,
+      "vramBefore": 1743258,
+      "vramAfter": 217907
+    },
+    "alcohol-detection-alert/medical_professional_with_clipboard.glb": {
+      "before": 690280,
+      "after": 447660,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 72384
+    },
+    "alcohol-detection-alert/old_hospital_stretcher.glb": {
+      "before": 379364,
+      "after": 132296,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1274
+    },
+    "alcohol-detection-alert/stw_ambulance.glb": {
+      "before": 124488,
+      "after": 105516,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4150
+    },
+    "auto-headlight-system/lamborghini-countach-lpi-800-4.glb": {
+      "before": 2518168,
+      "after": 1315832,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 259849
+    },
+    "automated-waste-segregation/dumpster-closed.glb": {
+      "before": 797068,
+      "after": 166024,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 4928
+    },
+    "automated-waste-segregation/dumpster-open.glb": {
+      "before": 797068,
+      "after": 166024,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 4928
+    },
+    "automated-waste-segregation/flushable_wipes.glb": {
+      "before": 171256,
+      "after": 28952,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 664
+    },
+    "automated-waste-segregation/food_garbage.glb": {
+      "before": 20058652,
+      "after": 1086092,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 356457
+    },
+    "automated-waste-segregation/garbage_bag.glb": {
+      "before": 844940,
+      "after": 266476,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 775
+    },
+    "automated-waste-segregation/garbage_bag_white_lowpoly.glb": {
+      "before": 1932104,
+      "after": 133692,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4579
+    },
+    "automated-waste-segregation/hay_fruit_composter.glb": {
+      "before": 16320672,
+      "after": 843960,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 418225
+    },
+    "automated-waste-segregation/peeled_banana_22.glb": {
+      "before": 1705000,
+      "after": 243524,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3000
+    },
+    "automated-waste-segregation/simple_trash_box.glb": {
+      "before": 930508,
+      "after": 63348,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 490
+    },
+    "automated-waste-segregation/trash.glb": {
+      "before": 5494104,
+      "after": 640484,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 44228
+    },
+    "automated-waste-segregation/trash__garbage_002_3d_scan.glb": {
+      "before": 2950692,
+      "after": 301976,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 88507
+    },
+    "automated-waste-segregation/worker_beta.glb": {
+      "before": 671768,
+      "after": 293100,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 3838
+    },
+    "automatic-dustbin/1965_ford_mustang_coupe_289.glb": {
+      "before": 980416,
+      "after": 1271776,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 25177,
+      "vramBefore": 25801574,
+      "vramAfter": 3225197
+    },
+    "automatic-dustbin/1965_ford_mustang_shelby_gt350.glb": {
+      "before": 1139292,
+      "after": 1163452,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 33030,
+      "vramBefore": 17613030,
+      "vramAfter": 2201629
+    },
+    "automatic-dustbin/1967_ford_mustang_shelby_cobra_gt500.glb": {
+      "before": 599404,
+      "after": 668940,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10349,
+      "vramBefore": 27216609,
+      "vramAfter": 1833144
+    },
+    "automatic-dustbin/dirty_dustbin.glb": {
+      "before": 163940,
+      "after": 159320,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5255,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "automatic-dustbin/garbage_bag.glb": {
+      "before": 565556,
+      "after": 378972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 20862
+    },
+    "automatic-dustbin/garbage_can.glb": {
+      "before": 561148,
+      "after": 394512,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 7726
+    },
+    "automatic-dustbin/gentleman_reading_news_paper.glb": {
+      "before": 263036,
+      "after": 238788,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 27936
+    },
+    "automatic-dustbin/kid_maps_people_omg.glb": {
+      "before": 102980,
+      "after": 195952,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5960,
+      "vramBefore": 4881121,
+      "vramAfter": 610140
+    },
+    "automatic-dustbin/low_poly_business_girl_002.glb": {
+      "before": 36896,
+      "after": 33940,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1794
+    },
+    "automatic-dustbin/manuel_animated_001_-_3d_dancing_man.glb": {
+      "before": 760100,
+      "after": 737804,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 23406
+    },
+    "automatic-dustbin/minecraft_apartment_building.glb": {
+      "before": 10512784,
+      "after": 10542232,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 831937,
+      "vramBefore": 2789212,
+      "vramAfter": 348652
+    },
+    "automatic-dustbin/modern_luxury_apartment_building.glb": {
+      "before": 228464,
+      "after": 190112,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 32117
+    },
+    "automatic-dustbin/plastic_trash_bin.glb": {
+      "before": 137416,
+      "after": 115456,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2064,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "automatic-dustbin/residential_complex_modern_apartment_building.glb": {
+      "before": 804312,
+      "after": 1013276,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 30284,
+      "vramBefore": 16735954,
+      "vramAfter": 2091994
+    },
+    "automatic-dustbin/road_straight.glb": {
+      "before": 125936,
+      "after": 105608,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 62,
+      "vramBefore": 6973030,
+      "vramAfter": 348652
+    },
+    "automatic-dustbin/sophia_animated_003_-_animated_3d_woman.glb": {
+      "before": 328112,
+      "after": 310460,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 16475
+    },
+    "automatic-dustbin/trash_bin.glb": {
+      "before": 168724,
+      "after": 145364,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 36022
+    },
+    "automatic-dustbin/two_people_met.glb": {
+      "before": 1079136,
+      "after": 974552,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 23868
+    },
+    "color-sorting-machine/aperture-truck-container-pack.glb": {
+      "before": 137092,
+      "after": 122024,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6437
+    },
+    "color-sorting-machine/conveyor-machine.glb": {
+      "before": 222920,
+      "after": 235976,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 5860,
+      "vramBefore": 22313697,
+      "vramAfter": 697303
+    },
+    "color-sorting-machine/factory.glb": {
+      "before": 208664,
+      "after": 140276,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4429
+    },
+    "color-sorting-machine/package-box.glb": {
+      "before": 101836,
+      "after": 90712,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 26722
+    },
+    "color-sorting-machine/plastic-crate.glb": {
+      "before": 255084,
+      "after": 77260,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 50
+    },
+    "color-sorting-machine/shipping-container-20ft.glb": {
+      "before": 39572,
+      "after": 39340,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4818
+    },
+    "color-sorting-machine/worker-beta.glb": {
+      "before": 204012,
+      "after": 275972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 3838,
+      "vramBefore": 3748004,
+      "vramAfter": 468500
+    },
+    "color-sorting-machine/workers-animated.glb": {
+      "before": 391852,
+      "after": 592392,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 2804,
+      "vramBefore": 9762243,
+      "vramAfter": 1220280
+    },
+    "common/16x2 LCD display.glb": {
+      "before": 299668,
+      "after": 294976,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 40979
+    },
+    "common/Buzzer.glb": {
+      "before": 12400,
+      "after": 12396,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 876
+    },
+    "common/LDR sensor.glb": {
+      "before": 12236,
+      "after": 12072,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1456
+    },
+    "common/OLED display.glb": {
+      "before": 12356,
+      "after": 12252,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 994
+    },
+    "common/PIR sensor.glb": {
+      "before": 33164,
+      "after": 30860,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5682
+    },
+    "common/Servo Motor MG90.glb": {
+      "before": 472960,
+      "after": 374328,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 36542
+    },
+    "common/Soil Moisture sensor module.glb": {
+      "before": 61080,
+      "after": 54488,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8516
+    },
+    "common/Ultrasonic Sensor.glb": {
+      "before": 295036,
+      "after": 276084,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 47542
+    },
+    "common/arduino-uno.glb": {
+      "before": 415700,
+      "after": 415700,
+      "status": "copied",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 42695,
+      "vramBefore": 1210337,
+      "vramAfter": 1210337
+    },
+    "common/bearded_man_-_low_poly_animated.glb": {
+      "before": 643004,
+      "after": 682700,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 3480,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "common/cyberpunk_car.glb": {
+      "before": 301152,
+      "after": 255520,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 11087,
+      "vramBefore": 22313697,
+      "vramAfter": 697303
+    },
+    "common/environment/abandoned_building.glb": {
+      "before": 318676,
+      "after": 172512,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6495
+    },
+    "common/environment/as17_rhododendron_ponticum_common_rhododendron.glb": {
+      "before": 329304,
+      "after": 620828,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3348,
+      "vramBefore": 16037970,
+      "vramAfter": 2004746
+    },
+    "common/environment/building_06.glb": {
+      "before": 955216,
+      "after": 970836,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 75918,
+      "vramBefore": 697303,
+      "vramAfter": 87163
+    },
+    "common/environment/light-pole.glb": {
+      "before": 35444,
+      "after": 36272,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1452,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "common/environment/low_poly_trees_free.glb": {
+      "before": 784084,
+      "after": 720576,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1266
+    },
+    "common/environment/mango_tree.glb": {
+      "before": 890020,
+      "after": 945972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 31303,
+      "vramBefore": 5578424,
+      "vramAfter": 697303
+    },
+    "common/environment/monstera_tree.glb": {
+      "before": 557492,
+      "after": 589480,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 25428,
+      "vramBefore": 9762243,
+      "vramAfter": 697303
+    },
+    "common/environment/old_building.glb": {
+      "before": 331300,
+      "after": 126576,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 494,
+      "vramBefore": 11156849,
+      "vramAfter": 348652
+    },
+    "common/environment/palm_tree_02_lowpoly.glb": {
+      "before": 559312,
+      "after": 40992,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 49
+    },
+    "common/environment/street-light.glb": {
+      "before": 271436,
+      "after": 254188,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 551
+    },
+    "common/environment/stylized_tree.glb": {
+      "before": 857932,
+      "after": 837116,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 62533
+    },
+    "common/environment/sun_with_2k_textures.glb": {
+      "before": 202868,
+      "after": 125748,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 16652
+    },
+    "common/environment/the_moon.glb": {
+      "before": 257356,
+      "after": 233700,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3938
+    },
+    "common/environment/tree.glb": {
+      "before": 435752,
+      "after": 435792,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 25464,
+      "vramBefore": 196116,
+      "vramAfter": 24515
+    },
+    "common/environment/tree_3d_model_001.glb": {
+      "before": 358956,
+      "after": 324284,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1136
+    },
+    "common/environment/tree_animate.glb": {
+      "before": 724556,
+      "after": 586800,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 1170,
+      "vramBefore": 7321682,
+      "vramAfter": 1133117
+    },
+    "common/environment/wall-light.glb": {
+      "before": 13096,
+      "after": 12032,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1442
+    },
+    "common/led.glb": {
+      "before": 13728,
+      "after": 13696,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2112
+    },
+    "common/low-poly_cars.glb": {
+      "before": 183964,
+      "after": 159992,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4606,
+      "vramBefore": 5578424,
+      "vramAfter": 174326
+    },
+    "common/soil-moisture-sensor-probe.glb": {
+      "before": 46500,
+      "after": 46448,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 7584
+    },
+    "defence-security-alert/MQ2 sensor (Smoke sensor).glb": {
+      "before": 198880,
+      "after": 188428,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 30328
+    },
+    "defence-security-alert/cyberpunk-apartment.glb": {
+      "before": 816580,
+      "after": 479600,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 9142
+    },
+    "defence-security-alert/escape_run.glb": {
+      "before": 1920796,
+      "after": 684612,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 9710
+    },
+    "defence-security-alert/escape_slow_run.glb": {
+      "before": 1916600,
+      "after": 681568,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 9710
+    },
+    "defence-security-alert/japanese_type_95_ha-go.glb": {
+      "before": 152904,
+      "after": 186604,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2970,
+      "vramBefore": 2963538,
+      "vramAfter": 370442
+    },
+    "defence-security-alert/military_base.glb": {
+      "before": 836272,
+      "after": 1079488,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 15724,
+      "vramBefore": 19524485,
+      "vramAfter": 2440561
+    },
+    "defence-security-alert/polish_soldier.glb": {
+      "before": 1902964,
+      "after": 2787328,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": false,
+      "triangles": 120057,
+      "vramBefore": 57178849,
+      "vramAfter": 7147356
+    },
+    "defence-security-alert/smoke_detector_a5.glb": {
+      "before": 320548,
+      "after": 178852,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6220
+    },
+    "defence-security-alert/smoke_room.glb": {
+      "before": 1845832,
+      "after": 3327196,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 45532,
+      "vramBefore": 115752305,
+      "vramAfter": 14469038
+    },
+    "defence-security-alert/soldier.glb": {
+      "before": 957844,
+      "after": 789084,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 52807
+    },
+    "defence-security-alert/solider_walk.glb": {
+      "before": 1650664,
+      "after": 1638888,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 24347
+    },
+    "defence-security-alert/tvman_smoke.glb": {
+      "before": 105456,
+      "after": 74256,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6
+    },
+    "defence-security-alert/vietnam_coast_guard.glb": {
+      "before": 6373424,
+      "after": 8489840,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": false,
+      "triangles": 59962,
+      "vramBefore": 223834276,
+      "vramAfter": 27979284
+    },
+    "display-parking-distance/2003_lincoln_town_car.glb": {
+      "before": 309536,
+      "after": 223940,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 4388
+    },
+    "display-parking-distance/car_parking_game_ready_assets.glb": {
+      "before": 744560,
+      "after": 344896,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3917,
+      "vramBefore": 36434765,
+      "vramAfter": 1154993
+    },
+    "display-parking-distance/f1_mini_cooper.glb": {
+      "before": 499656,
+      "after": 490956,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 45165
+    },
+    "display-parking-distance/parking_garage_entrance_gates.glb": {
+      "before": 265528,
+      "after": 73884,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 4436
+    },
+    "display-parking-distance/security_guard__rigged_3d_model.glb": {
+      "before": 737400,
+      "after": 295352,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 13235
+    },
+    "engine-overheating-warning/opel-gt.glb": {
+      "before": 542700,
+      "after": 463748,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 9745
+    },
+    "engine-overheating-warning/road.glb": {
+      "before": 98588,
+      "after": 135096,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 87,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "flood-level-monitoring/canal-fence.glb": {
+      "before": 310924,
+      "after": 237900,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6478,
+      "vramBefore": 22313697,
+      "vramAfter": 697303
+    },
+    "flood-level-monitoring/distribution-pole.glb": {
+      "before": 33396,
+      "after": 31884,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4564
+    },
+    "flood-level-monitoring/led-green.glb": {
+      "before": 13496,
+      "after": 13424,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2060
+    },
+    "flood-level-monitoring/led-yellow.glb": {
+      "before": 13540,
+      "after": 13468,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2060
+    },
+    "flood-level-monitoring/officer-cap.glb": {
+      "before": 133916,
+      "after": 130516,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 16180
+    },
+    "flood-level-monitoring/psx-beach-pack.glb": {
+      "before": 207500,
+      "after": 246776,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1752,
+      "vramBefore": 4270981,
+      "vramAfter": 533873
+    },
+    "flood-level-monitoring/water-surface.glb": {
+      "before": 159252,
+      "after": 158960,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 3600
+    },
+    "flood-level-monitoring/whistle-blow.glb": {
+      "before": 11656,
+      "after": 8012,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 678
+    },
+    "flood-level-monitoring/whistle.glb": {
+      "before": 88712,
+      "after": 81048,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 952,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "intrusion-alert-system/fnaf_sb_east_arcade_security_room.glb": {
+      "before": 1994208,
+      "after": 3608840,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 42749,
+      "vramBefore": 110789468,
+      "vramAfter": 13848684
+    },
+    "launch-countdown-aerospace/7 Segment Display.glb": {
+      "before": 35212,
+      "after": 35212,
+      "status": "copied",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4528,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "launch-countdown-aerospace/animated-wall-clock.glb": {
+      "before": 140216,
+      "after": 144016,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 12556,
+      "vramBefore": 522977,
+      "vramAfter": 65372
+    },
+    "launch-countdown-aerospace/animation-rocket-stom.glb": {
+      "before": 797748,
+      "after": 379676,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 119987
+    },
+    "launch-countdown-aerospace/apollo-command-module.glb": {
+      "before": 381688,
+      "after": 516344,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 19483,
+      "vramBefore": 9762243,
+      "vramAfter": 1220280
+    },
+    "launch-countdown-aerospace/arduino-display-kit.glb": {
+      "before": 745144,
+      "after": 371256,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 119953
+    },
+    "launch-countdown-aerospace/bio-man.glb": {
+      "before": 313972,
+      "after": 317896,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 39814,
+      "vramBefore": 697303,
+      "vramAfter": 87163
+    },
+    "launch-countdown-aerospace/black-hole-galaxy.glb": {
+      "before": 204132,
+      "after": 143460,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 962
+    },
+    "launch-countdown-aerospace/business-man.glb": {
+      "before": 225472,
+      "after": 254872,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 29859,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "launch-countdown-aerospace/earth-globe-hologram.glb": {
+      "before": 90560,
+      "after": 88528,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 6151
+    },
+    "launch-countdown-aerospace/half-life-scientists.glb": {
+      "before": 61980,
+      "after": 76448,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1691,
+      "vramBefore": 514806,
+      "vramAfter": 64351
+    },
+    "launch-countdown-aerospace/kickelhahn-tower.glb": {
+      "before": 138396,
+      "after": 155404,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3007,
+      "vramBefore": 2789212,
+      "vramAfter": 348652
+    },
+    "launch-countdown-aerospace/large-rocket-cameraman.glb": {
+      "before": 424828,
+      "after": 437368,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 3672,
+      "vramBefore": 435814,
+      "vramAfter": 54477
+    },
+    "launch-countdown-aerospace/man-in-suit.glb": {
+      "before": 29828,
+      "after": 36004,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3627,
+      "vramBefore": 1397330,
+      "vramAfter": 174666
+    },
+    "launch-countdown-aerospace/nasa-alien.glb": {
+      "before": 380208,
+      "after": 568844,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 22839,
+      "vramBefore": 15340667,
+      "vramAfter": 1917583
+    },
+    "launch-countdown-aerospace/nasa-opportunity-rover.glb": {
+      "before": 174388,
+      "after": 244356,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 9024,
+      "vramBefore": 5578424,
+      "vramAfter": 697303
+    },
+    "launch-countdown-aerospace/rocket-ship.glb": {
+      "before": 330168,
+      "after": 277596,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 54704
+    },
+    "launch-countdown-aerospace/rocket-stand.glb": {
+      "before": 330116,
+      "after": 340532,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 18287,
+      "vramBefore": 2789212,
+      "vramAfter": 348652
+    },
+    "launch-countdown-aerospace/scp-scientist.glb": {
+      "before": 347620,
+      "after": 402336,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 23358,
+      "vramBefore": 3486515,
+      "vramAfter": 435814
+    },
+    "launch-countdown-aerospace/shriharikota-launchpad.glb": {
+      "before": 500360,
+      "after": 587044,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 14890,
+      "vramBefore": 11156849,
+      "vramAfter": 1394606
+    },
+    "launch-countdown-aerospace/simple-antenna-tower.glb": {
+      "before": 28928,
+      "after": 27088,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5892
+    },
+    "launch-countdown-aerospace/spaceship-technology-room.glb": {
+      "before": 2329220,
+      "after": 2023972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 215257
+    },
+    "launch-countdown-aerospace/transmission-tower-400kv.glb": {
+      "before": 99324,
+      "after": 99324,
+      "status": "copied",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 7944,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "launch-countdown-aerospace/u2-dragon-lady.glb": {
+      "before": 199192,
+      "after": 207180,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 14721,
+      "vramBefore": 1045955,
+      "vramAfter": 130744
+    },
+    "launch-countdown-aerospace/vikram-lander.glb": {
+      "before": 247272,
+      "after": 289780,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 17625,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "motion-detection-light/banana_plant_with_pot.glb": {
+      "before": 618360,
+      "after": 504340,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 24834
+    },
+    "motion-detection-light/free_pothos_potted_plant_-_money_plant.glb": {
+      "before": 342344,
+      "after": 329276,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 14559,
+      "vramBefore": 27892122,
+      "vramAfter": 871629
+    },
+    "motion-detection-light/high_school.glb": {
+      "before": 813384,
+      "after": 1039928,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": false,
+      "triangles": 34377,
+      "vramBefore": 18478531,
+      "vramAfter": 2309816
+    },
+    "motion-detection-light/sprog3_dcc_command_station_programmer_cradle.glb": {
+      "before": 23660,
+      "after": 23408,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3315
+    },
+    "motion-detection-light/the_moon.glb": {
+      "before": 257356,
+      "after": 233700,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3938
+    },
+    "obstacle-alert-system/boulder.glb": {
+      "before": 572840,
+      "after": 470836,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5918
+    },
+    "obstacle-alert-system/curiosity_rover_clean.glb": {
+      "before": 688512,
+      "after": 861032,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 20509,
+      "vramBefore": 11156849,
+      "vramAfter": 1394606
+    },
+    "obstacle-alert-system/debris-rocks.glb": {
+      "before": 814080,
+      "after": 456788,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 693
+    },
+    "obstacle-alert-system/moon-giordano-bruno-crater.glb": {
+      "before": 416192,
+      "after": 194688,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2751,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "obstacle-alert-system/rock_10.glb": {
+      "before": 700856,
+      "after": 402640,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2840
+    },
+    "rainwater-tank-monitoring/brick-house.glb": {
+      "before": 486548,
+      "after": 350580,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 626
+    },
+    "rainwater-tank-monitoring/house.glb": {
+      "before": 348428,
+      "after": 288356,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1677
+    },
+    "rainwater-tank-monitoring/water-tank.glb": {
+      "before": 175576,
+      "after": 127320,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3024
+    },
+    "secure-access-it/4x4 keypad ).glb": {
+      "before": 47836,
+      "after": 47260,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8594
+    },
+    "secure-access-it/a_group_of_student.glb": {
+      "before": 898476,
+      "after": 681572,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 82246
+    },
+    "secure-access-it/classroom.glb": {
+      "before": 638136,
+      "after": 247536,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 133486
+    },
+    "secure-access-it/female-teacher.glb": {
+      "before": 1733440,
+      "after": 595048,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 14204
+    },
+    "secure-access-it/keypad-door-lock.glb": {
+      "before": 147868,
+      "after": 109376,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1771,
+      "vramBefore": 22313697,
+      "vramAfter": 697303
+    },
+    "secure-access-it/ps1_psx_high_school_character.glb": {
+      "before": 178524,
+      "after": 169060,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 1074
+    },
+    "secure-access-it/school_bus.glb": {
+      "before": 442044,
+      "after": 313812,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 16216
+    },
+    "secure-access-it/student.glb": {
+      "before": 1196732,
+      "after": 941888,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 15111,
+      "vramBefore": 33579500,
+      "vramAfter": 4197437
+    },
+    "secure-access-it/student_2.glb": {
+      "before": 1711360,
+      "after": 1593380,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 106800
+    },
+    "secure-access-it/wooden-door-animated.glb": {
+      "before": 68448,
+      "after": 58228,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 360
+    },
+    "smart-drainage-monitoring/damaged-wall.glb": {
+      "before": 98336,
+      "after": 171016,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2202,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "smart-drainage-monitoring/low-poly_whiskey_bottle.glb": {
+      "before": 29568,
+      "after": 62880,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 76,
+      "vramBefore": 2091909,
+      "vramAfter": 261489
+    },
+    "smart-drainage-monitoring/plastic_bag_rigged.glb": {
+      "before": 207276,
+      "after": 190252,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": false,
+      "triangles": 9218,
+      "vramBefore": 697303,
+      "vramAfter": 87163
+    },
+    "smart-drainage-monitoring/plastic_bottle.glb": {
+      "before": 22180,
+      "after": 46212,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 576,
+      "vramBefore": 5578424,
+      "vramAfter": 697303
+    },
+    "smart-drainage-monitoring/plastic_water_bottle.glb": {
+      "before": 50100,
+      "after": 49984,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10296
+    },
+    "smart-drainage-monitoring/redbull_drink.glb": {
+      "before": 97032,
+      "after": 43424,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 2180
+    },
+    "smart-drainage-monitoring/scattered_maple_leaves.glb": {
+      "before": 53336,
+      "after": 55848,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 12,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-drainage-monitoring/shop.glb": {
+      "before": 26484,
+      "after": 43880,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 299,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-drainage-monitoring/trash_bag.glb": {
+      "before": 78096,
+      "after": 104440,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 7428,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-drainage-monitoring/water-surface.glb": {
+      "before": 159252,
+      "after": 158960,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 3600
+    },
+    "smart-drip-level-monitoring/saline_stand.glb": {
+      "before": 48720,
+      "after": 47144,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10180
+    },
+    "smart-rainwater-conservation/amla_plant.glb": {
+      "before": 160312,
+      "after": 184524,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 9996,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-rainwater-conservation/bird.glb": {
+      "before": 93504,
+      "after": 46468,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 810
+    },
+    "smart-rainwater-conservation/clover_grass.glb": {
+      "before": 112476,
+      "after": 161160,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10620,
+      "vramBefore": 5578424,
+      "vramAfter": 697303
+    },
+    "smart-rainwater-conservation/farmer_animation.glb": {
+      "before": 463488,
+      "after": 458268,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 4769
+    },
+    "smart-rainwater-conservation/farmer_riding_bullock_cart.glb": {
+      "before": 1014864,
+      "after": 971704,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 72452
+    },
+    "smart-rainwater-conservation/fishermans_hut.glb": {
+      "before": 73308,
+      "after": 203076,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 609,
+      "vramBefore": 8367636,
+      "vramAfter": 1045955
+    },
+    "smart-rainwater-conservation/flower.glb": {
+      "before": 36780,
+      "after": 46684,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 368,
+      "vramBefore": 697303,
+      "vramAfter": 87163
+    },
+    "smart-rainwater-conservation/low_poly_diorama_small_farm.glb": {
+      "before": 1865060,
+      "after": 2090000,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 24801,
+      "vramBefore": 40792228,
+      "vramAfter": 5099028
+    },
+    "smart-rainwater-conservation/rain-drop-sensor-module.glb": {
+      "before": 61080,
+      "after": 54488,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8516
+    },
+    "smart-rainwater-conservation/raindrop-sensor-probe.glb": {
+      "before": 28304,
+      "after": 26348,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4140
+    },
+    "smart-rainwater-conservation/riverdell_farm.glb": {
+      "before": 208408,
+      "after": 307080,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 6542,
+      "vramBefore": 11156849,
+      "vramAfter": 1394606
+    },
+    "smart-rainwater-conservation/rock_photogrammetry_scan.glb": {
+      "before": 279508,
+      "after": 266712,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 43489
+    },
+    "smart-rainwater-conservation/scarecrow.glb": {
+      "before": 272576,
+      "after": 296656,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 18288,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "smart-rainwater-conservation/swing.glb": {
+      "before": 123324,
+      "after": 169024,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8806,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "smart-rainwater-conservation/swing_with_garland.glb": {
+      "before": 244872,
+      "after": 294692,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 18044,
+      "vramBefore": 5578424,
+      "vramAfter": 697303
+    },
+    "smart-rainwater-conservation/tractor_low_poly.glb": {
+      "before": 94048,
+      "after": 118884,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4626,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-rainwater-conservation/turk_koylu.glb": {
+      "before": 547904,
+      "after": 382384,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 76094
+    },
+    "smart-rainwater-conservation/village_house.glb": {
+      "before": 50252,
+      "after": 78036,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3646,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-rainwater-conservation/village_market_stall.glb": {
+      "before": 355076,
+      "after": 374576,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 9992,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "smart-rainwater-conservation/water_container.glb": {
+      "before": 409496,
+      "after": 576840,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 4593,
+      "vramBefore": 18827182,
+      "vramAfter": 2353398
+    },
+    "smart-rainwater-conservation/water_export.glb": {
+      "before": 828896,
+      "after": 837300,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 3200,
+      "vramBefore": 348652,
+      "vramAfter": 43581
+    },
+    "smart-rainwater-conservation/water_manhole_cover.glb": {
+      "before": 151676,
+      "after": 224924,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3715,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "smart-rainwater-conservation/windmill_pump_farm.glb": {
+      "before": 519656,
+      "after": 534668,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 24528,
+      "vramBefore": 4183818,
+      "vramAfter": 522977
+    },
+    "soil-dryness-detection/OLED display.glb": {
+      "before": 12356,
+      "after": 12252,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 994
+    },
+    "soil-dryness-detection/Soil Moisture sensor module.glb": {
+      "before": 61080,
+      "after": 54488,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8516
+    },
+    "soil-dryness-detection/al-wakrah-stadium.glb": {
+      "before": 12709648,
+      "after": 4959084,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1132595
+    },
+    "soil-dryness-detection/arduino-uno.glb": {
+      "before": 418520,
+      "after": 418520,
+      "status": "copied",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 43125,
+      "vramBefore": 1210337,
+      "vramAfter": 1210337
+    },
+    "soil-dryness-detection/bearded_man_-_low_poly_animated.glb": {
+      "before": 705152,
+      "after": 680768,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 3446,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "soil-dryness-detection/building_06.glb": {
+      "before": 955216,
+      "after": 970836,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 75918,
+      "vramBefore": 697303,
+      "vramAfter": 87163
+    },
+    "soil-dryness-detection/dribble.glb": {
+      "before": 12650584,
+      "after": 1661268,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/football.glb": {
+      "before": 205480,
+      "after": 128096,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1440,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "soil-dryness-detection/kick-soccerball.glb": {
+      "before": 12605616,
+      "after": 1646200,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/kneeing-soccerball.glb": {
+      "before": 12621948,
+      "after": 1651944,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/led.glb": {
+      "before": 14308,
+      "after": 14056,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 2259
+    },
+    "soil-dryness-detection/light.glb": {
+      "before": 13416,
+      "after": 11980,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1570
+    },
+    "soil-dryness-detection/mango_tree.glb": {
+      "before": 890020,
+      "after": 945972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 31303,
+      "vramBefore": 5578424,
+      "vramAfter": 697303
+    },
+    "soil-dryness-detection/monstera_tree.glb": {
+      "before": 557492,
+      "after": 589480,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 25428,
+      "vramBefore": 9762243,
+      "vramAfter": 697303
+    },
+    "soil-dryness-detection/run-backward.glb": {
+      "before": 12614368,
+      "after": 1648836,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/run-forward.glb": {
+      "before": 12622752,
+      "after": 1651676,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/run-look-back.glb": {
+      "before": 12666868,
+      "after": 1662484,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/running-backward.glb": {
+      "before": 12614168,
+      "after": 1648388,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/running-right-turn.glb": {
+      "before": 12618576,
+      "after": 1649036,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/running-slide.glb": {
+      "before": 12635296,
+      "after": 1656428,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/shannon_goalkeeper_colored.glb": {
+      "before": 1151796,
+      "after": 838644,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 48146
+    },
+    "soil-dryness-detection/soil-moisture-sensor-probe.glb": {
+      "before": 46500,
+      "after": 46448,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 7584
+    },
+    "soil-dryness-detection/strong-gesture.glb": {
+      "before": 12641956,
+      "after": 1655716,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 49619
+    },
+    "soil-dryness-detection/stylized_tree.glb": {
+      "before": 857932,
+      "after": 837116,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 62533
+    },
+    "soil-dryness-detection/tree_animate.glb": {
+      "before": 724556,
+      "after": 586800,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 1170,
+      "vramBefore": 7321682,
+      "vramAfter": 1133117
+    },
+    "soil-dryness-detection/tv_screen.glb": {
+      "before": 11892,
+      "after": 11768,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 60
+    },
+    "soil-dryness-detection/watering_can.glb": {
+      "before": 158996,
+      "after": 125984,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 11016
+    },
+    "vehicle-speedometer/Joystick Module.glb": {
+      "before": 81420,
+      "after": 79504,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 13968
+    },
+    "visitor-counter/IR sensor.glb": {
+      "before": 135516,
+      "after": 134540,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 21176
+    },
+    "visitor-counter/brandon_walking.glb": {
+      "before": 1232564,
+      "after": 615716,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 18991,
+      "vramBefore": 22771302,
+      "vramAfter": 1277481
+    },
+    "visitor-counter/cyberpunk_women.glb": {
+      "before": 410052,
+      "after": 339048,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 49257
+    },
+    "visitor-counter/girl.glb": {
+      "before": 269528,
+      "after": 251464,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 22900
+    },
+    "visitor-counter/idle_talking_phone.glb": {
+      "before": 272072,
+      "after": 96264,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 1552
+    },
+    "visitor-counter/kyiv_motherland_monument_ukraine.glb": {
+      "before": 227952,
+      "after": 197996,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10891
+    },
+    "visitor-counter/monumental_portal.glb": {
+      "before": 970764,
+      "after": 215156,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4546
+    },
+    "visitor-counter/museum_interior.glb": {
+      "before": 5848224,
+      "after": 2204312,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 516417
+    },
+    "visitor-counter/nathan_walking_man.glb": {
+      "before": 1153500,
+      "after": 302352,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 21506
+    },
+    "visitor-counter/old_russian_men.glb": {
+      "before": 294740,
+      "after": 294508,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 29759
+    },
+    "visitor-counter/scp_guard.glb": {
+      "before": 793836,
+      "after": 647700,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 7881
+    },
+    "visitor-counter/shrimple_stair.glb": {
+      "before": 2552,
+      "after": 2552,
+      "status": "copied",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 31,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "visitor-counter/walk-japanese-man.glb": {
+      "before": 1047068,
+      "after": 273360,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 21962
+    },
+    "visitor-counter/walking_2.glb": {
+      "before": 906044,
+      "after": 510028,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true,
+      "triangles": 9825
+    },
+    "automated-waste-segregation/dump_truck.glb": {
+      "before": 3928144,
+      "after": 530724,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 34307,
+      "vramBefore": 20919091,
+      "vramAfter": 1045955
+    },
+    "automated-waste-segregation/walking.glb": {
+      "before": 4616400,
+      "after": 1264892,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 43054,
+      "vramBefore": 34974148,
+      "vramAfter": 4371784
+    },
+    "automated-waste-segregation/pull_plant.glb": {
+      "before": 4725756,
+      "after": 1296812,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 43054,
+      "vramBefore": 34974148,
+      "vramAfter": 4371784
+    },
+    "crop-ripeness-analyzer/fruit-seller-set.glb": {
+      "before": 2163900,
+      "after": 190392,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3581,
+      "vramBefore": 6973030,
+      "vramAfter": 348652
+    },
+    "crop-ripeness-analyzer/pickup-truck.glb": {
+      "before": 1725472,
+      "after": 124164,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 5047,
+      "vramBefore": 5578424,
+      "vramAfter": 174326
+    },
+    "crop-ripeness-analyzer/storage-shelves.glb": {
+      "before": 261688,
+      "after": 45508,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 788,
+      "vramBefore": 697303,
+      "vramAfter": 87163
+    },
+    "crop-ripeness-analyzer/tomato.glb": {
+      "before": 1612588,
+      "after": 180208,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 19192,
+      "vramBefore": 5578424,
+      "vramAfter": 174326
+    },
+    "crop-ripeness-analyzer/wooden-crates.glb": {
+      "before": 2610964,
+      "after": 159328,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1120,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "emergency-braking-system/side-warehouse.glb": {
+      "before": 4601524,
+      "after": 454972,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 58562,
+      "vramBefore": 18478531,
+      "vramAfter": 675512
+    },
+    "emergency-braking-system/workers-duo.glb": {
+      "before": 3995368,
+      "after": 689928,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 37248,
+      "vramBefore": 16735273,
+      "vramAfter": 2091909
+    },
+    "emergency-braking-system/cardboard-box.glb": {
+      "before": 109420,
+      "after": 20636,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 12,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "emergency-braking-system/cardboard-box-set.glb": {
+      "before": 2781376,
+      "after": 127200,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1188,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "emergency-braking-system/barrier.glb": {
+      "before": 955308,
+      "after": 85824,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 454,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "emergency-braking-system/floor-stones.glb": {
+      "before": 1714824,
+      "after": 104460,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 108,
+      "vramBefore": 11156849,
+      "vramAfter": 348652
+    },
+    "emergency-braking-system/psx-old-house.glb": {
+      "before": 555904,
+      "after": 63080,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 534,
+      "vramBefore": 5578424,
+      "vramAfter": 174326
+    },
+    "emergency-braking-system/psx-old-warehouse.glb": {
+      "before": 173376,
+      "after": 71580,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 792,
+      "vramBefore": 1394606,
+      "vramAfter": 174326
+    },
+    "emergency-braking-system/rocks.glb": {
+      "before": 1959252,
+      "after": 108864,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1980,
+      "vramBefore": 11156849,
+      "vramAfter": 348652
+    },
+    "emergency-braking-system/side-warehouses.glb": {
+      "before": 1514120,
+      "after": 141820,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1930,
+      "vramBefore": 11156849,
+      "vramAfter": 348652
+    },
+    "emergency-braking-system/street-curve.glb": {
+      "before": 308744,
+      "after": 50120,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4048,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "emergency-braking-system/traffic-cone.glb": {
+      "before": 648892,
+      "after": 70724,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 388,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "emergency-braking-system/walk-characters-a.glb": {
+      "before": 1991824,
+      "after": 673080,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 17739,
+      "vramBefore": 22771345,
+      "vramAfter": 2846434
+    },
+    "emergency-braking-system/workers.glb": {
+      "before": 4522072,
+      "after": 730464,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 3128,
+      "vramBefore": 13946061,
+      "vramAfter": 1743258
+    },
+    "emergency-braking-system/pedestrian-hit.glb": {
+      "before": 6363280,
+      "after": 4679092,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 86308
+    },
+    "emergency-braking-system/standing-thumbs-up.glb": {
+      "before": 6242256,
+      "after": 3345720,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": true,
+      "animated": true,
+      "triangles": 86308
+    },
+    "space-debris-detection/earth_animation.glb": {
+      "before": 1837676,
+      "after": 708924,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": true,
+      "triangles": 15872,
+      "vramBefore": 8368128,
+      "vramAfter": 8368128
+    },
+    "space-debris-detection/fire_animation.glb": {
+      "before": 301244,
+      "after": 60228,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": true,
+      "triangles": 6507,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "space-debris-detection/rock_from_space.glb": {
+      "before": 235760,
+      "after": 169144,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 57100,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "space-debris-detection/satellite.glb": {
+      "before": 176304,
+      "after": 156336,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10298,
+      "vramBefore": 16735273,
+      "vramAfter": 522977
+    },
+    "space-debris-detection/spacexs_dragon_capsule.glb": {
+      "before": 107276,
+      "after": 86788,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 23806,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "space-debris-detection/vesta.glb": {
+      "before": 319308,
+      "after": 262596,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 39216,
+      "vramBefore": 5578424,
+      "vramAfter": 174326
+    },
+    "patient-assistance-alert/adjustable-bedside-table.glb": {
+      "before": 1238204,
+      "after": 168668,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 3036,
+      "vramBefore": 16735273,
+      "vramAfter": 2091909
+    },
+    "patient-assistance-alert/fire-alarm-panel.glb": {
+      "before": 2940868,
+      "after": 394464,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 1216,
+      "vramBefore": 22313697,
+      "vramAfter": 2789212
+    },
+    "patient-assistance-alert/medicine-box-pack.glb": {
+      "before": 278928,
+      "after": 117620,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 48,
+      "vramBefore": 4532470,
+      "vramAfter": 566559
+    },
+    "patient-assistance-alert/medicine.glb": {
+      "before": 1563660,
+      "after": 293024,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 274,
+      "vramBefore": 27892122,
+      "vramAfter": 3486515
+    },
+    "patient-assistance-alert/touch-sensor.glb": {
+      "before": 848764,
+      "after": 81128,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10092,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "patient-assistance-alert/laying-sleeping.glb": {
+      "before": 3057040,
+      "after": 953756,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": true,
+      "animated": true
+    },
+    "common/IR sensor.glb": {
+      "before": 135516,
+      "after": 134540,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 21176
+    },
+    "common/DHT  Sensor.glb": {
+      "before": 556064,
+      "after": 546024,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 49124
+    },
+    "common/MQ3 Sensor.glb": {
+      "before": 199324,
+      "after": 188328,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 30328
+    },
+    "common/MQ2 sensor (Smoke sensor).glb": {
+      "before": 198880,
+      "after": 188428,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 30328
+    },
+    "common/7 Segment Display.glb": {
+      "before": 35212,
+      "after": 35212,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 4528,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "common/4x4 keypad ).glb": {
+      "before": 47836,
+      "after": 47260,
+      "status": "ok",
+      "textureSize": 512,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8594
+    },
+    "common/rain-drop-sensor-module.glb": {
+      "before": 61080,
+      "after": 54488,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 8516
+    },
+    "common/touch-sensor.glb": {
+      "before": 848764,
+      "after": 81128,
+      "status": "ok",
+      "textureSize": 1024,
+      "skinned": false,
+      "animated": false,
+      "triangles": 10092,
+      "vramBefore": 0,
+      "vramAfter": 0
+    },
+    "common/rfid-reader.glb": {
+      "before": 332056,
+      "after": 332056,
+      "status": "ok"
+    },
+    "common/laser-diode-sensor.glb": {
+      "before": 137652,
+      "after": 137652,
+      "status": "ok"
+    },
+    "common/L293D Motor Driver.glb": {
+      "before": 812016,
+      "after": 134612,
+      "status": "ok"
+    },
+    "common/Relay Module.glb": {
+      "before": 1142880,
+      "after": 176552,
+      "status": "ok"
+    },
+    "common/Flame Sensor.glb": {
+      "before": 284864,
+      "after": 32080,
+      "status": "ok"
+    }
+  }
+}

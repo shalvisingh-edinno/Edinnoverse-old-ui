@@ -1,0 +1,108 @@
+{
+  "generated": "2026-10-08T10:14:18.009Z",
+  "source": "public/glb-model/models-cdn",
+  "files": {
+    "alcohol-detection-alert/administering-cpr.fbx": {
+      "before": 8696416,
+      "after": 943780,
+      "status": "ok",
+      "output": "alcohol-detection-alert/administering-cpr.glb"
+    },
+    "alcohol-detection-alert/walking.fbx": {
+      "before": 8072432,
+      "after": 906880,
+      "status": "ok",
+      "output": "alcohol-detection-alert/walking.glb"
+    },
+    "defence-security-alert/walking_soldier.fbx": {
+      "before": 499164,
+      "after": 144892,
+      "status": "ok",
+      "output": "defence-security-alert/walking_soldier.glb"
+    },
+    "engine-overheating-warning/entering-car.fbx": {
+      "before": 1329840,
+      "after": 641372,
+      "status": "ok",
+      "output": "engine-overheating-warning/entering-car.glb"
+    },
+    "engine-overheating-warning/exiting-car.fbx": {
+      "before": 1358992,
+      "after": 646044,
+      "status": "ok",
+      "output": "engine-overheating-warning/exiting-car.glb"
+    },
+    "flood-level-monitoring/hand-raising.fbx": {
+      "before": 4885584,
+      "after": 584404,
+      "status": "ok",
+      "output": "flood-level-monitoring/hand-raising.glb"
+    },
+    "intrusion-alert-system/Running.fbx": {
+      "before": 2390624,
+      "after": 1675836,
+      "status": "ok",
+      "output": "intrusion-alert-system/Running.glb"
+    },
+    "intrusion-alert-system/Walking.fbx": {
+      "before": 2772992,
+      "after": 1699872,
+      "status": "ok",
+      "output": "intrusion-alert-system/Walking.glb"
+    },
+    "motion-detection-light/guard-walking.fbx": {
+      "before": 5363200,
+      "after": 918344,
+      "status": "ok",
+      "output": "motion-detection-light/guard-walking.glb"
+    },
+    "secure-access-it/button-push-boy.fbx": {
+      "before": 31872032,
+      "after": 12593816,
+      "status": "ok",
+      "output": "secure-access-it/button-push-boy.glb"
+    },
+    "secure-access-it/button-push.fbx": {
+      "before": 4385872,
+      "after": 589208,
+      "status": "ok",
+      "output": "secure-access-it/button-push.glb"
+    },
+    "secure-access-it/walking-boy.fbx": {
+      "before": 31788320,
+      "after": 12591796,
+      "status": "ok",
+      "output": "secure-access-it/walking-boy.glb"
+    },
+    "secure-access-it/walking.fbx": {
+      "before": 4434480,
+      "after": 593940,
+      "status": "ok",
+      "output": "secure-access-it/walking.glb"
+    },
+    "smart-drip-level-monitoring/nurse-standard-walk.fbx": {
+      "before": 8250448,
+      "after": 916472,
+      "status": "ok",
+      "output": "smart-drip-level-monitoring/nurse-standard-walk.glb"
+    },
+    "smart-drip-level-monitoring/nurse-standing-torch.fbx": {
+      "before": 8348800,
+      "after": 914436,
+      "status": "ok",
+      "output": "smart-drip-level-monitoring/nurse-standing-torch.glb"
+    },
+    "emergency-braking-system/standing-thumbs-up.fbx": {
+      "before": 6242256,
+      "after": 3345720,
+      "status": "ok",
+      "output": "emergency-braking-system/standing-thumbs-up.glb"
+    },
+    "patient-assistance-alert/laying-sleeping.fbx": {
+      "before": 3057040,
+      "after": 953756,
+      "status": "ok",
+      "output": "patient-assistance-alert/laying-sleeping.glb"
+    }
+  }
+}

@@ -1,0 +1,711 @@
+@import '@edinnoverse/ui/styles/globals.css';
+@import '../styles/domain-theme.css';
+@import '../styles/edi-quest-animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations for LMS */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.4s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Domain mascot animations */
+@keyframes domain-mascot-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-22px) scale(1.02); }
+}
+
+@keyframes domain-mascot-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes domain-mascot-orbit-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes domain-mascot-glow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+@keyframes domain-mascot-particle {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+  50% { transform: translate(6px, -8px) scale(1.2); opacity: 1; }
+}
+
+.domain-mascot-float { animation: domain-mascot-float 3.8s ease-in-out infinite; will-change: transform; }
+.domain-mascot-orbit { animation: domain-mascot-orbit 12s linear infinite; }
+.domain-mascot-orbit-reverse { animation: domain-mascot-orbit-reverse 18s linear infinite; }
+.domain-mascot-glow { animation: domain-mascot-glow 5s ease-in-out infinite; }
+.domain-mascot-particle { animation: domain-mascot-particle 3s ease-in-out infinite; }
+.domain-mascot-particle-delayed { animation: domain-mascot-particle 3s ease-in-out infinite; animation-delay: -1s; }
+.domain-mascot-particle-slow { animation: domain-mascot-particle 4s ease-in-out infinite; animation-delay: -2s; }
+
+@keyframes domain-star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.8); }
+}
+
+@keyframes domain-holo-ring-pulse {
+  0%, 100% { opacity: 0.45; transform: rotateX(70deg) scale(1); }
+  50% { opacity: 1; transform: rotateX(70deg) scale(1.06); }
+}
+
+@keyframes domain-holo-ring-spin {
+  from { transform: rotateX(70deg) rotateZ(0deg); }
+  to { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+@keyframes domain-platform-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+@keyframes domain-platform-sweep {
+  0% { transform: rotate(0deg); opacity: 0.25; }
+  50% { opacity: 0.7; }
+  100% { transform: rotate(360deg); opacity: 0.25; }
+}
+
+@keyframes domain-rise-particle {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-140px) scale(1.3); opacity: 0; }
+}
+
+@keyframes domain-border-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes domain-shooting-star {
+  0% { transform: translateX(0) translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(220px) translateY(140px); opacity: 0; }
+}
+
+.domain-star {
+  animation: domain-star-twinkle 2.5s ease-in-out infinite;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.domain-holo-ring {
+  transform: rotateX(70deg);
+  border-style: solid;
+  box-shadow:
+    0 0 30px rgba(56, 189, 248, 0.45),
+    0 0 60px rgba(56, 189, 248, 0.2),
+    inset 0 0 20px rgba(56, 189, 248, 0.15);
+  animation: domain-holo-ring-pulse 3.2s ease-in-out infinite;
+}
+
+.domain-holo-ring-1 { animation-duration: 3s; }
+.domain-holo-ring-2 { animation-duration: 3.8s; animation-delay: -1.2s; }
+.domain-holo-ring-3 {
+  animation: domain-holo-ring-spin 14s linear infinite;
+  opacity: 0.55;
+}
+
+.domain-platform-glow {
+  animation: domain-platform-glow 4.5s ease-in-out infinite;
+}
+
+.domain-platform-sweep {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  animation: domain-platform-sweep 10s linear infinite;
+}
+
+.domain-rise-particle {
+  animation: domain-rise-particle 3.5s ease-out infinite;
+}
+
+.domain-mascot-cutout {
+  background: transparent;
+}
+
+.domain-border-flow {
+  animation: domain-border-flow 5s linear infinite;
+}
+
+@keyframes domain-decor-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); opacity: 0.12; }
+  50% { transform: translateY(-12px) rotate(6deg); opacity: 0.28; }
+}
+
+.domain-decor-float {
+  animation: domain-decor-float 6s ease-in-out infinite;
+}
+
+.domain-shooting-star {
+  animation: domain-shooting-star 4s ease-in-out infinite;
+}
+
+@keyframes domain-mission-wire-pulse {
+  0%, 100% { stroke-opacity: 0.45; }
+  50% { stroke-opacity: 1; }
+}
+
+@keyframes domain-mission-node-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.domain-mission-wire {
+  animation: domain-mission-wire-pulse 2.5s ease-in-out infinite;
+}
+
+.domain-mission-node {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: domain-mission-node-pulse 2s ease-in-out infinite;
+}
+
+/* Domain UI entrance & ambient animations */
+@keyframes domain-mascot-enter {
+  from { opacity: 0; transform: translateY(24px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes domain-hero-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes domain-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes domain-mission-enter {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes domain-panel-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes domain-aurora-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, 16px) scale(1.08); }
+}
+
+@keyframes domain-aurora-drift-reverse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, -12px) scale(1.06); }
+}
+
+@keyframes domain-aurora-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes domain-ring-shimmer {
+  0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+  50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.25); }
+}
+
+@keyframes domain-panel-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes domain-badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+  50% { box-shadow: 0 0 18px rgba(255, 255, 255, 0.12); }
+}
+
+@keyframes domain-stat-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes domain-scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.domain-mascot-enter { animation: domain-mascot-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.domain-hero-enter { animation: domain-hero-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.domain-fade-up { animation: domain-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.domain-stagger-2 { animation-delay: 0.15s; }
+.domain-mission-enter { animation: domain-mission-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.domain-panel-enter { animation: domain-panel-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.domain-aurora-drift { animation: domain-aurora-drift 14s ease-in-out infinite; }
+.domain-aurora-drift-reverse { animation: domain-aurora-drift-reverse 18s ease-in-out infinite; }
+.domain-aurora-pulse { animation: domain-aurora-pulse 5s ease-in-out infinite; }
+.domain-ring-shimmer { animation: domain-ring-shimmer 4s ease-in-out infinite; }
+.domain-badge-pulse { animation: domain-badge-pulse 3s ease-in-out infinite; }
+.domain-stat-card { animation: domain-stat-float 5s ease-in-out infinite; }
+.domain-stat-card:nth-child(2) { animation-delay: -2.5s; }
+
+.domain-panel-shine {
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.06) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: domain-panel-shine 8s linear infinite;
+}
+
+.domain-mission-hover:hover {
+  transform: translateY(-4px);
+}
+
+.domain-mascot-badge {
+  animation: domain-mascot-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.domain-panel-glow {
+  animation: domain-badge-pulse 4s ease-in-out infinite;
+}
+
+.domain-scanline {
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: domain-scanline 12s linear infinite;
+}
+
+/* Domain immersive scene animations */
+@keyframes domain-scene-enter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes domain-scene-cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(30px); }
+}
+
+@keyframes domain-scene-crop-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes domain-scene-windmill-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes domain-scene-tractor-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes domain-scene-car-drive {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(40px); }
+}
+
+@keyframes domain-scene-radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes domain-scene-heli-blade {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes domain-scene-rocket-flame {
+  0%, 100% { opacity: 0.6; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.4); }
+}
+
+@keyframes domain-scene-ecg-draw {
+  0% { stroke-dashoffset: 400; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes domain-scene-equipment-float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); opacity: 0.2; }
+  50% { transform: translateY(-12px) rotate(5deg); opacity: 0.35; }
+}
+
+@keyframes domain-scene-pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes domain-scene-matrix-fall {
+  0% { transform: translateY(-20px); opacity: 0; }
+  20% { opacity: 0.5; }
+  100% { transform: translateY(80px); opacity: 0; }
+}
+
+.domain-scene-enter { animation: domain-scene-enter 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.domain-scene-cloud { animation: domain-scene-cloud-drift 18s ease-in-out infinite; }
+.domain-scene-cloud-slow { animation: domain-scene-cloud-drift 28s ease-in-out infinite reverse; }
+.domain-scene-crop-sway { transform-origin: center bottom; animation: domain-scene-crop-sway 4s ease-in-out infinite; }
+.domain-scene-windmill-blades { transform-origin: 25px 55px; animation: domain-scene-windmill-spin 6s linear infinite; }
+.domain-scene-tractor { animation: domain-scene-tractor-bounce 2s ease-in-out infinite; }
+.domain-scene-car { animation: domain-scene-car-drive 4s ease-in-out infinite alternate; }
+.domain-scene-car-slow { animation: domain-scene-car-drive 6s ease-in-out infinite alternate; }
+.domain-scene-radar-sweep { transform-origin: 0 30px; animation: domain-scene-radar-sweep 4s linear infinite; }
+.domain-scene-heli-blade { transform-origin: 60px 10px; animation: domain-scene-heli-blade 0.15s linear infinite; }
+.domain-scene-rocket-flame { transform-origin: center top; animation: domain-scene-rocket-flame 0.4s ease-in-out infinite; }
+.domain-scene-ecg { stroke-dasharray: 400; animation: domain-scene-ecg-draw 3s ease-in-out infinite; }
+.domain-scene-equipment { animation: domain-scene-equipment-float 7s ease-in-out infinite; }
+.domain-scene-pulse { animation: domain-scene-pulse-glow 2s ease-in-out infinite; }
+.domain-scene-matrix { animation: domain-scene-matrix-fall 4s linear infinite; }
+.domain-scene-crane { animation: domain-scene-tractor-bounce 5s ease-in-out infinite; }
+.domain-scene-ambulance { animation: domain-scene-car-drive 3s ease-in-out infinite alternate; }
+.domain-scene-siren { animation: domain-scene-pulse-glow 0.5s ease-in-out infinite; }
+.domain-scene-station { animation: domain-scene-cloud-drift 20s ease-in-out infinite; }
+.domain-scene-lift { animation: domain-scene-tractor-bounce 3s ease-in-out infinite; }
+.domain-scene-scan { animation: domain-scanline 6s linear infinite; }
+.domain-scene-window-flicker { animation: domain-scene-pulse-glow 3s ease-in-out infinite; }
+
+.domain-themed-btn .domain-btn-icon {
+  transition: transform 0.2s ease;
+}
+
+.domain-themed-btn:hover .domain-btn-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .domain-mascot-float,
+  .domain-mascot-orbit,
+  .domain-mascot-orbit-reverse,
+  .domain-mascot-glow,
+  .domain-mascot-particle,
+  .domain-rise-particle,
+  .domain-star,
+  .domain-shooting-star,
+  .domain-holo-ring,
+  .domain-holo-ring-1,
+  .domain-holo-ring-2,
+  .domain-holo-ring-3,
+  .domain-platform-glow,
+  .domain-platform-sweep,
+  .domain-premium-border,
+  .domain-mission-wire,
+  .domain-mission-node,
+  .domain-mascot-enter,
+  .domain-hero-enter,
+  .domain-fade-up,
+  .domain-mission-enter,
+  .domain-panel-enter,
+  .domain-aurora-drift,
+  .domain-aurora-drift-reverse,
+  .domain-aurora-pulse,
+  .domain-ring-shimmer,
+  .domain-badge-pulse,
+  .domain-stat-card,
+  .domain-panel-shine,
+  .domain-scanline,
+  .domain-scene-enter,
+  .domain-scene-cloud,
+  .domain-scene-cloud-slow,
+  .domain-scene-crop-sway,
+  .domain-scene-windmill-blades,
+  .domain-scene-tractor,
+  .domain-scene-car,
+  .domain-scene-car-slow,
+  .domain-scene-radar-sweep,
+  .domain-scene-heli-blade,
+  .domain-scene-rocket-flame,
+  .domain-scene-ecg,
+  .domain-scene-equipment,
+  .domain-scene-pulse,
+  .domain-scene-matrix,
+  .domain-scene-crane,
+  .domain-scene-ambulance,
+  .domain-scene-siren,
+  .domain-scene-station,
+  .domain-scene-lift,
+  .domain-scene-scan,
+  .domain-scene-window-flicker {
+    animation: none !important;
+  }
+
+  .domain-mission-hover:hover {
+    transform: none;
+  }
+}
+
+/* Smooth scroll behavior. The bar stays hidden until the page actually overflows. */
+html {
+  scroll-behavior: smooth;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ff8a1f transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff8a1f;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e56f03;
+}
+
+/* Enhanced focus styles */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ff8a1f;
+  outline-offset: 2px;
+}
+
+/* Dark mode styles */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-gray-50 {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #334155 !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: #475569 !important;
+}
+
+.dark .bg-gray-300 {
+  background-color: #64748b !important;
+}
+
+.dark .bg-gray-800 {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-gray-900 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: #1e3a8a !important;
+}
+
+.dark .bg-blue-100 {
+  background-color: #1e40af !important;
+}
+
+.dark .bg-orange-50 {
+  background-color: #c2410c !important;
+}
+
+.dark .bg-orange-100 {
+  background-color: #ea580c !important;
+}
+
+.dark .bg-purple-50 {
+  background-color: #6b21a8 !important;
+}
+
+.dark .bg-purple-100 {
+  background-color: #7c3aed !important;
+}
+
+.dark .bg-green-50 {
+  background-color: #14532d !important;
+}
+
+.dark .bg-green-100 {
+  background-color: #16a34a !important;
+}
+
+.dark .text-gray-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-gray-500 {
+  color: #64748b !important;
+}
+
+.dark .text-gray-400 {
+  color: #475569 !important;
+}
+
+.dark .text-gray-300 {
+  color: #64748b !important;
+}
+
+.dark .text-gray-200 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-gray-100 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-white {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-blue-600 {
+  color: #60a5fa !important;
+}
+
+.dark .text-blue-700 {
+  color: #3b82f6 !important;
+}
+
+.dark .text-blue-800 {
+  color: #2563eb !important;
+}
+
+.dark .text-orange-600 {
+  color: #fb923c !important;
+}
+
+.dark .text-orange-700 {
+  color: #f97316 !important;
+}
+
+.dark .text-orange-800 {
+  color: #ea580c !important;
+}
+
+.dark .text-purple-600 {
+  color: #a78bfa !important;
+}
+
+.dark .text-purple-700 {
+  color: #8b5cf6 !important;
+}
+
+.dark .text-purple-800 {
+  color: #7c3aed !important;
+}
+
+.dark .text-green-600 {
+  color: #4ade80 !important;
+}
+
+.dark .text-green-700 {
+  color: #22c55e !important;
+}
+
+.dark .text-green-800 {
+  color: #16a34a !important;
+}
+
+.dark .border-gray-200 {
+  border-color: #475569 !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #64748b !important;
+}
+
+.dark .border-gray-100 {
+  border-color: #334155 !important;
+}
+
+.dark .border-blue-200 {
+  border-color: #1e40af !important;
+}
+
+.dark .border-orange-200 {
+  border-color: #c2410c !important;
+}
+
+.dark .border-purple-200 {
+  border-color: #7c3aed !important;
+}
+
+.dark .border-green-200 {
+  border-color: #16a34a !important;
+}
+
+/* Dark mode gradient backgrounds — skip text clipped to gradient (e.g. hero name) */
+.dark .bg-gradient-to-br:not(.bg-clip-text) {
+  @apply from-gray-800 via-gray-900 to-black;
+}
+
+.dark .bg-gradient-to-r:not(.bg-clip-text) {
+  @apply from-gray-700 via-gray-800 to-gray-900;
+}
+
+/* Dark mode shadow */
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Upload to Uno: hide R3F drei <Html> scene labels (default z-index ~16M). */
+body.diy-upload-modal-open .diy-r3f-html {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

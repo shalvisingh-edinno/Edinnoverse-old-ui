@@ -1,0 +1,588 @@
+/* Edibot chat widget — launcher */
+
+.edibot-floating-root {
+  position: fixed;
+  z-index: 100;
+  touch-action: none;
+  overflow: visible;
+}
+
+.edibot-drag-handle {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.edibot-drag-handle:active {
+  cursor: grabbing;
+}
+
+.edibot-launcher-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.edibot-launcher-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 8px 18px rgba(14, 116, 178, 0.28));
+}
+
+.edibot-launcher-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  filter: drop-shadow(0 12px 24px rgba(14, 116, 178, 0.36));
+}
+
+.edibot-launcher-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 4px;
+}
+
+.edibot-launcher-image {
+  display: block;
+  width: 58px;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  background: transparent;
+  animation: edibot-avatar-bob 2.8s ease-in-out infinite;
+}
+
+.edibot-launcher-btn > span:not(.edibot-online-dot) {
+  display: block;
+  overflow: visible;
+  line-height: 0;
+}
+
+.edibot-online-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #22c55e;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+  animation: edibot-online-ping 2s ease-in-out infinite;
+}
+
+@keyframes edibot-online-ping {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes edibot-avatar-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 480px) {
+  .edibot-launcher-image {
+    width: 52px;
+  }
+
+  .edibot-online-dot {
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Panel */
+
+.edibot-panel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  border: none;
+  background: rgba(8, 28, 48, 0.18);
+}
+
+.edibot-panel-overlay.edibot-panel-overlay-visible {
+  background: rgba(8, 28, 48, 0.24);
+}
+
+@media (min-width: 640px) {
+  .edibot-panel-overlay {
+    display: none;
+  }
+
+  .edibot-panel-overlay.edibot-panel-overlay-visible {
+    display: block;
+  }
+}
+
+.edibot-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 360px;
+  max-width: calc(100vw - 48px);
+  height: min(540px, calc(100vh - 112px));
+  border-radius: 24px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(180deg, #f8fdff 0%, #ffffff 42%, #ffffff 100%);
+  box-shadow:
+    0 24px 60px rgba(14, 116, 178, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+    0 0 40px rgba(34, 211, 238, 0.12);
+  transition: box-shadow 0.25s ease;
+}
+
+.edibot-floating-root.edibot-floating-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: none;
+}
+
+.edibot-floating-expanded .edibot-panel-overlay {
+  position: absolute;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+.edibot-floating-expanded .edibot-panel {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  pointer-events: auto;
+  transform: none;
+}
+
+.edibot-panel-expanded {
+  width: min(560px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(760px, calc(100vh - 48px));
+  max-height: calc(100vh - 48px);
+  box-shadow:
+    0 32px 80px rgba(14, 116, 178, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+    0 0 48px rgba(34, 211, 238, 0.16);
+}
+
+.edibot-panel-header {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  background: linear-gradient(135deg, #ecfeff 0%, #f0f9ff 45%, #ffffff 100%);
+}
+
+.edibot-panel-header-glow {
+  position: absolute;
+  inset: -40% auto auto -20%;
+  width: 220px;
+  height: 220px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.edibot-panel-header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.edibot-panel-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+}
+
+.edibot-panel-avatar {
+  width: 52px !important;
+  height: auto !important;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 3px 8px rgba(14, 116, 178, 0.2));
+}
+
+.edibot-panel-online {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #22c55e;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+}
+
+.edibot-panel-title-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.edibot-panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0c4a6e;
+}
+
+.edibot-panel-subtitle {
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.edibot-panel-header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.edibot-panel-expand,
+.edibot-panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(255, 255, 255, 0.75);
+  color: #0e7490;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.edibot-panel-expand:hover,
+.edibot-panel-close:hover {
+  background: #ecfeff;
+  border-color: rgba(14, 116, 178, 0.35);
+  color: #0c4a6e;
+}
+
+.edibot-panel-expand:focus-visible,
+.edibot-panel-close:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.edibot-panel-expand[aria-pressed='true'] {
+  background: #ecfeff;
+  border-color: rgba(14, 116, 178, 0.45);
+  color: #0c4a6e;
+}
+
+.edibot-panel-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.06) 0%, transparent 45%),
+    linear-gradient(180deg, #f5fbff 0%, #fafcff 100%);
+}
+
+.edibot-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.edibot-msg-row-user {
+  justify-content: flex-end;
+}
+
+.edibot-msg-row-bot {
+  justify-content: flex-start;
+}
+
+.edibot-msg-avatar-slot {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+}
+
+.edibot-msg-avatar {
+  width: 30px !important;
+  height: auto !important;
+  object-fit: contain;
+  background: transparent;
+  filter: drop-shadow(0 2px 4px rgba(14, 116, 178, 0.16));
+}
+
+.edibot-bubble {
+  max-width: calc(100% - 40px);
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  box-shadow: 0 4px 14px rgba(14, 116, 178, 0.08);
+}
+
+.edibot-bubble-text {
+  white-space: pre-wrap;
+}
+
+.edibot-bubble-bot {
+  border-bottom-left-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+.edibot-bubble-user {
+  border-bottom-right-radius: 6px;
+  border: 1px solid rgba(14, 116, 178, 0.15);
+  background: linear-gradient(135deg, #0891b2 0%, #0284c7 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(8, 145, 178, 0.28);
+}
+
+.edibot-bubble-loading {
+  color: #64748b;
+}
+
+.edibot-bubble-sources {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 11px;
+  color: #64748b;
+}
+
+.edibot-bubble-sources-label {
+  font-weight: 600;
+}
+
+.edibot-panel-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+  background: rgba(248, 253, 255, 0.95);
+}
+
+.edibot-option-btn {
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #fff;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0e7490;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.edibot-option-btn:hover:not(:disabled) {
+  background: #ecfeff;
+  border-color: rgba(14, 116, 178, 0.45);
+  transform: translateY(-1px);
+}
+
+.edibot-option-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.edibot-panel-form {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+  background: #fff;
+}
+
+.edibot-input {
+  flex: 1;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #f8fdff;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #0f172a;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.edibot-input::placeholder {
+  color: #94a3b8;
+}
+
+.edibot-input:focus {
+  outline: none;
+  border-color: #22d3ee;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.edibot-input:disabled {
+  opacity: 0.6;
+}
+
+.edibot-send-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(8, 145, 178, 0.35);
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.edibot-send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(8, 145, 178, 0.42);
+}
+
+.edibot-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.edibot-send-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.edibot-typing {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.edibot-launcher-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(27, 111, 168, 0.35) 0%, transparent 70%);
+  animation: edibot-pulse 2.4s ease-out infinite;
+}
+
+.edibot-launcher-pulse.delayed {
+  animation-delay: 1.2s;
+}
+
+@keyframes edibot-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.edibot-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #bfe3f8 transparent;
+}
+
+.edibot-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.edibot-scroll::-webkit-scrollbar-thumb {
+  background: #bfe3f8;
+  border-radius: 9999px;
+}
+
+.edibot-panel-enter {
+  animation: edibot-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes edibot-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.edibot-typing-dot {
+  animation: edibot-typing 1.2s ease-in-out infinite;
+}
+
+.edibot-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.edibot-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes edibot-typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edibot-launcher-btn,
+  .edibot-launcher-image,
+  .edibot-online-dot,
+  .edibot-launcher-pulse,
+  .edibot-panel-enter,
+  .edibot-typing-dot {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .edibot-panel {
+    width: min(360px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .edibot-panel-expanded {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    height: min(760px, calc(100vh - 24px)) !important;
+    max-height: calc(100vh - 24px) !important;
+  }
+}

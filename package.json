@@ -1,0 +1,39 @@
+{
+  "name": "edinnoverse-platform",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "corepack pnpm --filter @edinnoverse/auth --filter @edinnoverse/web --filter @edinnoverse/admin -r dev",
+    "build": "corepack pnpm -r build"
+  },
+  "packageManager": "pnpm@10.33.2",
+  "pnpm": {
+    "overrides": {
+      "three": "0.169.0",
+      "@types/three": "0.169.0"
+    }
+  },
+  "devDependencies": {
+    "mini-css-extract-plugin": "^2.10.2",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.16.1",
+    "puppeteer-core": "^25.11.0"
+  },
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edinno-tech-labs/Edinnoverse-platform.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/edinno-tech-labs/Edinnoverse-platform/issues"
+  },
+  "homepage": "https://github.com/edinno-tech-labs/Edinnoverse-platform#readme"
+}

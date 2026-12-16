@@ -1,0 +1,2739 @@
+/*
+ * Edinnoverse — Figma redesign (post-login LMS only).
+ * Scoped to [data-ui='figma'] which DomainTokenRoot / DIY shell / themed
+ * dialogs set. Login and Edi-Quest screens never carry this attribute.
+ *
+ * Palette vars (--fg-*) come from lib/figma-domain-design.ts via
+ * figmaDesignToCssProperties(); legacy domain vars are remapped in
+ * getLmsDomainTokens().
+ */
+
+/* ─── Base ─────────────────────────────────────────────────────────── */
+[data-ui='figma'] {
+  font-family: var(--fg-font);
+  color: var(--fg-navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-ui='figma'].domain-token-root {
+  background: linear-gradient(180deg, var(--fg-page) 0%, var(--fg-page) 40%, var(--fg-page-deep) 100%);
+  background-attachment: fixed;
+}
+
+[data-ui='figma'].domain-token-root::before {
+  display: none;
+}
+
+[data-ui='figma'] .fg-page-wash {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 255, 255, 0.65), transparent 60%),
+    radial-gradient(900px 420px at -10% 110%, rgba(255, 255, 255, 0.45), transparent 60%);
+}
+
+/* ─── Typography helpers ───────────────────────────────────────────── */
+[data-ui='figma'] .domain-heading {
+  font-family: var(--fg-font);
+  color: var(--fg-navy);
+  letter-spacing: -0.01em;
+}
+
+[data-ui='figma'] .domain-text-muted,
+[data-ui='figma'] .domain-panel-fg-muted {
+  color: var(--fg-body);
+}
+
+[data-ui='figma'] .domain-panel-fg,
+[data-ui='figma'] .domain-hero-greeting {
+  color: var(--fg-navy);
+}
+
+[data-ui='figma'] .domain-hero-name-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--fg-navy);
+}
+
+.fg-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-body);
+}
+
+/* ─── Surfaces ─────────────────────────────────────────────────────── */
+[data-ui='figma'] .domain-card,
+[data-ui='figma'] .domain-panel-tokens,
+[data-ui='figma'] .domain-hero-panel {
+  background: var(--fg-surface);
+  border: 1px solid #eceff4;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 28, 86, 0.06), 0 1px 2px rgba(16, 28, 86, 0.04);
+}
+
+[data-ui='figma'] .domain-card::before,
+[data-ui='figma'] .domain-card::after {
+  display: none;
+}
+
+[data-ui='figma'] .domain-border-animated {
+  background: transparent;
+  animation: none;
+  padding: 0;
+}
+
+[data-ui='figma'] .domain-panel-overlay,
+[data-ui='figma'] .domain-panel-shine {
+  display: none;
+}
+
+.fg-surface {
+  background: var(--fg-surface);
+  border: 1px solid #eceff4;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 28, 86, 0.06), 0 1px 2px rgba(16, 28, 86, 0.04);
+}
+
+.fg-surface-warm {
+  background: var(--fg-surface-warm);
+  border: 1px solid rgba(16, 28, 86, 0.05);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(16, 28, 86, 0.06);
+}
+
+/* ─── Navbar ───────────────────────────────────────────────────────── */
+[data-ui='figma'] .domain-navbar {
+  /* Figma inner-screen navbar: horizontal sky gradient that lightens a touch
+     toward the bottom edge (e.g. Mobility #6E9DCE → #9BB6D8, bottom #82A8D2 → #ADC1DC). */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.12) 100%), var(--fg-navbar);
+  border-bottom: 0;
+  color: #fff;
+}
+
+[data-ui='figma'] .domain-navbar.fg-navbar--hero {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+/* ─── Badges / icon tiles ──────────────────────────────────────────── */
+[data-ui='figma'] .domain-badge {
+  background: var(--fg-accent-soft);
+  color: var(--fg-accent-text);
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+[data-ui='figma'] .domain-icon-wrap {
+  background: var(--fg-accent-soft);
+  color: var(--fg-accent-text);
+  border: 0;
+  border-radius: 12px;
+  clip-path: none;
+}
+
+/* ─── Progress ─────────────────────────────────────────────────────── */
+[data-ui='figma'] .domain-progress-track {
+  background: #e8ecf2;
+  border-radius: 999px;
+  border: 0;
+  overflow: hidden;
+}
+
+[data-ui='figma'] .domain-progress-fill {
+  background: var(--fg-action);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/* ─── Buttons (Figma: flat fill with a 3px "pressable" base) ───────── */
+[data-ui='figma'] .domain-themed-btn,
+[data-ui='figma'] .domain-themed-btn:not(.domain-themed-btn--light) {
+  font-family: var(--fg-font);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #fff;
+  background: var(--fg-action);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--fg-action-deep);
+  clip-path: none;
+  padding: 0.75rem 1.4rem;
+}
+
+[data-ui='figma'] .domain-themed-btn:hover:not(:disabled),
+[data-ui='figma'] .domain-themed-btn:not(.domain-themed-btn--light):hover {
+  background: var(--fg-action-deep);
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--fg-action-deep);
+}
+
+[data-ui='figma'] .domain-themed-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--fg-action-deep);
+}
+
+[data-ui='figma'] .domain-themed-btn::before,
+[data-ui='figma'] .domain-themed-btn::after,
+[data-ui='figma'] .domain-themed-btn:not(.domain-themed-btn--light)::before,
+[data-ui='figma'] .domain-themed-btn:not(.domain-themed-btn--light)::after {
+  display: none;
+}
+
+[data-ui='figma'] .domain-themed-btn > *,
+[data-ui='figma'] .domain-themed-btn:not(.domain-themed-btn--light) > * {
+  color: inherit;
+  text-shadow: none;
+  filter: none;
+}
+
+[data-ui='figma'] .domain-themed-btn .domain-btn-icon {
+  display: none;
+}
+
+[data-ui='figma'] .domain-themed-btn--light,
+[data-ui='figma'] .domain-themed-btn.domain-themed-btn--light {
+  color: var(--fg-navy);
+  background: #fff;
+  border: 1px solid var(--fg-line);
+  box-shadow: 0 3px 0 #dfe4ec;
+}
+
+[data-ui='figma'] .domain-themed-btn--light:hover:not(:disabled) {
+  background: var(--fg-action-soft);
+  box-shadow: 0 2px 0 #dfe4ec;
+}
+
+/* Domain-specific legacy chromes (leaf / breaker / aid-kit shapes) */
+[data-ui='figma'] [class*='domain-agri-btn-'].domain-themed-btn,
+[data-ui='figma'] [class*='domain-si-btn-'].domain-themed-btn,
+[data-ui='figma'] [class*='domain-health-btn-'].domain-themed-btn {
+  border-radius: 12px;
+  clip-path: none;
+}
+
+.fg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  padding: 0.7rem 1.3rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #fff;
+  background: var(--fg-action);
+  box-shadow: 0 3px 0 var(--fg-action-deep);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fg-btn:hover:not(:disabled) {
+  background: var(--fg-action-deep);
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 var(--fg-action-deep);
+}
+
+.fg-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.fg-btn--ghost {
+  color: var(--fg-navy);
+  background: #fff;
+  border: 1px solid var(--fg-line);
+  box-shadow: 0 3px 0 #dfe4ec;
+}
+
+.fg-btn--ghost:hover:not(:disabled) {
+  background: var(--fg-action-soft);
+  box-shadow: 0 2px 0 #dfe4ec;
+}
+
+/* ─── Inputs ───────────────────────────────────────────────────────── */
+[data-ui='figma'] .domain-input {
+  background: #fff;
+  border: 1px solid var(--fg-line);
+  border-radius: 12px;
+  color: var(--fg-navy);
+}
+
+[data-ui='figma'] .domain-input:focus {
+  border-color: var(--fg-action);
+  box-shadow: 0 0 0 3px var(--fg-action-soft);
+}
+
+/* ─── My Space / Profile surfaces ──────────────────────────────────── */
+[data-ui='figma'] .domain-myspace-glass,
+[data-ui='figma'] .domain-myspace-explore-card,
+[data-ui='figma'] .domain-edit-profile-modal,
+[data-ui='figma'] .domain-diy-project-card,
+[data-ui='figma'] .domain-mission-inset,
+[data-ui='figma'] .domain-mission-side {
+  background: #fff;
+  border: 1px solid #eceff4;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 28, 86, 0.06);
+  color: var(--fg-navy);
+}
+
+/* ─── Scrollbars ───────────────────────────────────────────────────── */
+[data-ui='figma'] *::-webkit-scrollbar-thumb {
+  background: #c9d1e3;
+  border-radius: 999px;
+}
+
+[data-ui='figma'] *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ─── Home: hero ───────────────────────────────────────────────────── */
+/* The hero art is the top of the page background (Figma: the landscape fades
+   into the domain tint / wave texture), so it lives on the home wrapper. */
+.fg-home {
+  background-color: var(--fg-page);
+  background-image: var(--fg-hero);
+  background-size: var(--fg-hero-size);
+  background-position: top center, top center;
+  background-repeat: no-repeat;
+}
+
+.fg-hero {
+  position: relative;
+  background-image: var(--fg-hero-band, none);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  /* Above the page content (z-10) so the header's profile / domain menu
+     drops over the Resume and BlockyCode cards instead of behind them. */
+  z-index: 30;
+}
+
+.fg-hero-copy {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 60%, transparent 100%);
+  border-radius: 18px;
+}
+
+.fg-speech {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(16, 28, 86, 0.12);
+}
+
+.fg-speech::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 22px;
+  border-width: 7px 8px 7px 0;
+  border-style: solid;
+  border-color: transparent rgba(255, 255, 255, 0.94) transparent transparent;
+}
+
+.fg-float {
+  /* Drop the PNG by its clear strip so the boots rest on the landscape. */
+  --fg-edibot-h: 220px;
+  /* Clear strip plus a little more, so the boots rest on the ground edge. */
+  transform: translateY(calc(var(--fg-edibot-pad, 0.06) * var(--fg-edibot-h) + 18px));
+}
+
+@media (min-width: 1024px) {
+  .fg-float {
+    --fg-edibot-h: 248px;
+  }
+}
+
+/* ─── Home: journey path ──────────────────────────────────────────── */
+.fg-journey {
+  position: relative;
+}
+
+.fg-journey-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.fg-journey[data-path='road'] .fg-journey-track {
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e9dccb 0%, #d8cab9 50%, #e6d8c6 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), 0 6px 16px rgba(120, 80, 40, 0.12);
+}
+
+.fg-journey[data-path='road'] .fg-journey-track::after {
+  content: '';
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 50%;
+  border-top: 3px dashed rgba(255, 255, 255, 0.9);
+}
+
+.fg-journey[data-path='field'] .fg-journey-track {
+  height: 40px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 10px 10px, #3e7c33 4px, transparent 5px) 0 0 / 22px 20px,
+    linear-gradient(180deg, #6b4a2c 0%, #7d5733 50%, #6b4a2c 100%);
+  box-shadow: 0 6px 16px rgba(60, 90, 40, 0.18);
+}
+
+.fg-journey[data-path='trail'] .fg-journey-track {
+  height: 34px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.25) 2px, transparent 3px) 0 0 / 18px 14px,
+    linear-gradient(180deg, #cdb98f 0%, #bba57a 50%, #cdb98f 100%);
+  box-shadow: 0 6px 16px rgba(90, 80, 40, 0.15);
+}
+
+.fg-journey[data-path='sky'] .fg-journey-track {
+  height: 0;
+  border-top: 3px dashed rgba(62, 155, 224, 0.55);
+}
+
+.fg-journey[data-path='circuit'] .fg-journey-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fg-accent-soft), var(--fg-accent), var(--fg-accent-soft));
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), 0 0 18px var(--fg-accent);
+  opacity: 0.85;
+}
+
+.fg-node {
+  position: relative;
+  display: flex;
+  height: 58px;
+  width: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fg-navy);
+  font-weight: 700;
+  font-size: 1.25rem;
+  box-shadow: 0 6px 14px rgba(16, 28, 86, 0.14), inset 0 -3px 0 rgba(16, 28, 86, 0.06);
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease;
+}
+
+.fg-node--current {
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--fg-accent) 45%, white) 0%, var(--fg-accent) 55%, var(--fg-accent-deep) 100%);
+  border-color: color-mix(in srgb, var(--fg-accent) 30%, white);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--fg-accent) 20%, transparent), 0 8px 18px rgba(16, 28, 86, 0.18);
+}
+
+.fg-node--done {
+  color: #fff;
+  background: var(--fg-success);
+  border-color: #d7efe8;
+}
+
+.fg-node-lock {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: flex;
+  height: 20px;
+  width: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(16, 28, 86, 0.18);
+  font-size: 10px;
+}
+
+.fg-chapter-card {
+  background: var(--fg-surface-warm);
+  border: 1px solid rgba(16, 28, 86, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(16, 28, 86, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fg-chapter-card--current {
+  border: 2px solid color-mix(in srgb, var(--fg-accent) 45%, transparent);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--fg-accent) 18%, transparent);
+}
+
+.fg-chapter-card--open:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(16, 28, 86, 0.12);
+}
+
+.fg-scroll-x {
+  scrollbar-width: none;
+}
+
+.fg-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Home: summary tiles ─────────────────────────────────────────── */
+.fg-tile {
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(16, 28, 86, 0.07);
+}
+
+.fg-tile--active {
+  background: var(--fg-accent-soft);
+  border-color: color-mix(in srgb, var(--fg-accent) 55%, transparent);
+}
+
+/* ─── Dark mode (moon toggle) — keeps the same structure ──────────── */
+.dark [data-ui='figma'] {
+  --fg-page: #0f1532 !important;
+  --fg-page-deep: #151d42 !important;
+  --fg-surface: #19214a !important;
+  --fg-surface-warm: #1c2550 !important;
+  --fg-navy: #eef1ff !important;
+  --fg-body: #a7b1d8 !important;
+  --fg-line: #2b3566 !important;
+  --card-bg: #19214a !important;
+  --color-text-primary: #eef1ff !important;
+  --color-text-secondary: #a7b1d8 !important;
+  --color-border: #2b3566 !important;
+  --color-bg-card: #19214a !important;
+  color: var(--fg-navy);
+}
+
+.dark [data-ui='figma'] .domain-card,
+.dark [data-ui='figma'] .domain-panel-tokens,
+.dark [data-ui='figma'] .domain-hero-panel,
+.dark [data-ui='figma'] .fg-surface,
+.dark [data-ui='figma'] .fg-tile,
+.dark [data-ui='figma'] .domain-myspace-glass,
+.dark [data-ui='figma'] .domain-myspace-explore-card {
+  background: var(--fg-surface);
+  border-color: var(--fg-line);
+}
+
+.dark [data-ui='figma'] .fg-hero-copy {
+  background: linear-gradient(90deg, rgba(15, 21, 50, 0.78) 0%, rgba(15, 21, 50, 0.45) 60%, transparent 100%);
+}
+
+.dark [data-ui='figma'] .fg-speech {
+  background: rgba(25, 33, 74, 0.95);
+}
+
+.dark [data-ui='figma'] .fg-speech::before {
+  border-color: transparent rgba(25, 33, 74, 0.95) transparent transparent;
+}
+
+.dark [data-ui='figma'] .fg-chapter-card,
+.dark [data-ui='figma'] .fg-node {
+  background: var(--fg-surface-warm);
+  border-color: var(--fg-line);
+}
+
+/* ─── Inner screens ───────────────────────────────────────────────── */
+@keyframes fg-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fg-fade-in {
+  animation: fg-fade-in 0.35s ease both;
+}
+
+/* ─── Video lesson (concept beats) — Figma "Video lesson" screen ─────
+   Page-scrolling layout: navy player card, cream "Concept beats" card,
+   white side rail with Hidden concepts / Transcript. Fullscreen keeps the
+   original cinema styling. */
+[data-ui='figma'] .cb-app {
+  --accent: var(--fg-action);
+  --accent-bg: var(--fg-action-soft);
+  --accent-deep: var(--fg-action-deep);
+  --indigo: #3d4fc4;
+  --indigo-bg: #eef1fb;
+  --ink: #191d23;
+  --ink-muted: #6574a3;
+  --ink-faint: #8a94b8;
+  --border: #e3e8ee;
+  --border-strong: #cfd6e4;
+  --serif: var(--fg-font);
+  --sans: var(--fg-font);
+  font-family: var(--fg-font);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) {
+  height: auto;
+  min-height: 0;
+  background: transparent;
+  padding: 8px 36px 48px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .viewer {
+  grid-template-columns: minmax(0, 1fr) 840px;
+  gap: 24px;
+  height: auto;
+  align-items: stretch;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-col {
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-head { margin: 6px 0 22px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-head h1 {
+  color: var(--fg-navy);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-head .sub {
+  color: var(--fg-success);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .player-stage {
+  border-radius: 22px;
+  background: linear-gradient(160deg, #10203a 0%, #0b1424 100%);
+  box-shadow: 0 18px 40px rgba(16, 28, 86, 0.22);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .player-wrap { border-radius: 22px 22px 0 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes {
+  margin-top: 18px;
+  padding: 18px 20px 16px;
+  background: var(--fg-surface-warm);
+  border: 1px solid rgba(16, 28, 86, 0.05);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(16, 28, 86, 0.07);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-head .t {
+  color: var(--fg-success);
+  font-family: var(--fg-font);
+  font-size: 11px;
+  font-weight: 700;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-head .t + .t { color: var(--fg-body); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-row { grid-template-columns: 96px 1fr; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-name {
+  font-family: var(--fg-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-align: left;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-head + .lane-row .lane-name { color: var(--fg-body) !important; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-track {
+  background: #fff;
+  border: 1px solid #e8ecf2;
+  border-radius: 6px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .beat-block { border-radius: 4px; opacity: 0.75; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .beat-block.active { box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px var(--c); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .playhead { background: var(--fg-navy); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cp-flag { color: var(--fg-accent); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-axis { grid-template-columns: 96px 1fr; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .axis-inner span { color: var(--fg-body); font-family: var(--fg-font); font-size: 10px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .overlap-note {
+  background: #fff;
+  border-left-color: var(--fg-accent);
+  color: var(--fg-body);
+  border-radius: 10px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .overlap-note b { color: var(--fg-navy); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail {
+  /* Match the video + concept-beats column exactly: `contain: size` keeps the
+     rail's long content from growing the row; it stretches to the row height
+     and scrolls inside instead of leaving empty space below. */
+  position: relative;
+  top: auto;
+  height: auto;
+  max-height: none;
+  align-self: stretch;
+  contain: size;
+  border: 1px solid #eceff4;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 28, 86, 0.06);
+  overflow: hidden;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs {
+  gap: 6px;
+  margin: 14px 14px 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3f5f9;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button[aria-selected='true'] {
+  background: #fff;
+  color: var(--fg-navy);
+  box-shadow: 0 2px 6px rgba(16, 28, 86, 0.1);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-body { padding: 16px 18px 28px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard { border-radius: 12px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline { border-radius: 10px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline.active { background: var(--fg-action-soft); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline .tp { color: var(--fg-success-deep); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .btn { border-radius: 10px; font-weight: 600; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .btn.primary { background: var(--fg-action); border-color: var(--fg-action); box-shadow: 0 3px 0 var(--fg-action-deep); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-status { border-radius: 12px; }
+@media (max-width: 1080px) {
+  [data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) { padding: 8px 16px 40px; }
+  [data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .viewer { grid-template-columns: minmax(0, 1fr); }
+  [data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail { position: static; contain: none; height: 70vh; max-height: 70vh; }
+}
+
+/* Legacy <Button variant="primary"> (orange gradient) and gradient buttons
+   inside post-login screens → Figma pressable action button. */
+[data-ui='figma'] .fg-btn {
+  background-image: none;
+  background-color: var(--fg-action);
+}
+
+[data-ui='figma'] .fg-btn.fg-btn--ghost {
+  background-color: #fff;
+}
+
+[data-ui='figma'] .fg-btn.fg-btn--ghost:hover:not(:disabled) {
+  background-color: var(--fg-action-soft);
+}
+
+[data-ui='figma'] .fg-btn:hover:not(:disabled) {
+  background-color: var(--fg-action-deep);
+}
+
+[data-ui='figma'] button.from-orange-500.to-orange-600 {
+  background: var(--fg-action);
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--fg-action-deep);
+}
+
+[data-ui='figma'] button.from-orange-500.to-orange-600:hover:not(:disabled) {
+  background: var(--fg-action-deep);
+}
+
+[data-ui='figma'] button.border-gray-300.bg-white {
+  border-color: var(--fg-line);
+  border-radius: 12px;
+  color: var(--fg-navy);
+  font-weight: 600;
+  box-shadow: 0 3px 0 #dfe4ec;
+}
+
+/* ─── DIY lab (Figma "DIY project" screens) ───────────────────────────
+   Light lab chrome: white header + tab bar, soft-blue workspace, DIY blue
+   (#147CAF) for primary lab actions — shared by all 7 domains. */
+[data-ui='figma'].diy-lab-root {
+  --fg-diy: #147caf;
+  --fg-diy-deep: #0f5e86;
+  --fg-diy-soft: #e7f2f9;
+  background: linear-gradient(180deg, #f2f8fc 0%, var(--fg-page) 100%);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-ambient {
+  background: radial-gradient(1000px 420px at 90% -10%, rgba(255, 255, 255, 0.8), transparent 60%);
+  opacity: 1;
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-header {
+  background: #fff;
+  box-shadow: 0 1px 0 var(--fg-line), 0 6px 18px rgba(16, 28, 86, 0.05);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-project-pill {
+  background: #fff;
+  border: 1px solid #b9d7ea;
+  color: var(--fg-diy);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-domain-pill {
+  background: var(--fg-action-soft);
+  border-color: #cfe6de;
+  color: var(--fg-success-deep);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-tabs {
+  background: #fff;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--fg-line);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-tab {
+  color: var(--fg-ink);
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-tab:hover:not(.diy-lab-tab--disabled) {
+  background: #f3f7fb;
+  color: var(--fg-navy);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-tab--active {
+  background: var(--fg-diy-soft);
+  border-color: #9cc8e0;
+  color: var(--fg-diy);
+  box-shadow: 0 2px 8px rgba(20, 124, 175, 0.12);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-workspace {
+  background: linear-gradient(180deg, #f2f8fc 0%, #eaf3f9 100%);
+}
+
+[data-ui='figma'].diy-lab-root .diy-lab-circuit-frame {
+  background: #fff;
+  border-color: #d6e6f1;
+  box-shadow: 0 12px 30px rgba(16, 28, 86, 0.08);
+}
+
+[data-ui='figma'].diy-lab-root .diy-domain-btn-primary {
+  background: var(--fg-diy);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--fg-diy-deep);
+  font-weight: 700;
+}
+
+[data-ui='figma'].diy-lab-root .diy-domain-btn-primary:hover:not(:disabled) {
+  background: var(--fg-diy-deep);
+}
+
+[data-ui='figma'].diy-lab-root .diy-domain-btn-secondary {
+  background: #fff;
+  color: var(--fg-navy);
+  border: 1px solid var(--fg-line);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #dfe4ec;
+}
+
+/* ─── Video lesson v2 — match Figma "Video lesson / Hidden concepts / Transcript" ─── */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 4px 0 26px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-eyebrow {
+  margin: 0;
+  color: var(--fg-success);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-page-head h1 {
+  margin-top: 8px;
+  color: var(--fg-navy);
+  font-family: var(--fg-font);
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-desc {
+  margin: 12px 0 0;
+  max-width: 920px;
+  color: var(--fg-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-close {
+  display: flex;
+  flex-shrink: 0;
+  height: 44px;
+  width: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fg-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fg-ink);
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(16, 28, 86, 0.1);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-close:hover { background: #f5f7fb; }
+[data-ui='figma'] .cb-app:fullscreen .cb-page-head,
+[data-ui='figma'] .cb-app[data-pseudo-fullscreen] .cb-page-head { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]).has-page-head .stage-head:not(:has(.btn)) h1,
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]).has-page-head .stage-head:not(:has(.btn)) .sub { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]).has-page-head .stage-head { margin: 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]).has-page-head .stage-head:has(.btn) { margin-bottom: 14px; }
+
+/* Concept beats card header */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-head {
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-eyebrow {
+  margin: 0;
+  color: var(--fg-success);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-title {
+  margin: 4px 0 0;
+  color: var(--fg-navy);
+  font-family: var(--fg-font);
+  font-size: 20px;
+  font-weight: 700;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-sub { margin: 4px 0 0; color: var(--fg-body); font-size: 13px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-pill {
+  border: 1px solid #cfe6de;
+  border-radius: 999px;
+  background: var(--fg-action-soft);
+  color: var(--fg-success-deep);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-name { color: var(--fg-navy) !important; font-size: 12px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-row:has(.lane-track.dim) .lane-name { opacity: 0.45; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-track { background: #fff !important; }
+
+/* Rail: content left, vertical icon tabs on the right (Figma) */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 66px;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 8px;
+  border-radius: 0;
+  border-left: 1px solid var(--fg-line);
+  background: #fff;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg-body);
+  text-align: center;
+  box-shadow: none;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button[aria-selected='true'] {
+  background: #eef4fd;
+  color: var(--fg-navy);
+  box-shadow: none;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs .tab-ico { width: 20px; height: 20px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs .mono { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-head {
+  grid-column: 1;
+  grid-row: 1;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--fg-line);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-eyebrow {
+  margin: 0;
+  color: var(--fg-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-head h3 {
+  margin-top: 4px;
+  color: var(--fg-navy);
+  font-family: var(--fg-font);
+  font-size: 22px;
+  font-weight: 700;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-body { grid-column: 1; grid-row: 2; padding: 14px 18px 24px; min-height: 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-intro { margin: 0 0 14px; color: var(--fg-body); font-size: 13px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .filters {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f3f5f9;
+  overflow-x: auto;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip,
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip[data-on='true'] {
+  flex: 1 0 auto;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent !important;
+  color: var(--fg-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 10px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip[data-on='true'] { color: var(--fg-body); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip-all[data-on='true'],
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .filters:has(.fchip-all[data-on='false']) .fchip[data-on='true']:not(.fchip-all) {
+  background: #fff !important;
+  color: var(--fg-navy);
+  box-shadow: 0 2px 6px rgba(16, 28, 86, 0.1);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip .n { display: none; }
+
+/* Hidden-concept cards: time range pill · title · SUBJECT · text · Play this moment */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--fg-line);
+  border-radius: 0;
+  background: transparent;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard.active { background: #f7faff; box-shadow: none; border-color: var(--fg-line); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-head { padding: 16px 4px 10px; gap: 14px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-time {
+  width: auto;
+  min-width: 78px;
+  padding: 5px 8px;
+  border: 1px solid var(--fg-line);
+  border-radius: 8px;
+  background: #f7f8fb;
+  color: var(--fg-body);
+  font-family: var(--fg-font);
+  font-size: 11px;
+  text-align: center;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard h4 { margin: 0; color: var(--fg-navy); font-family: var(--fg-font); font-size: 15px; font-weight: 600; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-sub { color: var(--fg-body); font-family: var(--fg-font); font-size: 10px; letter-spacing: 0.1em; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard .dev { color: var(--fg-body); font-size: 12.5px; line-height: 1.45; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-play {
+  margin: 0 0 16px 96px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #fbf3e6;
+  color: #8a5a1f;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-play:hover { background: #f6e6cc; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-body { padding: 0 6px 16px 96px; }
+
+/* Transcript lines: time pill · bold topic · text */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 14px 8px;
+  margin: 0;
+  border-bottom: 1px solid var(--fg-line);
+  border-radius: 0;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline .meta { display: contents; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline .tm {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding: 4px 0;
+  border: 1px solid var(--fg-line);
+  border-radius: 8px;
+  background: #f7f8fb;
+  color: var(--fg-body);
+  font-family: var(--fg-font);
+  font-size: 11px;
+  text-align: center;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline .tp { grid-column: 2; color: var(--fg-navy); font-size: 14px; font-weight: 700; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline p { grid-column: 2; margin-top: 4px; color: var(--fg-body); font-size: 13.5px; line-height: 1.6; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline.active { background: #f7faff; }
+
+/* ── Figma panel states ──
+   open   : player column + 840 px panel (content + 66 px icon tabs)
+   closed : full-width player with a 66 px icon strip beside it; the
+            concept-beats card keeps the player's width. */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .viewer { gap: 24px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .viewer { grid-template-columns: minmax(0, 1fr); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .rail { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .stage-row {
+  grid-template-columns: minmax(0, 1fr) 66px;
+  gap: 12px;
+  align-items: stretch;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .lanes { margin-right: 78px; }
+/* Study-guide poster — the Transcripts frame, shown until playback starts. */
+.cb-study {
+  display: flex;
+  height: 430px;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #10243f 0%, #0c1830 70%, #0a1424 100%);
+  color: #fff;
+}
+.cb-study-main {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(180px, 0.85fr);
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding: 28px 32px 8px;
+  text-align: left;
+  color: inherit;
+}
+.cb-study-kicker {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cb-study-badge {
+  display: inline-flex;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 5px 12px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cb-study-copy h2 {
+  margin: 16px 0 0;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.cb-study-desc {
+  margin: 12px 0 0;
+  max-width: 460px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.cb-study-main img {
+  justify-self: end;
+  height: 210px;
+  width: min(100%, 300px);
+  border-radius: 16px;
+  object-fit: cover;
+}
+.cb-study-bar { padding: 0 32px 8px; }
+.cb-study-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cb-study-sample {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cb-study-track {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.cb-study-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: #fff;
+}
+.cb-study-time {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.cb-player-parked {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.cb-study-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 32px 14px;
+}
+.cb-study-foot p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+.cb-study-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  cursor: pointer;
+}
+.cb-study-play svg {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.cb-study-full {
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 14px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs.rail-strip button span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs.rail-strip {
+  grid-column: auto;
+  grid-row: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 6px;
+  border: 1px solid #eceff4;
+  border-radius: 0 16px 16px 0;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(16, 28, 86, 0.06);
+}
+.cb-app:fullscreen .rail-strip,
+.cb-app[data-pseudo-fullscreen] .rail-strip,
+.cb-app:fullscreen .rail-close,
+.cb-app[data-pseudo-fullscreen] .rail-close { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail {
+  border-radius: 6px;
+  background: #fff;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs { width: 66px; padding: 12px 6px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button {
+  width: 100%;
+  padding: 10px 2px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--fg-navy);
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs .tab-ico { width: 18px; height: 18px; color: var(--fg-body); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button[aria-selected='true'] .tab-ico { color: var(--fg-navy); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-head-text { min-width: 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-eyebrow { font-size: 10px; letter-spacing: 0.1em; color: #71809a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-head h3 { margin-top: 4px; font-size: 20px; line-height: 1.2; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-close {
+  display: flex;
+  flex-shrink: 0;
+  height: 32px;
+  width: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fg-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--fg-body);
+  font-size: 18px;
+  line-height: 1;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-close:hover { background: #f5f7fb; color: var(--fg-ink); }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-intro { font-size: 12px; color: #66748c; }
+
+/* Concept beats card — Figma: axis labels on top ("Subject 0:00 1:00 …"),
+   then one white lane per subject; no clock (the player shows it). */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes { display: flex; flex-direction: column; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes > * { order: 2; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes > .lanes-head { order: 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes > .lane-axis { order: 1; margin: 0 0 6px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes > .overlap-note { order: 3; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-axis > div:first-child::before {
+  content: 'Subject';
+  color: var(--fg-body);
+  font-size: 10px;
+}
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-meta .t { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-row:has(> .cp-track:empty) { display: none; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-row { margin-bottom: 6px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-track { min-height: 20px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .beat-block { opacity: 0.9; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-title { font-size: 18px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-sub { font-size: 12px; }
+
+@media (min-width: 1024px) {
+  [data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* ─── Home: "Recent activity" + "Block coding" cards (Figma home, under the
+   summary tiles). Card 109 tall, 21 px side padding, 42 px icon tile, soft
+   action-tinted pill button with ↗. */
+[data-ui='figma'] .fg-home-action {
+  border-radius: 16px;
+}
+[data-ui='figma'] .fg-home-action-icon {
+  display: flex;
+  height: 42px;
+  width: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--fg-action-soft);
+  color: var(--fg-action-deep);
+}
+[data-ui='figma'] .fg-home-action-btn {
+  display: inline-flex;
+  height: 35px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--fg-action) 45%, transparent);
+  border-radius: 9px;
+  background: var(--fg-action-soft);
+  padding: 0 16px;
+  color: var(--fg-action-deep);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+[data-ui='figma'] .fg-home-action-btn:hover {
+  background: color-mix(in srgb, var(--fg-action) 22%, #fff);
+  transform: translateY(-1px);
+}
+.dark [data-ui='figma'] .fg-home-action-btn {
+  background: color-mix(in srgb, var(--fg-action) 22%, transparent);
+}
+
+/* ─── Figma-measured home chapter cards / nodes (Home screen frame) ───
+   Card 210 × 170 min, radius 16, 18 px padding, gradient #FFFEF9 → #FFF8ED,
+   drop shadow 0 12 24 #C9923B @ 6.3 %. Eyebrow #A7845D, meta #9A8B76,
+   CTA #B77C3E (Mobility); other domains use the same mix of their accent. */
+[data-ui='figma'] {
+  --fg-card-eyebrow: color-mix(in srgb, var(--fg-accent-text) 62%, #9a9a9a);
+  --fg-card-meta: color-mix(in srgb, var(--fg-accent-text) 28%, #8e96a6);
+  --fg-card-cta: var(--fg-accent-text);
+}
+
+[data-ui='figma'][data-domain='mobility'] {
+  --fg-card-eyebrow: #a7845d;
+  --fg-card-meta: #9a8b76;
+  --fg-card-cta: #b77c3e;
+}
+
+[data-ui='figma'] .fg-chapter-card {
+  border-radius: 16px;
+  border: 1px solid rgba(201, 146, 59, 0.1);
+  background: linear-gradient(180deg, #fffef9 7%, #fff8ed 100%);
+  box-shadow: 0 12px 24px rgba(201, 146, 59, 0.063), 0 1px 2px rgba(16, 28, 86, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+[data-ui='figma']:not([data-domain='mobility']) .fg-chapter-card {
+  background: linear-gradient(180deg, #ffffff 7%, color-mix(in srgb, var(--fg-page) 55%, #ffffff) 100%);
+  border-color: color-mix(in srgb, var(--fg-accent) 12%, transparent);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--fg-accent) 7%, transparent), 0 1px 2px rgba(16, 28, 86, 0.04);
+}
+
+[data-ui='figma'] .fg-chapter-card--current {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--fg-accent) 35%, transparent);
+  border-top: 1px solid var(--fg-accent);
+}
+
+[data-ui='figma'] .fg-node {
+  height: 56px;
+  width: 56px;
+  font-size: 21px;
+  line-height: 25.2px;
+  color: color-mix(in srgb, var(--fg-accent-text) 45%, #4a4a4a);
+}
+
+[data-ui='figma'][data-domain='mobility'] .fg-node {
+  color: #665340;
+}
+
+[data-ui='figma'] .fg-node--current,
+[data-ui='figma'] .fg-node--done {
+  color: #fff;
+}
+
+/* Figma button (Videos frame "Watch again"): radius 12, 44 px, base shadow
+   0 4 0 -1 <deep>, ambient 0 8 12 #172D55 @ 7 %. */
+.fg-btn {
+  border-radius: 12px;
+  box-shadow: 0 4px 0 -1px var(--fg-action-deep), 0 8px 12px rgba(23, 45, 85, 0.07);
+}
+
+.fg-btn:hover:not(:disabled) {
+  box-shadow: 0 3px 0 -1px var(--fg-action-deep), 0 6px 10px rgba(23, 45, 85, 0.07);
+}
+
+[data-ui='figma'] .domain-themed-btn,
+[data-ui='figma'] .domain-themed-btn:not(.domain-themed-btn--light) {
+  box-shadow: 0 4px 0 -1px var(--fg-action-deep), 0 8px 12px rgba(23, 45, 85, 0.07);
+}
+
+/* ─── Video lesson — exact Figma "Hidden Topics" values ──────────────
+   eyebrow 14 Bold +1.12 #429F86 · title 38/42.56 Bold #101C56 ·
+   description 17/25.5 #66748B · rail eyebrow 9 ExtraBold +1.08 #75839A ·
+   rail title 22 Bold #17254A · intro 12/18.6 #718097 · filters 10 Bold
+   #69768A · concept subject 9 Bold +0.36 · concept text 10/14.5. */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 1.12px; line-height: 1; color: #429f86; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-page-head h1 { margin-top: 12px; font-size: 38px; line-height: 42.56px; color: #101c56; letter-spacing: 0; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-desc { margin-top: 12px; font-size: 17px; line-height: 25.5px; color: #66748b; max-width: 900px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 1.08px; line-height: 1; color: #75839a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-head h3 { margin-top: 8px; font-size: 22px; line-height: 1; color: #17254a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-intro { font-size: 12px; line-height: 18.6px; color: #718097; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip, [data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip[data-on='true'] { font-size: 10px; font-weight: 700; color: #69768a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .fchip-all[data-on='true'],
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .filters:has(.fchip-all[data-on='false']) .fchip[data-on='true']:not(.fchip-all) { color: #17254a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-time { font-size: 10px; color: #69768a; min-width: 70px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard h4 { font-size: 12px; font-weight: 700; color: #17254a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-sub { font-size: 9px; font-weight: 700; letter-spacing: 0.36px; color: #75839a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard .dev { font-size: 10px; line-height: 14.5px; color: #718097; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-play { margin-left: 88px; padding: 5px 9px; font-size: 9px; font-weight: 700; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .bcard-body { padding-left: 88px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail-tabs button { font-size: 10px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline .tm { font-size: 10px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline .tp { font-size: 12px; color: #17254a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .tline p { font-size: 11px; line-height: 17px; color: #718097; }
+/* Concept beats card (Subject timeline) */
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 1.08px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-title { font-size: 17px; line-height: 1; margin-top: 6px; color: #17254a; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-sub { font-size: 11px; line-height: 16px; margin-top: 6px; color: #718097; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes-pill { font-size: 10px; padding: 4px 10px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-name { font-size: 10px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .axis-inner span { font-size: 9px; }
+[data-ui='figma'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes { border-radius: 16px; padding: 18px 20px 16px; }
+
+/* ─── DIY story + gate quiz — Figma "DIY story" / "Can you plan the route?" ───
+   Story: eyebrow 11 ExtraBold, title 36 Bold white, body 19/31 white,
+   progress dots orange #F28A36, "Continue story" 13–14 Bold on #137CAF.
+   Gate quiz: eyebrow 10–11 ExtraBold #147CAF, title 36 Bold, section title
+   25 Bold, body 14, question 14 Bold, options 13 in 46 px rows, button 16. */
+[data-ui='figma'].diy-lab-root .diy-story-modern-label {
+  font-family: var(--fg-font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #f5c37a;
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-modern-narration,
+[data-ui='figma'].diy-lab-root .diy-story-responsive-copy-text {
+  font-family: var(--fg-font);
+  font-size: 19px;
+  line-height: 31px;
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-modern-narration h2,
+[data-ui='figma'].diy-lab-root .diy-story-responsive-copy h2 {
+  font-family: var(--fg-font);
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-responsive-frame {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(16, 28, 86, 0.18);
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-modern-dot--on {
+  background: #f28a36;
+  width: 26px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-modern-dot--off {
+  background: #cfe3f0;
+  width: 26px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-modern-next {
+  background: #137caf;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: var(--fg-font);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 -1px #0f5e86, 0 8px 12px rgba(23, 45, 85, 0.07);
+}
+
+[data-ui='figma'].diy-lab-root .diy-story-modern-back {
+  background: #fff;
+  color: #18364F;
+  border: 1px solid #e3e7ee;
+  border-radius: 12px;
+  min-height: 44px;
+  font-family: var(--fg-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-badge {
+  font-family: var(--fg-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #147caf;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-surface h1,
+[data-ui='figma'].diy-lab-root .diy-quiz-header h1 {
+  font-family: var(--fg-font);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #18364F;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-surface h2 {
+  font-family: var(--fg-font);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #18364F;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-question-card {
+  background: #fff;
+  border: 1px solid #e3e7ee;
+  border-radius: 16px;
+  padding: 16px 18px 20px;
+  box-shadow: none;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-question-card h3,
+[data-ui='figma'].diy-lab-root .diy-quiz-question-card p:first-child {
+  font-family: var(--fg-font);
+  font-size: 14px;
+  font-weight: 700;
+  color: #18364F;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-option {
+  min-height: 46px;
+  border: 1px solid #e3e7ee;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--fg-font);
+  font-size: 13px;
+  color: #262a31;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-option:hover:not(:disabled) {
+  border-color: #b9d7ea;
+  background: #f5fafd;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-option-key {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid #e3e7ee;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  color: #18364F;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-progress-track {
+  height: 5px;
+  background: #e5e9f0;
+  border-radius: 999px;
+}
+
+[data-ui='figma'].diy-lab-root .diy-quiz-progress-fill {
+  background: #147caf;
+  border-radius: 999px;
+}
+
+[data-ui='figma'].diy-lab-root .diy-domain-btn-primary {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 -1px var(--fg-diy-deep), 0 8px 12px rgba(23, 45, 85, 0.07);
+}
+
+
+/* ═══ One-screen layout (no page scroll) ═════════════════════════════════
+   DomainThemedShell scales the 1512 × 877 Figma frame to the window and
+   sets data-fit="on" (desktop / laptop). Header + breadcrumbs keep their
+   Figma height; the content fills the rest; long content scrolls inside
+   its own panel, never the page. */
+[data-fit='on'] .fg-viewport-body {
+  overflow: hidden;
+}
+
+[data-fit='on'] .fg-viewport-body > header,
+[data-fit='on'] .fg-viewport-body > div:not(.fg-home):not(.fg-fill) {
+  flex-shrink: 0;
+}
+
+/* Any screen's <main> fills the remaining height and scrolls internally. */
+[data-fit='on'] .fg-viewport-body > main,
+[data-fit='on'] .fg-viewport-body > .fg-fill {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Two-pane screens: both panels fill the height; each scrolls on its own. */
+[data-fit='on'] .fg-viewport-body > main.fg-twopane {
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+  padding-bottom: 20px;
+}
+
+[data-fit='on'] .fg-twopane > .fg-pane {
+  min-height: 0 !important;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+[data-fit='on'] .fg-twopane > .fg-pane--side {
+  overflow: hidden;
+}
+
+[data-fit='on'] .fg-twopane > .fg-pane--main {
+  padding-bottom: 24px;
+}
+
+[data-fit='on'] .fg-twopane > .fg-pane--side > * {
+  flex-shrink: 0;
+}
+
+[data-fit='on'] .fg-twopane > .fg-pane--side > .flex-col.overflow-y-auto,
+[data-fit='on'] .fg-twopane > .fg-pane--side > div[class*='overflow-y-auto'] {
+  flex: 1 1 auto;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+[data-fit='on'] .fg-viewport-body > main.fg-singlepane {
+  padding-bottom: 24px;
+}
+
+/* Home: the Figma home frame is taller than one window (1512 × ~1080), so
+   home keeps its Figma proportions and scrolls a short way instead of being
+   squeezed. */
+[data-fit='on'] .fg-viewport-body:has(> .fg-home) {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+[data-fit='on'] .fg-viewport-body > .fg-home {
+  flex: 1 0 auto;
+}
+
+/* Video lesson — one screen, no page scroll. The player is sized from the
+   window height so the page head, player and Concept beats card always fit;
+   with the side panel closed the player + icon strip + beats card are centred. */
+[data-fit='on'] .fg-viewport-body:has(.cb-app) {
+  overflow: hidden;
+}
+[data-fit='on'] .fg-viewport-body > main:has(> .cb-app) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+[data-fit='on'] .fg-viewport-body > main > .cb-app,
+[data-fit='on'] .fg-viewport-body > .cb-app {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) {
+  /* Figma "Transcripts": the player spans the content width (only the rail
+     icon strip sits beside it) and shrinks when the side panel opens.
+     Height is capped to the fold so the Bunny player's own control bar stays
+     on screen; the width follows from it at 16:9 so nothing is clipped. */
+  /* Sized by the flex row, not the viewport: the navbar sits above this box. */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 48px 14px;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-page-head {
+  flex-shrink: 0;
+  margin: 0 0 12px;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-page-head h1 {
+  margin-top: 8px;
+  font-size: 36px;
+  line-height: 1.15;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .cb-desc {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+/* Scaled layout is always 1512 wide: keep the two-column Figma layout even
+   when the real window is narrower than the old 1080px breakpoint. */
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .viewer {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr) 840px;
+  grid-template-rows: minmax(0, 1fr);
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .viewer { grid-template-columns: minmax(0, 1fr); }
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-col {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* The player takes the height left over after the beats card, and its width
+   follows at 16:9 — so the lesson and the beats card share one screen. */
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .stage-row {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .lanes,
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes {
+  flex: 0 0 auto;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .player-stage {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .player-wrap {
+  height: 100%;
+}
+/* Drop the 16:9 frame so the player fills the box — Bunny letterboxes the
+   video inside and keeps its control bar at the bottom. */
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .player-wrap > div {
+  height: 100%;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .player-wrap .aspect-video {
+  aspect-ratio: auto;
+  height: 100%;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .stage-row {
+  grid-template-columns: minmax(0, 1fr) 66px;
+  column-gap: 8px;
+  justify-content: stretch;
+}
+/* Beats card matches the player's width and left edge (strip sits beside the player only). */
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen])[data-rail='closed'] .lanes {
+  width: calc(100% - 74px);
+  max-width: none;
+  margin: 12px 0 0 0;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lanes {
+  margin-top: 12px;
+  padding: 12px 18px 10px;
+}
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-row { margin-bottom: 4px; }
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .lane-track { min-height: 18px; }
+[data-fit='on'] .cb-app:not(:fullscreen):not([data-pseudo-fullscreen]) .rail { position: relative; contain: size; height: auto; max-height: none; border-top: 0; }
+
+/* Slim, quiet scrollbars inside panels */
+[data-fit='on'] .fg-pane::-webkit-scrollbar,
+[data-fit='on'] .fg-viewport-body > main::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* ═══ Per-domain home frames (Figma Section 2) ═══════════════════════════
+   Colours come from figmaDesignToCssProperties (lib/figma-domain-design.ts),
+   measured on each domain's home frame. Mobility keeps its own values. */
+[data-ui='figma'] .fg-journey-panel {
+  background: var(--fg-journey-panel, rgba(255, 255, 255, 0.35));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+[data-ui='figma']:not([data-domain='mobility']) .fg-journey-panel {
+  border: 1px solid color-mix(in srgb, var(--fg-accent) 10%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 30px color-mix(in srgb, var(--fg-accent) 6%, transparent);
+}
+[data-ui='figma'] .fg-journey-panel--bare {
+  background: transparent;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-ui='figma'] .fg-journey-panel[data-art='sky'] {
+  overflow: hidden;
+}
+
+[data-ui='figma'] .fg-journey-pill {
+  border-color: color-mix(in srgb, var(--fg-pill) 35%, transparent);
+  box-shadow: 0 2px 6px rgba(16, 28, 86, 0.06);
+}
+
+/* Nodes */
+[data-ui='figma'] .fg-node {
+  color: var(--fg-node-text);
+}
+[data-ui='figma']:not([data-domain='mobility']) .fg-node--current {
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--fg-node-current) 55%, white) 0%, var(--fg-node-current) 60%, color-mix(in srgb, var(--fg-node-current) 80%, black) 100%);
+  border-color: #fff;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg-node-current) 22%, transparent), 0 8px 18px rgba(16, 28, 86, 0.18);
+}
+[data-ui='figma'] .fg-journey[data-node='square'] .fg-node {
+  height: 58px;
+  width: 58px;
+  border-radius: var(--fg-node-radius);
+  border: 2px solid color-mix(in srgb, var(--fg-node-current) 22%, white);
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--fg-node-current) 6%, white) 100%);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--fg-node-current) 18%, white), 0 10px 20px rgba(16, 28, 86, 0.1);
+}
+[data-ui='figma'] .fg-journey[data-node='square'] .fg-node--current {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--fg-node-current) 55%, white);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--fg-node-current) 70%, white) 0%, var(--fg-node-current) 45%, color-mix(in srgb, var(--fg-node-current) 78%, black) 100%);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--fg-node-current) 70%, black), 0 0 0 6px color-mix(in srgb, var(--fg-node-current) 16%, transparent), 0 12px 24px color-mix(in srgb, var(--fg-node-current) 35%, transparent);
+}
+[data-ui='figma'] .fg-node[data-deco='dot']::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  height: 6px;
+  width: 6px;
+  border-radius: 999px;
+  background: #3b9cf0;
+}
+[data-ui='figma'] .fg-node--current[data-deco='dot']::after {
+  background: #9fd2ff;
+}
+[data-ui='figma'] .fg-node[data-deco='plus']::after {
+  content: '+';
+  position: absolute;
+  top: -2px;
+  right: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--fg-node-current);
+}
+[data-ui='figma'] .fg-node--current[data-deco='plus']::after {
+  color: #fff;
+}
+
+/* Chapter cards */
+[data-ui='figma']:not([data-domain='mobility']) .fg-chapter-card {
+  background: var(--fg-card-bg);
+  border: 1px solid color-mix(in srgb, var(--fg-card-edge) 14%, transparent);
+  border-bottom: 3px solid color-mix(in srgb, var(--fg-card-edge) 16%, #e7ebf0);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--fg-card-edge) 8%, transparent), 0 1px 2px rgba(16, 28, 86, 0.04);
+}
+[data-ui='figma']:not([data-domain='mobility']) .fg-chapter-card--current {
+  background: var(--fg-card-bg-current);
+  border: 1.5px solid color-mix(in srgb, var(--fg-card-edge) 60%, transparent);
+  border-bottom: 3px solid var(--fg-card-edge);
+}
+
+/* Summary tiles */
+[data-ui='figma'] .fg-tile--active {
+  background: var(--fg-tile-active-bg);
+  border-color: var(--fg-tile-active-border);
+}
+[data-ui='figma']:not([data-domain='mobility']) .fg-tile {
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--fg-tile-active-bg) 35%, white) 100%);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--fg-tile-active-border) 10%, #edf0f4), 0 10px 24px rgba(16, 28, 86, 0.06);
+}
+[data-ui='figma']:not([data-domain='mobility']) .fg-tile--active {
+  background: var(--fg-tile-active-bg);
+}
+
+/* Hero copy (welcome + subtitle) and Edibot bubble title */
+[data-ui='figma'] .fg-hero-copy h1,
+[data-ui='figma'] .fg-hero-copy > p {
+  color: var(--fg-hero-text) !important;
+}
+[data-ui='figma'] .fg-speech-title {
+  color: var(--fg-bubble) !important;
+}
+
+/* Ebook screen — centre box: reading notes left, the book (opens in a tab) right */
+[data-ui='figma'] .fg-ebook-stage {
+  background: linear-gradient(135deg, #fdfbf6 0%, color-mix(in srgb, var(--fg-action-soft) 70%, #fff) 100%);
+  border: 1px solid #ece6d8;
+  box-shadow: 0 18px 40px rgba(16, 28, 86, 0.08);
+}
+[data-ui='figma'] .fg-ebook-book {
+  background: #fff;
+  box-shadow: inset 0 0 0 8px #3b3326, 0 18px 36px rgba(16, 28, 86, 0.22);
+}
+[data-ui='figma'] .fg-ebook-book:focus-visible {
+  outline: 3px solid var(--fg-action);
+  outline-offset: 4px;
+}
+
+/* Library accordion (Figma "Ebook library" / "Project library") */
+[data-ui='figma'] .fg-lib-chapter {
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffefa 0%, #fff9ef 100%);
+  border: 1px solid rgba(201, 146, 59, 0.08);
+  border-bottom: 3px solid #ece3d3;
+  box-shadow: 0 10px 22px rgba(201, 146, 59, 0.06);
+}
+[data-ui='figma'] .fg-lib-pill {
+  background: #fff;
+  color: var(--fg-action-deep);
+  border: 1px solid color-mix(in srgb, var(--fg-action) 30%, #e3e8ee);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--fg-action) 25%, #e3e8ee);
+}
+[data-ui='figma'] .fg-lib-pill:hover:not(:disabled) {
+  background: var(--fg-action-soft);
+}
+[data-ui='figma'] .fg-lib-pill--done {
+  background: var(--fg-action-soft);
+  color: var(--fg-success-deep);
+}
+
+
+/* ═══ DIY (Figma "DIY story" / "DIY project gate" / lab frames) ═══════════ */
+[data-ui='figma'].diy-lab-root {
+  background: var(--fg-page, #f9efdf);
+}
+[data-ui='figma'].diy-lab-root .diy-lab-header {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-header--page {
+  padding: 18px 32px 14px;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-header--lab {
+  padding: 16px 32px;
+  background: linear-gradient(180deg, #f2f8fc 0%, #edf4f9 100%);
+  border-bottom: 1px solid #e3eaf1;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-breadcrumbs {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+[data-ui='figma'].diy-lab-root .diy-page-eyebrow {
+  margin: 12px 0 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.99px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #71809A;
+}
+[data-ui='figma'].diy-lab-root .diy-page-title {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 2.7vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #18364F;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #18364F;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid #cfe0ee;
+  background: #f5faff;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #1b5e8c;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-chip--project .diy-lab-chip-dot { display: none; }
+[data-ui='figma'].diy-lab-root .diy-lab-chip-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 999px;
+  background: currentColor;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-chip--ok { border-color: #bfe3d3; background: #f1fbf6; color: #1f7a55; }
+[data-ui='figma'].diy-lab-root .diy-lab-chip--error { border-color: #f4c7ca; background: #fdf1f1; color: #b4323a; }
+[data-ui='figma'].diy-lab-root .diy-lab-chip--muted { color: #66748c; }
+[data-ui='figma'].diy-lab-root .diy-lab-reset {
+  border-radius: 999px;
+  border: 1px solid #dbe4ed;
+  background: #fff;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #18364F;
+  box-shadow: 0 2px 6px rgba(16, 28, 86, 0.06);
+}
+[data-ui='figma'].diy-lab-root .diy-lab-tabs {
+  background: #fff;
+  border-bottom: 1px solid #e3eaf1;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-tab {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px 20px;
+  background: transparent;
+  color: #586F82;
+  font-weight: 600;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-tab--active {
+  border-color: #a9cdeb;
+  background: #eaf3fb;
+  color: #1b5e8c;
+  box-shadow: 0 2px 6px rgba(27, 94, 140, 0.12);
+}
+
+/* Story — full-width image card, narration overlaid bottom-left */
+[data-ui='figma'] .diy-problem-story--figma .diy-story-figma-shell {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 32px 20px;
+}
+[data-ui='figma'] .diy-story-card {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0f1b2d;
+  box-shadow: 0 18px 40px rgba(16, 28, 86, 0.18);
+}
+[data-ui='figma'] .diy-story-card-media,
+[data-ui='figma'] .diy-story-card-media > * {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+[data-ui='figma'] .diy-story-card-media img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+[data-ui='figma'] .diy-story-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 16, 30, 0.82) 0%, rgba(8, 16, 30, 0.55) 38%, rgba(8, 16, 30, 0) 68%),
+    linear-gradient(0deg, rgba(8, 16, 30, 0.55) 0%, rgba(8, 16, 30, 0) 45%);
+}
+[data-ui='figma'] .diy-story-card-copy {
+  position: absolute;
+  left: clamp(24px, 5vw, 76px);
+  right: 38%;
+  bottom: clamp(24px, 6vh, 60px);
+  color: #fff;
+}
+[data-ui='figma'] .diy-story-card-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.99px;
+  text-transform: uppercase;
+  color: #f7b267;
+}
+[data-ui='figma'] .diy-story-card-title {
+  margin: 12px 0 0;
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
+[data-ui='figma'] .diy-story-card-text {
+  margin: 14px 0 0;
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.94);
+}
+[data-ui='figma'] .diy-story-card-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+[data-ui='figma'] .diy-story-progress-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.99px;
+  text-transform: uppercase;
+  color: #71809A;
+}
+[data-ui='figma'] .diy-story-dash {
+  height: 4px;
+  width: 26px;
+  border-radius: 999px;
+  background: #cfe0ee;
+}
+[data-ui='figma'] .diy-story-dash--on {
+  background: #f28a36;
+}
+[data-ui='figma'].diy-lab-root .diy-problem-story--figma .diy-story-modern-next {
+  background: #147CAF;
+  color: #fff;
+  box-shadow: 0 3px 0 #295D56;
+}
+[data-ui='figma'].diy-lab-root .diy-problem-story--figma .diy-story-modern-back {
+  background: #fff;
+  color: #18364F;
+  border: 1px solid #dbe4ed;
+}
+[data-ui='figma'] .diy-problem-story--figma .diy-story-responsive-viewport {
+  padding: 0 !important;
+}
+
+/* Gate (Figma "DIY project gate"): course material left, quiz panel right */
+[data-ui='figma'].diy-lab-root .diy-gate-main .diy-page-title {
+  font-size: clamp(26px, 2.5vw, 38px);
+}
+[data-ui='figma'].diy-lab-root .diy-gate-main .diy-quiz-shell,
+[data-ui='figma'].diy-lab-root .diy-gate-main .diy-quiz-surface {
+  background: transparent !important;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-tab--upload {
+  color: #1b5e8c;
+  border-color: #cfe0ee;
+}
+[data-ui='figma'].diy-lab-root .diy-lab-tab--upload:hover {
+  background: #eaf3fb;
+}
+[data-ui='figma'].diy-lab-root .diy-page-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4a5568;
+}
+[data-ui='figma'] .diy-story-card-chips {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 8px 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #18364F;
+  box-shadow: 0 4px 12px rgba(8, 16, 30, 0.18);
+}
+[data-ui='figma'] .diy-story-card-chip-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background: #f28a36;
+  box-shadow: 0 0 0 3px rgba(242, 138, 54, 0.25);
+}
+[data-ui='figma'] .diy-story-card-chip-sep {
+  height: 12px;
+  width: 1px;
+  background: #cfd8e3;
+}
+
+/* Mobility road nodes — cream discs (Figma), chapter 01 orange with a halo */
+[data-ui='figma'][data-domain='mobility'] .fg-journey .fg-node:not(.fg-node--current) {
+  height: 52px;
+  width: 52px;
+  border: 3px solid #fffaf1;
+  background: radial-gradient(circle at 40% 30%, #fffdf8 0%, #f7ecdb 70%, #eedfc8 100%);
+  color: #6b5a47;
+  box-shadow: 0 4px 0 #e3d1b6, 0 10px 18px rgba(120, 80, 40, 0.16);
+}
+[data-ui='figma'][data-domain='mobility'] .fg-journey .fg-node--current {
+  height: 54px;
+  width: 54px;
+  border: 3px solid #ffe7cf;
+  box-shadow: 0 0 0 8px rgba(242, 138, 54, 0.16), 0 0 0 16px rgba(242, 138, 54, 0.07), 0 8px 18px rgba(217, 112, 31, 0.3);
+}
+/* "You are here" sits up and to the left of the node (Figma) */
+[data-ui='figma'] .fg-journey-pill {
+  left: 50%;
+  transform: translateX(-62%);
+}
+
+/* DIY gate — Figma "DIY project gate" / "Route check · try again" */
+[data-ui='figma'].diy-lab-root .diy-gate-side,
+[data-ui='figma'].diy-lab-root .diy-gate-main {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(16, 28, 86, 0.06), 0 1px 2px rgba(16, 28, 86, 0.04);
+}
+[data-ui='figma'] .diy-gate-topic-chip {
+  display: flex;
+  height: 28px;
+  min-width: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  border: 1.5px solid #c9d1df;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a5568;
+}
+[data-ui='figma'] .diy-gate-quiz {
+  padding: 18px 54px 28px;
+}
+[data-ui='figma'] .diy-gate-situation {
+  max-width: 860px;
+  border: 1px solid #f3c594;
+  border-left: 4px solid #f28a36;
+  border-radius: 12px;
+  background: #f3f8fc;
+  padding: 16px 20px;
+}
+[data-ui='figma'] .diy-gate-situation-label,
+[data-ui='figma'] .diy-gate-eyebrow {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #147CAF;
+}
+[data-ui='figma'] .diy-gate-situation-text {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #586F82;
+}
+[data-ui='figma'] .diy-gate-eyebrow {
+  margin-top: 26px;
+}
+[data-ui='figma'] .diy-gate-heading {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #18364F;
+}
+[data-ui='figma'] .diy-gate-intro {
+  margin: 8px 0 0;
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #586F82;
+}
+[data-ui='figma'] .diy-gate-question {
+  max-width: 900px;
+  border: 1px solid #e3e8ee;
+  border-radius: 16px;
+  background: #fff;
+  padding: 18px 20px 20px;
+}
+[data-ui='figma'] .diy-gate-number {
+  display: flex;
+  height: 26px;
+  min-width: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eef5fb;
+  font-size: 10px;
+  font-weight: 800;
+  color: #147CAF;
+}
+[data-ui='figma'] .diy-gate-question-text {
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #18364F;
+}
+[data-ui='figma'] .diy-gate-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #e3e8ee;
+  border-radius: 10px;
+  background: #fff;
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 14px;
+  color: #586F82;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+[data-ui='figma'] .diy-gate-option:hover {
+  border-color: #b9cfe4;
+}
+[data-ui='figma'] .diy-gate-option-key {
+  display: flex;
+  height: 28px;
+  width: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #dfe5ec;
+  font-size: 10px;
+  font-weight: 800;
+  color: #586F82;
+}
+[data-ui='figma'] .diy-gate-option--on {
+  border-color: #147CAF;
+  background: #eef6fd;
+}
+[data-ui='figma'] .diy-gate-option--on .diy-gate-option-key {
+  border-color: #147CAF;
+  background: #147CAF;
+  color: #fff;
+}
+[data-ui='figma'] .diy-gate-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #147CAF;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 4px 0 #295D56;
+}
+[data-ui='figma'] .diy-gate-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+[data-ui='figma'] .diy-gate-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1.5px solid #147caf;
+  background: transparent;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #147caf;
+}
+[data-ui='figma'] .diy-gate-skip:hover {
+  background: #e8f4fa;
+}
+[data-ui='figma'] .diy-gate-result-card {
+  border: 1px solid #d7e7ef;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7fb 100%);
+  padding: 48px 52px;
+  box-shadow: 0 15px 45px rgba(40, 85, 52, 0.07);
+}
+[data-ui='figma'] .diy-gate-result-icon {
+  display: flex;
+  height: 54px;
+  width: 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #fde8cf;
+  color: #BD8130;
+  font-size: 22px;
+  font-weight: 700;
+}
+[data-ui='figma'] .diy-gate-result-icon--pass {
+  background: #e1f3eb;
+  color: #2e8b6b;
+}
+[data-ui='figma'] .diy-gate-result-eyebrow {
+  margin: 10px 0 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.99px;
+  text-transform: uppercase;
+  color: #71809A;
+}
+[data-ui='figma'] .diy-gate-result-title {
+  margin: 10px 0 0;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #18364F;
+}
+[data-ui='figma'] .diy-gate-result-text {
+  margin: 14px 0 0;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4a5568;
+}
+[data-ui='figma'] .diy-gate-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dfe5ec;
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #41677F;
+}
+[data-ui='figma'] .diy-gate-chip:hover {
+  background: #f5f9fc;
+}
+/* Retry / passed card: only the breadcrumb above it (Figma "Route check · try again") */
+[data-ui='figma'].diy-lab-root .diy-gate-main:has(.diy-gate-result) .diy-page-eyebrow,
+[data-ui='figma'].diy-lab-root .diy-gate-main:has(.diy-gate-result) .diy-page-title {
+  display: none;
+}
+
+/* DIY quiz — softer, lighter scale (same look, less bulk) */
+[data-ui='figma'].diy-lab-root .diy-gate-main .diy-page-title {
+  margin-top: 6px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  font-weight: 600;
+}
+[data-ui='figma'].diy-lab-root .diy-gate-main .diy-page-desc {
+  font-size: 13px;
+}
+[data-ui='figma'] .diy-gate-quiz {
+  padding: 12px 40px 22px;
+}
+[data-ui='figma'] .diy-gate-situation {
+  border-radius: 10px;
+  padding: 11px 16px;
+}
+[data-ui='figma'] .diy-gate-situation-text {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+[data-ui='figma'] .diy-gate-eyebrow {
+  margin-top: 18px;
+}
+[data-ui='figma'].diy-lab-root .diy-quiz-surface h2.diy-gate-heading,
+[data-ui='figma'] .diy-gate-heading {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 600;
+}
+[data-ui='figma'] .diy-gate-intro {
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+[data-ui='figma'] .diy-gate-quiz > .mt-5 {
+  margin-top: 14px;
+  gap: 12px;
+}
+[data-ui='figma'] .diy-gate-question {
+  border-color: #e9edf2;
+  border-radius: 14px;
+  padding: 13px 16px 14px;
+  box-shadow: 0 1px 2px rgba(16, 28, 86, 0.03);
+}
+[data-ui='figma'] .diy-gate-question .flex.items-start {
+  align-items: center;
+  gap: 10px;
+}
+[data-ui='figma'] .diy-gate-number {
+  height: 22px;
+  min-width: 26px;
+  border-radius: 7px;
+  font-size: 9.5px;
+}
+[data-ui='figma'] .diy-gate-question-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+[data-ui='figma'] .diy-gate-question .mt-4 {
+  margin-top: 10px;
+  gap: 7px;
+}
+[data-ui='figma'] .diy-gate-option {
+  gap: 11px;
+  border-color: #e9edf2;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+[data-ui='figma'] .diy-gate-option-key {
+  height: 22px;
+  width: 22px;
+  font-size: 9.5px;
+}
+[data-ui='figma'] .diy-gate-situation-label,
+[data-ui='figma'] .diy-gate-eyebrow,
+[data-ui='figma'] .diy-gate-result-eyebrow,
+[data-ui='figma'].diy-lab-root .diy-gate-main .diy-page-eyebrow {
+  font-weight: 700;
+}
+[data-ui='figma'] .diy-gate-quiz > .mt-6 {
+  margin-top: 16px;
+}
+[data-ui='figma'] .diy-gate-submit {
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 3px 0 #295D56;
+}
+[data-ui='figma'] .diy-gate-skip {
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+[data-ui='figma'] .diy-gate-result-card {
+  padding: 32px 38px;
+}
+[data-ui='figma'] .diy-gate-result-icon {
+  height: 44px;
+  width: 44px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+[data-ui='figma'].diy-lab-root .diy-quiz-surface h2.diy-gate-result-title,
+[data-ui='figma'] .diy-gate-result-title {
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 600;
+}
+[data-ui='figma'] .diy-gate-result-text {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+[data-ui='figma'] .diy-gate-chip {
+  padding: 7px 12px;
+  font-size: 11.5px;
+}
+
+
+/* ═══ DIY assembly — Figma lab frame (components panel + cards) ═══════════ */
+[data-ui='figma'] .diy-fg-tray {
+  background: linear-gradient(180deg, #f7fbfd 0%, #f2f7fb 100%);
+  border-right: 1px solid #e3eaf1;
+}
+[data-ui='figma'] .diy-fg-tray-title {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #18364F;
+}
+[data-ui='figma'] .diy-fg-tray-count {
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a5568;
+}
+[data-ui='figma'] .diy-fg-tray-track {
+  margin-top: 8px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbe5ee;
+}
+[data-ui='figma'] .diy-fg-tray-note {
+  margin: 8px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #7a879d;
+}
+[data-ui='figma'] .diy-fg-card {
+  border: 1px solid #dde7ef;
+  border-radius: 14px;
+  background: #fff;
+  padding: 8px 8px 10px;
+  box-shadow: 0 4px 12px rgba(16, 28, 86, 0.05);
+}
+[data-ui='figma'] .diy-fg-card--hover {
+  border-color: #a9cdeb;
+  box-shadow: 0 8px 18px rgba(27, 94, 140, 0.12);
+}
+[data-ui='figma'] .diy-fg-card--placed {
+  border-color: #bfe3d3;
+  background: #f6fcf9;
+}
+[data-ui='figma'] .diy-fg-card-preview {
+  height: 84px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, #24557a 0%, #183e5c 60%, #12304a 100%);
+}
+[data-ui='figma'] .diy-fg-card-num {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  display: flex;
+  height: 20px;
+  min-width: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 5px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+[data-ui='figma'] .diy-fg-card-title {
+  margin: 9px 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #242933;
+}
+[data-ui='figma'] .diy-fg-card-status {
+  margin: 5px 2px 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: #7a879d;
+}
+[data-ui='figma'] .diy-fg-card-status--ok {
+  color: #1f8a5b;
+}
+/* Assembly workspace — Figma light arena background */
+[data-ui='figma'].diy-lab-root .diy-immersive-workspace {
+  background: linear-gradient(180deg, #f4f9fc 0%, #eaf3f9 100%);
+}
+[data-ui='figma'].diy-lab-root .diy-immersive-scene-bg {
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #f1f7fb 55%, #e6f0f7 100%) !important;
+}
+[data-ui='figma'].diy-lab-root .diy-immersive-canvas > .pointer-events-none.absolute.inset-0:not(.diy-immersive-scene-bg) {
+  display: none;
+}
+
+/* DIY story — problem-statement slide (same Figma card, more copy) */
+[data-ui='figma'] .diy-story-figma-shell--problem {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 32px 20px;
+}
+[data-ui='figma'] .diy-story-card-shade--strong {
+  background: linear-gradient(90deg, rgba(8, 16, 30, 0.9) 0%, rgba(8, 16, 30, 0.72) 45%, rgba(8, 16, 30, 0.2) 80%),
+    linear-gradient(0deg, rgba(8, 16, 30, 0.6) 0%, rgba(8, 16, 30, 0) 50%);
+}
+[data-ui='figma'] .diy-story-card-copy--problem {
+  top: 76px;
+  right: 34%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+[data-ui='figma'] .diy-story-card-scroll {
+  margin-top: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+[data-ui='figma'] .diy-story-card-scroll .diy-story-card-text {
+  margin: 0 0 12px;
+}
+[data-ui='figma'] .diy-story-card-quote {
+  margin: 6px 0 0;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 700;
+  line-height: 1.55;
+  color: #ffd27a;
+}
+[data-ui='figma'] .diy-story-card-quote-label {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 11px;
+}
+[data-ui='figma'] .diy-story-card-copy--problem strong {
+  color: #ffd27a !important;
+}

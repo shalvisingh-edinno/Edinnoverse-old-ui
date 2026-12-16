@@ -1,0 +1,200 @@
+@import '@edinnoverse/ui/styles/globals.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * School Admin — flat solid surfaces (no font/background gradients)
+ * Fonts: Source Sans 3 + Montserrat
+ */
+:root {
+  --sa-ink: #1a2b8c;
+  --sa-muted: #6b7280;
+  --sa-paper: #f0f9ff;
+  --sa-panel: #ffffff;
+  --sa-wash: #f0f9ff;
+  --sa-line: rgba(148, 163, 184, 0.35);
+  --sa-sea: #1a2b8c;
+  --sa-sea-deep: #14206a;
+  --sa-mint: #06b6d4;
+  --sa-ember: #f5a623;
+  --sa-ember-soft: #ffd089;
+  --sa-navy: #1a2b8c;
+  --sa-navy-mid: #2563eb;
+  --sa-card-radius: 0.5rem;
+  --sa-card-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 22px 50px -24px rgba(37, 99, 235, 0.18),
+    0 10px 24px -18px rgba(15, 23, 42, 0.08);
+  --sa-heading-tracking: -0.025em;
+  --sa-label-tracking: 0.14em;
+}
+
+.font-display {
+  font-family: var(--font-sa-display), Montserrat, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: var(--sa-heading-tracking);
+}
+
+.sa-app {
+  font-family: var(--font-sa-body), 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  background: var(--sa-paper);
+  color: #475569;
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sa-label {
+  font-family: var(--font-sa-body), 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: #6b8299;
+}
+
+.sa-atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #f0f9ff;
+  z-index: 0;
+}
+
+.sa-atmosphere::before,
+.sa-atmosphere::after {
+  content: none;
+  display: none;
+}
+
+@keyframes sa-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sa-sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 12px 0 48px -28px rgba(37, 99, 235, 0.16);
+}
+
+.sa-topbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 12px 36px -28px rgba(37, 99, 235, 0.16);
+}
+
+.sa-main {
+  background: transparent;
+}
+
+.sa-brand {
+  font-family: var(--font-sa-display), Montserrat, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: #1a2b8c;
+}
+
+.sa-stat-chip {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 14px 32px -20px rgba(37, 99, 235, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sa-stat-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 18px 40px -18px rgba(37, 99, 235, 0.24);
+}
+
+.sa-panel-surface {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: var(--sa-card-radius);
+  background: #ffffff;
+  box-shadow: var(--sa-card-shadow);
+  animation: sa-rise 0.45s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.sa-panel-surface::after {
+  content: none;
+  display: none;
+}
+
+.sa-panel-surface:hover {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, 0.65);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 28px 56px -24px rgba(37, 99, 235, 0.2);
+}
+
+.sa-nav-active {
+  background: #ffffff;
+  color: #1a2b8c;
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  box-shadow:
+    0 12px 28px -16px rgba(245, 166, 35, 0.35),
+    0 0 0 3px rgba(255, 237, 213, 0.7);
+}
+
+.sa-icon-btn {
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: #ffffff;
+  box-shadow: 0 10px 22px -16px rgba(37, 99, 235, 0.28);
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sa-icon-btn:hover {
+  border-color: rgba(245, 166, 35, 0.55);
+  background: #fff;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 28px -14px rgba(245, 166, 35, 0.35);
+}
+
+.sa-btn-primary {
+  font-family: var(--font-sa-display), Montserrat, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Kept class name for compatibility — solid brand ink, no gradient fill */
+.sa-title-gradient {
+  color: #1a2b8c;
+}
+
+.sa-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sa-no-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.sa-soft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

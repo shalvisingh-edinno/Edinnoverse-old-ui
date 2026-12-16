@@ -1,0 +1,22 @@
+{
+  "name": "@edinnoverse/api",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@edinnoverse/config": "workspace:*",
+    "axios": "^1.16.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5"
+  },
+  "files": [
+    "dist"
+  ]
+}

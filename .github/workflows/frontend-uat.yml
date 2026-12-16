@@ -1,0 +1,233 @@
+name: Deploy Frontend ECS UAT
+
+on:
+  push:
+    branches:
+      - ecs-UAT-frontend-deployment
+
+  workflow_dispatch:
+    inputs:
+      deploy_auth:
+        description: 'Deploy auth-web'
+        type: boolean
+        default: false
+
+      deploy_school:
+        description: 'Deploy school-web'
+        type: boolean
+        default: false
+
+      deploy_admin:
+        description: 'Deploy admin-web'
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  ECS_CLUSTER: edinnoverse-frontend-uat
+
+jobs:
+
+  detect-changes:
+    runs-on: ubuntu-latest
+
+    outputs:
+      auth_web: ${{ steps.changes.outputs.auth_web }}
+      school_web: ${{ steps.changes.outputs.school_web }}
+      admin_web: ${{ steps.changes.outputs.admin_web }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect changed apps
+        id: changes
+        run: |
+          BEFORE="${{ github.event.before }}"
+          ZERO_SHA="0000000000000000000000000000000000000000"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "$ZERO_SHA" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || git show --name-only --pretty="" HEAD)
+          else
+            CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" 2>/dev/null || git diff --name-only HEAD~1 HEAD)
+          fi
+          echo "Changed files:"
+          echo "$CHANGED"
+          # If ANY change is outside the 3 app folders → deploy all three
+          OUTSIDE=$(echo "$CHANGED" \
+            | grep -v "^apps/auth-web/" \
+            | grep -v "^apps/school-web/" \
+            | grep -v "^apps/admin-web/" \
+            || true)
+          if [ -n "$OUTSIDE" ]; then
+            echo "⚠️ Changes detected outside app folders — deploying ALL apps"
+            echo "auth_web=true"   >> $GITHUB_OUTPUT
+            echo "school_web=true" >> $GITHUB_OUTPUT
+            echo "admin_web=true"  >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          # All changes are inside the 3 app folders — deploy only what changed
+          if echo "$CHANGED" | grep -q "^apps/auth-web/"; then
+            echo "auth_web=true" >> $GITHUB_OUTPUT
+          else
+            echo "auth_web=false" >> $GITHUB_OUTPUT
+          fi
+          if echo "$CHANGED" | grep -q "^apps/school-web/"; then
+            echo "school_web=true" >> $GITHUB_OUTPUT
+          else
+            echo "school_web=false" >> $GITHUB_OUTPUT
+          fi
+          if echo "$CHANGED" | grep -q "^apps/admin-web/"; then
+            echo "admin_web=true" >> $GITHUB_OUTPUT
+          else
+            echo "admin_web=false" >> $GITHUB_OUTPUT
+          fi
+  deploy:
+    runs-on: ubuntu-latest
+    needs: detect-changes
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        include:
+
+          - app: auth-web
+            changed_key: auth_web
+            dockerfile: apps/auth-web/Dockerfile
+            ecr_repo: edinnoverse/frontend/ecs-auth-web
+            task_family: auth-web-task-frontend-uat
+            ecs_service: auth-web-task-frontend-uat-service
+            container_name: auth-web-frontend-UAT
+
+          - app: school-web
+            changed_key: school_web
+            dockerfile: apps/school-web/Dockerfile
+            ecr_repo: edinnoverse/frontend/ecs-school-web
+            task_family: school-web-task-frontend-UAT
+            ecs_service: school-web-task-frontend-UAT-service
+            container_name: school-web-task-frontend-UAT
+
+          - app: admin-web
+            changed_key: admin_web
+            dockerfile: apps/admin-web/Dockerfile
+            ecr_repo: edinnoverse/frontend/ecs-admin-web
+            task_family: admin-web-task-frontend-UAT
+            ecs_service: admin-web-service
+            container_name: admin-web-task-frontend-UAT
+
+    steps:
+
+      - name: Check if app should be deployed
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            case "${{ matrix.changed_key }}" in
+              auth_web)   CHANGED="${{ github.event.inputs.deploy_auth }}" ;;
+              school_web) CHANGED="${{ github.event.inputs.deploy_school }}" ;;
+              admin_web)  CHANGED="${{ github.event.inputs.deploy_admin }}" ;;
+              *)          CHANGED=false ;;
+            esac
+          else
+            case "${{ matrix.changed_key }}" in
+              auth_web)   CHANGED="${{ needs.detect-changes.outputs.auth_web }}" ;;
+              school_web) CHANGED="${{ needs.detect-changes.outputs.school_web }}" ;;
+              admin_web)  CHANGED="${{ needs.detect-changes.outputs.admin_web }}" ;;
+              *)          CHANGED=false ;;
+            esac
+          fi
+          echo "changed=$CHANGED" >> $GITHUB_OUTPUT
+      - name: Checkout
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/checkout@v4
+
+      - name: Cache dependencies
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+            apps/${{ matrix.app }}/node_modules
+          key: ${{ runner.os }}-node-${{ matrix.app }}-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-${{ matrix.app }}-
+      - name: Configure AWS Credentials
+        if: steps.check.outputs.changed == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          role-session-name: frontend-${{ matrix.changed_key }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        if: steps.check.outputs.changed == 'true'
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and Push Image
+        if: steps.check.outputs.changed == 'true'
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+          NEXT_DISABLE_ESLINT: 1
+          NEXT_TELEMETRY_DISABLED: 1
+        run: |
+          IMAGE_URI=$ECR_REGISTRY/${{ matrix.ecr_repo }}:$IMAGE_TAG
+          docker build \
+            --file ${{ matrix.dockerfile }} \
+            --tag $IMAGE_URI \
+            --tag $ECR_REGISTRY/${{ matrix.ecr_repo }}:latest \
+            --build-arg NEXT_DISABLE_ESLINT=1 \
+            --build-arg NEXT_TELEMETRY_DISABLED=1 \
+            .
+          docker push $IMAGE_URI
+          docker push $ECR_REGISTRY/${{ matrix.ecr_repo }}:latest
+          echo "image=$IMAGE_URI" >> $GITHUB_OUTPUT
+      - name: Download Task Definition
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          aws ecs describe-task-definition \
+            --task-definition ${{ matrix.task_family }} \
+            --query taskDefinition \
+            --output json > task-definition.json
+          jq 'del(
+            .taskDefinitionArn,
+            .revision,
+            .status,
+            .requiresAttributes,
+            .compatibilities,
+            .registeredAt,
+            .registeredBy
+          )' task-definition.json > clean-task-definition.json
+      - name: Render New Task Definition
+        if: steps.check.outputs.changed == 'true'
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: clean-task-definition.json
+          container-name: ${{ matrix.container_name }}
+          image: ${{ steps.build-image.outputs.image }}
+
+      - name: Deploy to ECS
+        if: steps.check.outputs.changed == 'true'
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ matrix.ecs_service }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          force-new-deployment: true
+          wait-for-service-stability: false
+
+      - name: Success
+        if: steps.check.outputs.changed == 'true'
+        run: echo "✅ Successfully deployed ${{ matrix.app }}"
+
+      - name: Skipped
+        if: steps.check.outputs.changed != 'true'
+        run: echo "⏭️ Skipping ${{ matrix.app }} — no changes detected"

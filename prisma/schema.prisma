@@ -1,0 +1,668 @@
+// Edinnoverse — Prisma Schema
+// Source of truth: specs/data-models.md
+// Run: npx prisma migrate dev --name <migration-name> --schema prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum Role {
+  super_admin
+  school_admin
+  teacher
+  student
+  parent
+}
+
+enum PlanTier {
+  free
+  basic
+  pro
+  enterprise
+}
+
+enum SubscriptionStatus {
+  active
+  trialing
+  suspended
+  cancelled
+}
+
+enum ProjectStatus {
+  not_started
+  in_progress
+  sim_complete
+  hw_complete
+  fully_complete
+}
+
+enum XpEventType {
+  step_complete
+  hint_deduction
+  badge_bonus
+  assignment_bonus
+  streak_bonus
+  teacher_manual_award
+}
+
+enum ValidationTab {
+  blocks
+  circuit
+  simulate
+  code
+  ml
+}
+
+enum ValidationType {
+  gpio_state
+  code_pattern
+  simulation_event
+  ml_accuracy
+  manual
+}
+
+enum TransferMethod {
+  usb_serial
+  ota
+  bluetooth
+  none
+}
+
+enum MlFramework {
+  tensorflow_js
+  edge_impulse
+  sklearn
+  pytorch
+}
+
+enum MlModelFormat {
+  tflite
+  onnx
+  pkl
+  h5
+  cc_header
+}
+
+enum DeviceType {
+  arduino_uno
+  arduino_nano
+  esp32
+  esp8266
+  raspberry_pi
+}
+
+enum AssignmentSubmissionStatus {
+  pending
+  submitted
+  graded
+  returned
+}
+
+enum ForumPostStatus {
+  pending
+  approved
+  rejected
+}
+
+enum NotificationType {
+  badge_earned
+  xp_milestone
+  teacher_message
+  assignment_due
+  hw_upload_fail
+  post_approved
+  post_rejected
+}
+
+enum InterestSource {
+  edi_quest
+  project_completion
+  course_view
+  search
+}
+
+enum ComponentCategory {
+  controller
+  sensor
+  actuator
+  construction
+  power
+  display
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 1. Multi-Tenant Core
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Tenant {
+  id                  String             @id @default(uuid())
+  name                String
+  slug                String             @unique
+  plan_tier           PlanTier
+  max_students        Int
+  billing_email       String
+  subscription_status SubscriptionStatus @default(trialing)
+  created_at          DateTime           @default(now())
+  updated_at          DateTime           @updatedAt
+
+  schools School[]
+  users   User[]
+
+  @@map("tenants")
+}
+
+model School {
+  id             String   @id @default(uuid())
+  tenant_id      String
+  name           String
+  address        String?
+  city           String?
+  state          String?
+  principal_name String?
+  logo_url       String?
+  config         Json?
+  created_at     DateTime @default(now())
+
+  tenant     Tenant      @relation(fields: [tenant_id], references: [id])
+  classrooms Classroom[]
+  users      User[]
+
+  leaderboard_cache LeaderboardCache[]
+  forum_posts       ForumPost[]
+
+  @@map("schools")
+}
+
+model Classroom {
+  id            String   @id @default(uuid())
+  school_id     String
+  name          String
+  grade         Int
+  section       String?
+  academic_year String
+  class_code    String   @unique
+  teacher_id    String?
+  created_at    DateTime @default(now())
+
+  school   School  @relation(fields: [school_id], references: [id])
+  teacher  User?   @relation("ClassroomPrimaryTeacher", fields: [teacher_id], references: [id])
+
+  classroom_students ClassroomStudent[]
+  classroom_teachers ClassroomTeacher[]
+  assignments        Assignment[]
+
+  @@map("classrooms")
+}
+
+model ClassroomStudent {
+  classroom_id String
+  student_id   String
+  enrolled_at  DateTime @default(now())
+
+  classroom Classroom @relation(fields: [classroom_id], references: [id])
+  student   User      @relation(fields: [student_id], references: [id])
+
+  @@id([classroom_id, student_id])
+  @@map("classroom_students")
+}
+
+model ClassroomTeacher {
+  classroom_id String
+  teacher_id   String
+  assigned_at  DateTime @default(now())
+
+  classroom Classroom @relation(fields: [classroom_id], references: [id])
+  teacher   User      @relation(fields: [teacher_id], references: [id])
+
+  @@id([classroom_id, teacher_id])
+  @@map("classroom_teachers")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 2. Users
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid())
+  tenant_id    String
+  cognito_sub  String   @unique
+  role         Role
+  name         String
+  email        String   @unique
+  phone        String?
+  avatar_url   String?
+  grade        Int?
+  parent_id    String?
+  school_id    String?
+  is_active    Boolean  @default(true)
+  preferences  Json?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  tenant Tenant  @relation(fields: [tenant_id], references: [id])
+  school School? @relation(fields: [school_id], references: [id])
+  parent User?   @relation("ParentChild", fields: [parent_id], references: [id])
+  children User[] @relation("ParentChild")
+
+  classrooms_as_student  ClassroomStudent[]
+  classrooms_as_teacher  ClassroomTeacher[]
+  primary_classrooms     Classroom[]        @relation("ClassroomPrimaryTeacher")
+
+  interest_scores     StudentInterestScore[]
+  edi_quest_results   EdiQuestResult[]
+  project_progress    StudentProjectProgress[]
+  xp_log              StudentXpLog[]
+  hw_configs          StudentHwConfig[]
+  devices             StudentDevice[]
+  ml_models           StudentMlModel[]
+  badges              StudentBadge[]
+  certificates        Certificate[]
+  assignments_created Assignment[]          @relation("TeacherAssignments")
+  submissions         AssignmentSubmission[]
+  forum_posts         ForumPost[]
+  forum_comments      ForumComment[]
+  forum_likes         ForumLike[]
+  notifications       Notification[]
+
+  @@map("users")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 3. Interest Map
+// ─────────────────────────────────────────────────────────────────────────────
+
+model StudentInterestScore {
+  id         String         @id @default(uuid())
+  student_id String
+  sector     String
+  score      Decimal        @default(0) @db.Decimal(5, 2)
+  source     InterestSource
+  updated_at DateTime       @updatedAt
+
+  student User @relation(fields: [student_id], references: [id])
+
+  @@unique([student_id, sector])
+  @@map("student_interest_scores")
+}
+
+model EdiQuestResult {
+  id             String   @id @default(uuid())
+  student_id     String
+  primary_domain String
+  answers        Json
+  completed_at   DateTime @default(now())
+  retake_count   Int      @default(0)
+
+  student User @relation(fields: [student_id], references: [id])
+
+  @@map("edi_quest_results")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 4. Project Catalog
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ProjectCatalog {
+  id                String          @id @default(uuid())
+  grade             Int
+  project_num       Int
+  title             String
+  description       String?
+  difficulty        Int?
+  cost_inr          Decimal?        @db.Decimal(8, 2)
+  theme             String?
+  transfer_method   TransferMethod
+  virtual_tool      String?
+  board_type        String?
+  is_interactive    Boolean         @default(true)
+  has_ml_component  Boolean         @default(false)
+  has_simulation    Boolean         @default(true)
+  simulation_config Json?
+  block_definitions Json?
+  reference_code    String?
+  wiring_diagram_url String?
+  project_slug      String          @unique
+  created_at        DateTime        @default(now())
+
+  components   ProjectComponent[]
+  steps        ProjectStep[]
+  progress     StudentProjectProgress[]
+  assignments  Assignment[]
+
+  @@map("project_catalog")
+}
+
+model Component {
+  id             String            @id @default(uuid())
+  name           String
+  category       ComponentCategory
+  unit_cost_inr  Decimal?          @db.Decimal(8, 2)
+  supplier_url   String?
+  datasheet_url  String?
+  image_url      String?
+  gltf_url       String?
+  specifications Json?
+
+  projects ProjectComponent[]
+
+  @@map("components")
+}
+
+model ProjectComponent {
+  project_id   String
+  component_id String
+  quantity     Int     @default(1)
+  is_optional  Boolean @default(false)
+
+  project   ProjectCatalog @relation(fields: [project_id], references: [id])
+  component Component      @relation(fields: [component_id], references: [id])
+
+  @@id([project_id, component_id])
+  @@map("project_components")
+}
+
+model ProjectStep {
+  id           String        @id @default(uuid())
+  project_id   String
+  tab          ValidationTab
+  order_index  Int
+  title        String
+  instructions String?
+  hint_text    String?
+  max_xp       Int
+
+  project     ProjectCatalog   @relation(fields: [project_id], references: [id])
+  validations StepValidation[]
+
+  @@map("project_steps")
+}
+
+model StepValidation {
+  id               String         @id @default(uuid())
+  step_id          String
+  validation_type  ValidationType
+  expected_value   Json
+  hint_text        String?
+  xp_reward        Int
+
+  step ProjectStep @relation(fields: [step_id], references: [id])
+
+  @@map("step_validations")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 5. Student Progress
+// ─────────────────────────────────────────────────────────────────────────────
+
+model StudentProjectProgress {
+  id              String        @id @default(uuid())
+  student_id      String
+  project_id      String
+  status          ProjectStatus @default(not_started)
+  blocks_xp       Int           @default(0)
+  circuit_xp      Int           @default(0)
+  simulation_xp   Int           @default(0)
+  ml_xp           Int           @default(0)
+  total_xp        Int           @default(0)
+  blocks_state    Json?
+  circuit_state   Json?
+  ml_config       Json?
+  generated_code  String?
+  last_upload_at  DateTime?
+  started_at      DateTime?
+  completed_at    DateTime?
+  updated_at      DateTime      @updatedAt
+
+  project_ref ProjectCatalog @relation(fields: [project_id], references: [id])
+  user        User           @relation(fields: [student_id], references: [id])
+
+  @@unique([student_id, project_id])
+  @@map("student_project_progress")
+}
+
+model StudentXpLog {
+  id          String      @id @default(uuid())
+  student_id  String
+  project_id  String?
+  step_key    String?
+  event_type  XpEventType
+  xp_delta    Int
+  mistakes_count Int      @default(0)
+  time_spent_sec Int?
+  awarded_at  DateTime    @default(now())
+
+  student User @relation(fields: [student_id], references: [id])
+
+  @@map("student_xp_log")
+}
+
+model StudentHwConfig {
+  id                String    @id @default(uuid())
+  student_id        String
+  project_id        String
+  board_type        String
+  pin_config        Json?
+  sensor_calibration Json?
+  custom_code       String?
+  firmware_s3_key   String?
+  last_uploaded_at  DateTime?
+  upload_count      Int       @default(0)
+
+  student User @relation(fields: [student_id], references: [id])
+
+  @@map("student_hw_configs")
+}
+
+model StudentDevice {
+  id                 String     @id @default(uuid())
+  student_id         String
+  device_type        DeviceType
+  serial_number      String?
+  last_connected_at  DateTime?
+  firmware_version   String?
+  iot_thing_name     String?
+
+  student    User             @relation(fields: [student_id], references: [id])
+  ml_models  StudentMlModel[]
+
+  @@map("student_devices")
+}
+
+model StudentMlModel {
+  id                String        @id @default(uuid())
+  student_id        String
+  project_id        String
+  model_name        String
+  framework         MlFramework
+  model_s3_key      String?
+  model_format      MlModelFormat
+  accuracy          Decimal?      @db.Decimal(5, 2)
+  training_config   Json?
+  dataset_s3_key    String?
+  is_deployed       Boolean       @default(false)
+  deployed_device_id String?
+  created_at        DateTime      @default(now())
+
+  student         User           @relation(fields: [student_id], references: [id])
+  deployed_device StudentDevice? @relation(fields: [deployed_device_id], references: [id])
+
+  @@map("student_ml_models")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 6. Gamification
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Badge {
+  id            String  @id @default(uuid())
+  name          String  @unique
+  description   String?
+  icon_url      String?
+  criteria      Json
+  xp_threshold  Int?
+
+  students StudentBadge[]
+
+  @@map("badges")
+}
+
+model StudentBadge {
+  student_id String
+  badge_id   String
+  earned_at  DateTime @default(now())
+
+  student User  @relation(fields: [student_id], references: [id])
+  badge   Badge @relation(fields: [badge_id], references: [id])
+
+  @@id([student_id, badge_id])
+  @@map("student_badges")
+}
+
+model Certificate {
+  id                String   @id @default(uuid())
+  student_id        String
+  project_id        String?
+  title             String
+  issued_at         DateTime @default(now())
+  pdf_s3_key        String
+  verification_code String?  @unique
+
+  student User @relation(fields: [student_id], references: [id])
+
+  @@map("certificates")
+}
+
+model LeaderboardCache {
+  school_id  String
+  grade      Int
+  student_id String
+  total_xp   Int
+  rank       Int
+  computed_at DateTime
+
+  school School @relation(fields: [school_id], references: [id])
+
+  @@id([school_id, grade, student_id])
+  @@map("leaderboard_cache")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 7. Assignments & LMS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Assignment {
+  id           String    @id @default(uuid())
+  teacher_id   String
+  classroom_id String
+  project_id   String
+  title        String
+  instructions String?
+  due_date     DateTime?
+  max_xp       Int
+  created_at   DateTime  @default(now())
+
+  teacher   User           @relation("TeacherAssignments", fields: [teacher_id], references: [id])
+  classroom Classroom      @relation(fields: [classroom_id], references: [id])
+  project   ProjectCatalog @relation(fields: [project_id], references: [id])
+
+  submissions AssignmentSubmission[]
+
+  @@map("assignments")
+}
+
+model AssignmentSubmission {
+  id              String                    @id @default(uuid())
+  assignment_id   String
+  student_id      String
+  status          AssignmentSubmissionStatus @default(pending)
+  submitted_at    DateTime?
+  code_snapshot   String?
+  blocks_snapshot Json?
+  teacher_feedback String?
+  grade           Int?
+  graded_at       DateTime?
+
+  assignment Assignment @relation(fields: [assignment_id], references: [id])
+  student    User       @relation(fields: [student_id], references: [id])
+
+  @@map("assignment_submissions")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 8. Collaboration Forum
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ForumPost {
+  id           String          @id @default(uuid())
+  author_id    String
+  school_id    String
+  title        String
+  content      String
+  media_urls   Json?
+  domain_tag   String?
+  status       ForumPostStatus @default(pending)
+  moderated_by String?
+  moderated_at DateTime?
+  like_count   Int             @default(0)
+  created_at   DateTime        @default(now())
+
+  author   User           @relation(fields: [author_id], references: [id])
+  school   School         @relation(fields: [school_id], references: [id])
+  comments ForumComment[]
+  likes    ForumLike[]
+
+  @@map("forum_posts")
+}
+
+model ForumComment {
+  id         String   @id @default(uuid())
+  post_id    String
+  author_id  String
+  content    String
+  created_at DateTime @default(now())
+
+  post   ForumPost @relation(fields: [post_id], references: [id])
+  author User      @relation(fields: [author_id], references: [id])
+
+  @@map("forum_comments")
+}
+
+model ForumLike {
+  post_id  String
+  user_id  String
+  liked_at DateTime @default(now())
+
+  post ForumPost @relation(fields: [post_id], references: [id])
+  user User      @relation(fields: [user_id], references: [id])
+
+  @@id([post_id, user_id])
+  @@map("forum_likes")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 9. Notifications
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Notification {
+  id         String           @id @default(uuid())
+  user_id    String
+  type       NotificationType
+  title      String
+  body       String?
+  is_read    Boolean          @default(false)
+  metadata   Json?
+  created_at DateTime         @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("notifications")
+}

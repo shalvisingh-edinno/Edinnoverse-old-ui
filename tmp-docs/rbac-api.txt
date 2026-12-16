@@ -1,0 +1,356 @@
+EDINNOVERSE
+SCHOOL ADMIN — RBAC IMPLEMENTATION
+Concise Functional + Database + Use Case Specification
+DOCUMENT PRINCIPLE  This document covers only School Admin. Platform administration is outside the scope; it is mentioned only where needed to define the School Admin boundary.
+SCHOOL CAMPUS                                |                                v                           SCHOOL ADMIN                                |          +---------------------+---------------------+          |                     |                     |          v                     v                     v        USERS                  ROLES              SCHOOL DATA          |                     |                     | Create / Update /        SYSTEM + CUSTOM        Students Deactivate / Assign       PERMISSIONS           Teachers          |                     |                  Grades          |                ROLE -> PERMISSION     Classrooms          |                     |                  Courses          +---------------------+                     |                                |                     v                                v                LEARNING DATA                              SCOPE                    |                                |                     v                                +--------------> DASHBOARD                                                      |                                                      v                                                   REPORTS                                                      |                                                      v                                                     AUDIT
+This document contains only the School Admin operating model: users, dynamic roles, permissions, school data access, dashboard/report access, database tables, APIs, security rules and acceptance criteria.
+Boundary Platform Super Admin is intentionally excluded from the functional design. It is referenced only where necessary to prevent privilege escalation.
+1. School Admin Responsibilities
+Area
+School Admin responsibility
+Users
+Create, view, update, deactivate and manage school users.
+Roles
+View system roles and create/manage school-owned custom roles.
+Permissions
+Select approved permissions for custom roles.
+Role Assignment
+Assign/revoke approved roles to users of the same school.
+Academic Structure
+Manage grades and classrooms/sections.
+Students
+Manage student records and academic enrolment.
+Teachers
+Manage teacher records and assignments.
+Courses
+View/manage/map school-owned learning content where enabled.
+Dashboard
+View authorized school analytics and drill down to student level.
+Reports
+Generate and export authorized school reports.
+Settings
+Manage school-level settings only.
+Audit
+View authorized administrative activity.
+Simple rule School Admin controls the school, not the platform.
+2. School Admin Architecture
+SCHOOL A                            |                            v                       SCHOOL ADMIN                            |          +-----------------+-----------------+          |                 |                 |          v                 v                 v        USERS              ROLES          SCHOOL DATA          |                 |                 |          v                 v                 +--> Students Create / Update /     +----+----+           +--> Teachers Deactivate / Assign   |         |            +--> Grades                       v         v            +--> Classrooms                    SYSTEM    CUSTOM          +--> Courses                     ROLES     ROLES                                |                                v                           PERMISSIONS                                |                                v                              SCOPE                                |                                v                        EFFECTIVE ACCESS                                |               +----------------+----------------+               |                                 |               v                                 v           SCHOOL SERVICES                   DASHBOARD               |                                 |               v                                 v           SCHOOL DB                         REPORTS                                                 |                                                 v                                               AUDIT
+The School Admin's access is always evaluated inside the assigned school. Custom roles are school-owned and cannot expand access beyond that school.
+Example — Roles a School Admin Can Create
+What this shows SYSTEM ROLES are fixed and protected. CUSTOM ROLES are created by the School Admin for real school jobs, and it is these custom roles whose permissions ultimately reach school data such as Courses.
+ROLES                                  |                  +---------------+---------------+                  |                               |                  v                               v            SYSTEM ROLES                   CUSTOM ROLES            (protected,                   (school-created,             predefined)                   school-owned)                  |                               |                  v                               v          - School Admin                 - Exam Coordinator          - Teacher                      - Librarian          - Student                      - Transport Incharge          - Parent                       - Class Teacher (Homeroom)                               - Fee Coordinator                                                  |                                                  v                                        SELECT PERMISSIONS                                                  |                                                  v                                               SCOPE                                                  |                                                  v                                  +--> Students                                  +--> Teachers                                  +--> Grades                                  +--> Classrooms                                  +--> Courses
+Example custom roles a School Admin might create: an Exam Coordinator (exam scheduling and results), a Librarian (library-related student records), a Transport Incharge (transport data only), a Class Teacher / Homeroom role scoped to one grade/section, or a Fee Coordinator. Each gets only the permissions and scope the School Admin selects — never platform-level or reserved permissions such as `role.create` or `role.assign`.
+3. RBAC Model
+What this means: A role is only a bundle of permissions. Permission says WHAT a user can do; scope says WHERE they can do it; the resource check confirms the exact record is allowed.
+USER | +--> SCHOOL MEMBERSHIP | +--> ROLE       |       +--> SYSTEM ROLE       |      (protected)       |       +--> CUSTOM ROLE              |              +--> PERMISSIONS              |              +--> SCOPE                     |                     v              EFFECTIVE ACCESS
+Effective access = User + active school membership + active role + required permission + valid scope + target resource.
+Concept
+Meaning
+System Role
+Predefined application role; School Admin cannot edit its permissions.
+Custom Role
+Role created by School Admin for a school-specific responsibility.
+Permission
+Atomic action such as `student.update` or `report.export`.
+Scope
+Where the permission applies: school and, where needed, academic year/grade/section/course.
+Effective Access
+Final allow/deny decision after all checks.
+4. Dynamic Custom Role — Main Flow
+SCHOOL ADMIN     |     vROLES     |     vCREATE CUSTOM ROLE     |     +--> Name     +--> Description     +--> Select Permissions     +--> Select Scope     |     vVALIDATE     |     +--> Role name unique in school?     +--> Permissions delegable?     +--> Scope inside school?     +--> Reserved permission absent?     |     vCREATE ROLE     |     +--> roles     +--> role_permissions     +--> role_scopes     |     vAUDIT     |     vREADY FOR ASSIGNMENT
+Action
+Rule
+Create
+Only custom roles; `school_id` comes from authenticated context.
+Edit
+Only school-owned custom roles.
+Deactivate
+Prefer deactivation instead of hard delete.
+Assign
+Only active, approved, assignable roles.
+Revoke
+Remove user's role assignment and audit it.
+System role
+View only; no School Admin permission editing.
+Privilege escalation
+Platform/global permissions cannot be selected.
+5. Required Permission Tables
+Permissions should be atomic and reusable. Use stable `module.action` codes.
+Module
+Recommended permissions
+Dashboard
+dashboard.read, dashboard.export
+Grades
+grade.read, grade.create, grade.update
+Classrooms / Sections
+section.read, section.create, section.update
+Students
+student.read, student.create, student.update, student.enrol, student.deactivate, student.export
+Student Analytics
+student.analytics.read, student.analytics.drilldown, student.risk.read
+Teachers
+teacher.read, teacher.create, teacher.update, teacher.assign, teacher.deactivate
+Courses
+course.read, course.create, course.update, course.assign
+Reports
+report.read, report.export
+Users
+user.read, user.create, user.update, user.deactivate
+Roles
+role.read, role.create, role.update, role.assign, role.revoke, role.deactivate
+School Settings
+school_settings.read, school_settings.update
+Audit
+audit.read
+Important `role.create`, `role.update` and `role.assign` should NOT be automatically granted to custom roles. They are reserved for controlled RBAC administration.
+6. Database Tables to Implement
+Why these tables are needed: RBAC cannot be maintained reliably in one roles table. These mappings are required because a role contains permissions, a user receives a role, and the role may have a narrower scope.
+This is the core database design required for School Admin RBAC.
+Table
+Key columns
+Purpose
+users
+id, email, status
+User identity.
+schools
+id, tenant_id, name, status
+School boundary.
+user_school
+user_id, school_id, status
+User's school membership.
+roles
+id, code, name, description, school_id, is_system_role, is_active, created_by
+System + school-owned custom roles.
+permissions
+id, code, module, action, is_delegable, is_active
+Permission catalog.
+role_permissions
+role_id, permission_id
+Role → permission mapping.
+user_roles
+user_id, role_id, school_id, status
+User → role assignment.
+role_scopes
+user_role_id, academic_year_id, grade_id, section_id, course_id
+Optional narrower scope.
+audit_logs
+actor_id, school_id, action, resource_type, resource_id, before_data, after_data, result, created_at
+RBAC/admin audit trail.
+Existing roles table Keep the existing system-role concept (`is_system_role`). Add school ownership for custom roles rather than creating separate hard-coded roles for every school responsibility.
+7. RBAC Relationships
+SCHOOLS  |  +----< USER_SCHOOL >---- USERS  |  +----< ROLES              |              +----< ROLE_PERMISSIONS >---- PERMISSIONS              |              +----< USER_ROLES >---- USERS                         |                         +----< ROLE_SCOPES
+Relationship meaning:
+One school can have many custom roles.
+One custom role can contain many permissions.
+One permission can belong to many roles.
+One user can have multiple roles within a school, subject to product policy.
+One role assignment can have a narrower grade/section/course scope.
+System roles remain protected definitions.
+8. School Admin Use Cases
+ID
+Use case
+Expected result
+SA-01
+Login
+Authenticate and load School Admin membership.
+SA-02
+Open Dashboard
+Show only authorized school data.
+SA-03
+Create User
+Create school user and assign approved role/scope.
+SA-04
+Update User
+Update permitted user information.
+SA-05
+Deactivate User
+Disable school user's access.
+SA-06
+Create Custom Role
+Create school-owned role with selected permissions.
+SA-07
+Edit Custom Role
+Change permissions/scope of school-owned role and audit change.
+SA-08
+Deactivate Custom Role
+Stop new assignments and apply existing-assignment policy.
+SA-09
+Assign Role
+Assign approved role to a user in the same school.
+SA-10
+Revoke Role
+Remove role from user and audit action.
+SA-11
+Manage Grades/Sections
+Create/update school academic structure.
+SA-12
+Manage Students
+Create/update/enrol/deactivate students.
+SA-13
+Manage Teachers
+Create/update/assign teachers.
+SA-14
+Dashboard Drill-down
+Grade → Section → Student with authorization at every step.
+SA-15
+Export Report
+Export only authorized filtered data with audit.
+SA-16
+School Settings
+Update school-only configuration.
+9. School Admin Dashboard — Required Flow
+DASHBOARD   |   +--> Academic Year  [MANDATORY]   |   +--> Grade          [FILTER]   |   +--> Section        [FILTER]   |   +--> Date Range     [DEFAULT: LAST 30 DAYS]   |   vAUTHORIZED COHORT   |   +--> Enrolled Students   +--> Active Students   +--> Needs Attention   +--> At Risk   +--> Certificates   +--> Progress   +--> Assessment   +--> Engagement   |   vGRADE / DOMAIN   |   vSTUDENTS   |   vSTUDENT ANALYTICS   |   vACTION / REPORT
+The dashboard source defines Dashboard, Grade Management, Student Management, Teacher Management, Courses, Reports & Exports and Settings as the School Admin/Principal navigation areas, with Academic Year as mandatory context and Grade/Section as narrowing filters.
+Dashboard authorization must be applied before aggregation, and every drill-down must preserve the same school/cohort scope.
+10. Backend Authorization Flow
+API REQUEST    |    vAUTHENTICATE USER    |    vLOAD SCHOOL MEMBERSHIP    |    vRESOLVE ACTIVE ROLE(S)    |    vCHECK PERMISSION    |    vRESOLVE SCOPE    |    vCHECK TARGET RESOURCE    |    vBUSINESS RULE    |    +--------+--------+    |                 |   PASS              FAIL    |                 |    v                 v EXECUTE             403    |    v AUDIT
+Check
+Example
+Permission
+`student.update` exists in effective role permissions.
+School
+Target student's `school_id` matches authorized school.
+Scope
+Target section is inside assigned scope.
+Business rule
+Role is active; target user is valid; operation is permitted.
+Audit
+Record actor, role, school, action, resource, result and time.
+11. Minimum APIs
+API
+Purpose
+Permission
+GET /roles
+List system + school custom roles
+role.read
+POST /roles
+Create custom role
+role.create
+GET /roles/:id
+View role + permissions
+role.read
+PUT /roles/:id
+Update custom role
+role.update
+PATCH /roles/:id/status
+Activate/deactivate role
+role.deactivate
+PUT /roles/:id/permissions
+Set role permissions
+role.update
+PUT /roles/:id/scope
+Set role scope
+role.update
+GET /users
+List school users
+user.read
+POST /users
+Create school user
+user.create
+PUT /users/:id
+Update user
+user.update
+PATCH /users/:id/status
+Activate/deactivate user
+user.deactivate
+POST /users/:id/roles
+Assign role
+role.assign
+DELETE /users/:id/roles/:roleId
+Revoke role
+role.revoke
+GET /dashboard
+School dashboard
+dashboard.read
+GET /students/:id/analytics
+Student drill-down
+student.analytics.drilldown
+POST /reports/export
+Generate export
+report.export
+Implementation Every endpoint must derive school scope from authenticated membership. Do not authorize using only `school_id` supplied in request body/query.
+12. Non-Negotiable Security Rules
+Rule
+Expected behavior
+Cross-school access
+Always deny.
+Client school_id
+Never trusted as authorization.
+System role editing
+School Admin cannot edit.
+Platform role assignment
+School Admin cannot assign.
+Custom role ownership
+Custom role must belong to the School Admin's school.
+Permission delegation
+Only permissions marked delegable can be selected.
+Scope escalation
+Custom role scope cannot exceed School Admin scope.
+Export
+Separate explicit permission + audit.
+Direct URL/API
+Backend re-checks permission and resource scope.
+Bulk operation
+Each affected record is validated within school scope.
+Role changes
+Audit before/after permission state.
+Audit logs
+School Admin cannot alter audit history.
+13. Development Acceptance Checklist
+Acceptance item
+How to test
+How the system works
+Why we need it
+1. School data isolation
+Admin logged into School A calls a student/user/report API.
+Backend takes school_id from authenticated context → query is restricted to School A → School B data returns 403/empty according to API contract.
+Prevents one school from seeing another school's data.
+2. Create custom role
+Admin opens Roles → Create Role → enters name → selects approved permissions → saves.
+Backend creates role with is_system_role=false + school_id=A, then creates role_permissions and audit record.
+Allows school-specific job roles without code changes.
+3. Approved permissions only
+Admin tries to add a reserved/platform permission.
+UI does not offer it; backend also rejects it even if manually posted.
+Prevents privilege escalation through custom roles.
+4. Assign custom role
+Admin selects a user in School A → selects an active custom role → assigns it.
+Backend verifies target user, role ownership, role status and scope → creates user_roles record → audit.
+Connects a real user to the permission bundle.
+5. Scope cannot expand
+Admin tries to give a custom role Grade/Section/School scope outside School A.
+Backend rejects the assignment; no access is created.
+Prevents custom roles from escaping the School Admin boundary.
+6. System roles protected
+Admin opens the existing system School Admin/Teacher/etc. role.
+Role can be viewed as defined by policy, but its system permission definition cannot be edited by School Admin.
+Keeps baseline roles stable and prevents accidental privilege escalation.
+7. Role change audit
+Admin edits a custom role's permissions.
+Backend stores before/after change with actor, school, role and timestamp.
+Makes high-impact access changes traceable.
+8. Dashboard isolation
+Admin selects Academic Year + Grade + Section.
+Server first establishes School A cohort, then calculates metrics. No other school's students enter aggregation.
+Prevents dashboard count leakage.
+9. Drill-down protection
+Admin clicks Grade → Section → Student.
+Each API checks that the selected resource belongs to the authorized school/scope before returning details.
+Prevents ID-based access to another student/school.
+10. Export protection
+Admin requests a report export.
+Server checks report.export, applies current authorized filters, exports only School A data and writes an audit event.
+Prevents unrestricted data extraction.
+11. Deactivate user/role
+Admin deactivates a user or custom role.
+Authorization checks active status; according to access-refresh policy, subsequent protected requests are denied.
+Stops inactive access from continuing.
+12. Direct API protection
+User bypasses the UI and calls a protected endpoint directly.
+Backend repeats authentication + permission + scope + resource checks; unauthorized call is denied.
+Frontend hiding is not treated as security.
+Simple rule: If any authorization check fails, the operation must stop before protected data is returned or changed.
+14. Final Architecture — School Admin Only
+SCHOOL A                                  |                                  v                             SCHOOL ADMIN                                  |             +--------------------+--------------------+             |                    |                    |             v                    v                    v           USERS                 ROLES             SCHOOL DATA             |                    |                    |     Create / Update /       SYSTEM ROLES         Students     Deactivate / Assign          +                Teachers             |               CUSTOM ROLES          Grades             |                    |                Classrooms             |                    v                Courses             |               PERMISSIONS             |                    |             +--------------------+                                  |                                  v                                SCOPE                                  |                                  v                         AUTHORIZED SCHOOL DATA                                  |                                  v                         DASHBOARD / REPORTS                                  |                                  v                                AUDIT
+Final mental model: School Admin manages school users and school operations. Dynamic custom roles define what each school user can do. Permissions define the action; scope defines where it applies; backend authorization enforces the boundary; dashboard and reports use the same authorized data.
+Source basis The dashboard navigation, academic filters, drill-down behavior and analytics rules are based on the supplied Edinnoverse School Learning Dashboard / RBAC documents. The custom-role workflow and database additions are the requested School Admin RBAC implementation design.

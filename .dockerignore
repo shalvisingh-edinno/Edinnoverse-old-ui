@@ -1,0 +1,28 @@
+# Exclude local env files — production builds use .env.production only
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+
+# Node modules
+**/node_modules
+
+# Build outputs
+**/.next
+**/dist
+**/build
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+
+# Logs
+**/*.log
+
+# Asset working copies and QA harness — must never reach the image.
+# models-cdn is a 525 MB scratch download; __assetcheck is a local-only test page.
+apps/school-web/public/glb-model/models-cdn
+apps/school-web/public/__assetcheck

@@ -1,0 +1,31 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Book Base -->
+  <rect x="10" y="30" width="60" height="45" rx="3" fill="url(#bookGradient)" />
+  
+  <!-- Book Pages -->
+  <rect x="10" y="30" width="60" height="3" rx="1" fill="#fbbf24" opacity="0.8" />
+  <rect x="10" y="36" width="60" height="2" rx="1" fill="#fbbf24" opacity="0.6" />
+  <rect x="10" y="40" width="60" height="2" rx="1" fill="#fbbf24" opacity="0.4" />
+  
+  <!-- Graduation Cap -->
+  <rect x="25" y="15" width="30" height="20" rx="2" fill="url(#capGradient)" />
+  <polygon points="20,15 40,5 60,15" fill="url(#capGradient)" />
+  <rect x="38" y="15" width="4" height="15" fill="#fbbf24" />
+  
+  <!-- Tassel -->
+  <circle cx="40" cy="30" r="2" fill="#fbbf24">
+    <animate attributeName="cx" values="40;42;40" dur="2s" repeatCount="indefinite" />
+  </circle>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="capGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

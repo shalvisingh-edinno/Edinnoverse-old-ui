@@ -1,0 +1,82 @@
+/* Creation types for Edinno Studio home — keep student-facing copy simple.
+   Order = grid order (3×2): top Games | Hardware | AI Model Training,
+   bottom 3D Design | Apps | Websites. */
+
+export const CREATION_TYPES = [
+  {
+    id: 'games',
+    title: 'Games & Animations',
+    description: 'Stories, characters, and fun motion on a stage',
+    hint: 'Stage & sprites',
+    accent: '#4C97FF',
+    accentSoft: '#E8F1FF',
+    accentDeep: '#2563EB',
+    engine: 'scratch',
+    workspace: 'blockly',
+    starterMode: 'blank',
+  },
+  {
+    id: 'hardware',
+    title: 'Hardware & Robotics',
+    description: 'Robots, boards, lights, motors, and smart kits',
+    hint: 'Boards & kits',
+    accent: '#7C5CFF',
+    accentSoft: '#F0ECFF',
+    accentDeep: '#5B3FD4',
+    engine: 'robotics',
+    workspace: 'blockly',
+    starterMode: 'blank',
+    chooseBoard: true,
+  },
+  {
+    id: 'ai',
+    title: 'AI Model Training',
+    description: 'Teach a computer to see, listen, and decide',
+    hint: 'Train & test',
+    accent: '#8B5CF6',
+    accentSoft: '#F3EEFF',
+    accentDeep: '#6D28D9',
+    engine: 'ai',
+    workspace: 'ai-lab',
+  },
+  {
+    id: 'design3d',
+    title: '3D Design',
+    description: 'Shape objects, models, and 3D worlds',
+    hint: 'Shapes & models',
+    accent: '#0EA5E9',
+    accentSoft: '#E7F7FD',
+    accentDeep: '#0284C7',
+    engine: 'design3d',
+    workspace: 'studio',
+    comingSoon: true,
+  },
+  {
+    id: 'apps',
+    title: 'Apps',
+    description: 'Make phone-friendly apps and simple tools',
+    hint: 'Screens & buttons',
+    accent: '#3B82F6',
+    accentSoft: '#EAF2FF',
+    accentDeep: '#1D4ED8',
+    engine: 'apps',
+    workspace: 'studio',
+    comingSoon: true,
+  },
+  {
+    id: 'websites',
+    title: 'Websites',
+    description: 'Build pages people can open and explore',
+    hint: 'Pages & layout',
+    accent: '#06B6D4',
+    accentSoft: '#E6FAFD',
+    accentDeep: '#0891B2',
+    engine: 'web',
+    workspace: 'studio',
+    comingSoon: true,
+  },
+];
+
+export function getCreationById(id) {
+  return CREATION_TYPES.find((c) => c.id === id) || null;
+}

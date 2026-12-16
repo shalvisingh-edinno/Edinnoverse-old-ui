@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional. Leave empty to use NEXT_PUBLIC_API_BASE_URL + /simulation/arduino (Bearer auth). Set arduinoApiBase only to override the full compiler API base.",
+  "arduinoApiBase": ""
+}
