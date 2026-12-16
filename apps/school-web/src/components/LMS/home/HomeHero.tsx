@@ -41,7 +41,7 @@ export function HomeHero({ studentName, welcomeMessage, interestSubtitle, childr
 
   return (
     <section className="fg-hero relative shrink-0" aria-label="Welcome">
-      <LmsAppHeader variant="hero" />
+      <LmsAppHeader />
 
       <div
         className={`relative mx-auto grid w-full grid-cols-1 items-start gap-4 px-4 pb-6 pt-[92px] sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:h-[310px] lg:gap-6 lg:px-[63px] lg:pb-0 lg:pt-[80px] ${
